@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en" data-screen-label="AI Hub — Outlook idiom, inbox-first">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>360 Sales AI Hub — AI Hub</title>
+<style>
+:root{
+  /* authentic Outlook palette */
+  --ol-blue:#0f6cbd; --ol-blue-hover:#115ea3; --ol-blue-press:#0c3b5e; --ol-blue-tint:#ebf3fc; --ol-blue-tint2:#cfe4fa;
+  --ribbon:#faf9f8; --topbar:#0f6cbd;
+  /* lead/area accents */
+  --area-finance:#107c10; --area-delivery:#0f6cbd; --area-growth:#ca5010; --area-enablement:#5c2e91; --sub:#5d5a58;
+  /* neutrals (Fluent gray) */
+  --bg-app:#faf9f8; --bg-surface:#ffffff; --bg-folder:#f3f2f1; --bg-list:#ffffff; --bg-read:#ffffff;
+  --bg-hover:#f3f2f1; --bg-sel:#ebf3fc; --bg-sel-line:#0f6cbd; --bg-unread:#ffffff;
+  --fg-1:#201f1e; --fg-2:#323130; --fg-3:#605e5c; --fg-4:#8a8886;
+  --divider:#edebe9; --stroke:#d2d0ce; --stroke-2:#c8c6c4;
+  --red:#a4262c; --green:#107c10; --amber:#8a5700; --amber-bg:#fff4ce;
+  --font:"Segoe UI Variable","Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+  --shadow:0 1.6px 3.6px rgba(0,0,0,.10),0 .3px .9px rgba(0,0,0,.07);
+  --shadow-lg:0 6.4px 14.4px rgba(0,0,0,.13),0 1.2px 3.6px rgba(0,0,0,.10);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;height:100vh;width:100vw;overflow:hidden;font-family:var(--font);color:var(--fg-1);background:#000;-webkit-font-smoothing:antialiased;font-size:14px;}
+button{font-family:inherit;cursor:pointer;}
+.ico{display:inline-block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+
+.app{display:grid;grid-template-rows:48px auto 1fr;height:100vh;width:100vw;background:var(--bg-surface);}
+
+/* ===== TOP BAR (Outlook blue) ===== */
+.topbar{display:flex;align-items:center;background:var(--topbar);color:#fff;height:48px;padding:0 4px 0 0;user-select:none;}
+.tb-waffle{width:48px;height:48px;display:grid;place-items:center;color:#fff;border:0;background:transparent;}
+.tb-waffle:hover{background:rgba(255,255,255,.12);}
+.tb-name{font-size:18px;font-weight:600;padding:0 18px 0 8px;letter-spacing:.01em;}
+.tb-search{flex:1;max-width:760px;height:32px;margin:0 auto;display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.18);border-radius:4px;padding:0 12px;color:#eaf2fb;font-size:13.5px;}
+.tb-search:hover{background:rgba(255,255,255,.25);}
+.tb-right{display:flex;align-items:center;gap:2px;margin-left:auto;}
+.tb-btn{width:40px;height:48px;display:grid;place-items:center;border:0;background:transparent;color:#fff;}
+.tb-btn:hover{background:rgba(255,255,255,.12);}
+.tb-avatar{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--ol-blue);font-size:11px;font-weight:700;display:grid;place-items:center;margin:0 8px;}
+.win{display:flex;}
+.win button{width:40px;height:48px;display:grid;place-items:center;border:0;background:transparent;color:#fff;}
+.win button:hover{background:rgba(255,255,255,.12);}
+.win button.close:hover{background:#e81123;}
+
+/* ===== RIBBON (Home/View/Help tabs + command bar) ===== */
+.ribbon{background:var(--ribbon);border-bottom:1px solid var(--divider);}
+.rb-tabs{display:flex;align-items:center;gap:2px;height:38px;padding:0 8px;border-bottom:1px solid var(--divider);}
+.rb-hamb{width:32px;height:30px;display:grid;place-items:center;border:0;background:transparent;color:var(--fg-2);border-radius:3px;}
+.rb-hamb:hover{background:var(--bg-hover);}
+.rb-tab{padding:8px 12px;font-size:13.5px;color:var(--fg-2);border:0;background:transparent;border-bottom:2px solid transparent;margin-bottom:-1px;}
+.rb-tab.active{color:var(--ol-blue);font-weight:600;border-bottom-color:var(--ol-blue);}
+.rb-tab:hover{background:var(--bg-hover);}
+.cmdbar{display:flex;align-items:center;gap:2px;height:46px;padding:0 10px;}
+.cmd{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;border:0;background:transparent;color:var(--fg-2);font-size:13px;border-radius:4px;}
+.cmd:hover{background:var(--bg-hover);}
+.cmd.primary{background:var(--ol-blue);color:#fff;font-weight:600;padding:0 14px;}
+.cmd.primary:hover{background:var(--ol-blue-hover);}
+.cmd .cap{color:var(--fg-4);}
+.cmd-sep{width:1px;height:22px;background:var(--stroke);margin:0 6px;}
+
+/* ===== BODY: rail | folder tree | list | reading pane ===== */
+.body{display:grid;grid-template-columns:48px 256px 380px 1fr;height:100%;overflow:hidden;}
+
+/* thin app rail */
+.rail{background:var(--bg-folder);border-right:1px solid var(--divider);display:flex;flex-direction:column;align-items:center;padding:6px 0;gap:2px;}
+.rail-i{width:40px;height:40px;border-radius:5px;border:0;background:transparent;color:var(--fg-2);display:grid;place-items:center;position:relative;}
+.rail-i:hover{background:var(--bg-hover);}
+.rail-i.active{color:var(--ol-blue);}
+.rail-i.active::before{content:"";position:absolute;left:-6px;top:9px;bottom:9px;width:3px;border-radius:0 2px 2px 0;background:var(--ol-blue);}
+.rail-i .ico{width:21px;height:21px;}
+.rail-i .b{position:absolute;top:3px;right:3px;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:var(--red);color:#fff;font-size:9px;font-weight:700;display:grid;place-items:center;border:1.5px solid var(--bg-folder);}
+.rail-sp{flex:1;}
+
+/* folder tree */
+.folders{background:var(--bg-folder);border-right:1px solid var(--divider);display:flex;flex-direction:column;overflow:hidden;}
+.fl-scroll{flex:1;overflow-y:auto;padding:8px 0 12px;}
+.fl-group{display:flex;align-items:center;gap:6px;padding:12px 14px 5px;font-size:12px;font-weight:600;color:var(--fg-3);}
+.fl-group .ico{width:12px;height:12px;color:var(--fg-4);}
+.fl-item{display:flex;align-items:center;gap:10px;height:34px;padding:0 12px 0 16px;border:0;background:transparent;width:100%;text-align:left;color:var(--fg-2);font-size:13.5px;position:relative;border-radius:0;}
+.fl-item:hover{background:var(--bg-hover);}
+.fl-item.active{background:var(--bg-sel);color:var(--ol-blue-press);font-weight:600;}
+.fl-item.active::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--bg-sel-line);}
+.fl-item .ico{width:16px;height:16px;color:inherit;}
+.fl-item .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fl-item .ct{font-size:12px;color:var(--fg-3);font-weight:600;}
+.fl-item .ct.blue{color:var(--ol-blue);}
+.fl-badge{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ol-blue);color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center;}
+.fl-sub{padding-left:30px;}
+.fl-area{display:flex;align-items:center;gap:9px;height:32px;padding:0 12px 0 16px;border:0;background:transparent;width:100%;text-align:left;color:var(--fg-2);font-size:13px;}
+.fl-area:hover{background:var(--bg-hover);}
+.fl-area .sw{width:9px;height:9px;border-radius:2px;flex-shrink:0;}
+.fl-area .nm{flex:1;}
+.fl-area .chev{color:var(--fg-4);transition:transform .12s;}
+.fl-area.open .chev{transform:rotate(90deg);}
+.fl-leadrow{display:flex;align-items:center;gap:9px;height:30px;padding:0 12px 0 34px;border:0;background:transparent;width:100%;text-align:left;font-size:12.5px;color:var(--fg-2);}
+.fl-leadrow:hover{background:var(--bg-hover);}
+.fl-leadrow.active{background:var(--bg-sel);font-weight:600;}
+.fl-leadrow .code{font-size:10px;font-weight:700;color:#fff;border-radius:3px;min-width:24px;height:18px;padding:0 4px;display:grid;place-items:center;}
+.fl-leadrow .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fl-leadrow .b{min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--ol-blue);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;}
+
+/* message list */
+.list{background:var(--bg-list);border-right:1px solid var(--divider);display:flex;flex-direction:column;overflow:hidden;}
+.list-head{padding:12px 16px 0;}
+.list-title{font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px;}
+.pivot{display:flex;gap:18px;margin-top:10px;border-bottom:1px solid var(--divider);}
+.piv{padding:7px 1px 9px;font-size:13.5px;color:var(--fg-3);border:0;background:transparent;border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;align-items:center;gap:7px;}
+.piv.active{color:var(--ol-blue);font-weight:600;border-bottom-color:var(--ol-blue);}
+.piv .b{min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--red);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;}
+.piv.active .b{background:var(--ol-blue);}
+.list-tools{display:flex;align-items:center;gap:2px;padding:6px 10px;border-bottom:1px solid var(--divider);color:var(--fg-3);}
+.list-tools .lt{width:30px;height:28px;display:grid;place-items:center;border:0;background:transparent;color:var(--fg-3);border-radius:3px;}
+.list-tools .lt:hover{background:var(--bg-hover);}
+.list-tools .meta{margin-left:auto;font-size:12px;color:var(--fg-4);padding-right:6px;}
+.list-scroll{flex:1;overflow-y:auto;}
+.grp{padding:10px 16px 4px;font-size:12px;font-weight:600;color:var(--fg-3);display:flex;align-items:center;gap:7px;}
+.grp .ico{width:12px;height:12px;color:var(--fg-4);}
+.msg{display:grid;grid-template-columns:36px 1fr;gap:11px;padding:11px 16px 12px 13px;border-bottom:1px solid var(--divider);cursor:pointer;position:relative;border-left:3px solid transparent;}
+.msg:hover{background:var(--bg-hover);}
+.msg.active{background:var(--bg-sel);border-left-color:var(--bg-sel-line);}
+.msg.unread{border-left-color:var(--ol-blue);}
+.msg-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700;}
+.msg-main{min-width:0;}
+.msg-top{display:flex;align-items:center;gap:8px;}
+.msg-from{font-size:13.5px;font-weight:700;color:var(--fg-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;}
+.msg.read .msg-from{font-weight:600;color:var(--fg-2);}
+.msg-time{font-size:11.5px;color:var(--fg-4);flex-shrink:0;}
+.msg-subj{font-size:13px;color:var(--ol-blue-press);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.msg.read .msg-subj{color:var(--fg-2);font-weight:400;}
+.msg-prev{font-size:12.5px;color:var(--fg-3);margin-top:2px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+.msg-chips{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap;}
+.chip{font-size:10.5px;font-weight:700;border-radius:3px;padding:2px 7px;display:inline-flex;align-items:center;gap:5px;}
+.chip.appr{color:var(--amber);background:var(--amber-bg);}
+.chip.run{color:var(--ol-blue);background:var(--ol-blue-tint);}
+.chip.area{color:#fff;}
+.msg-action{margin-top:9px;display:flex;gap:7px;}
+.act{height:28px;padding:0 12px;border-radius:4px;border:1px solid var(--stroke);background:#fff;font-size:12px;font-weight:600;color:var(--fg-2);}
+.act.ok{background:var(--ol-blue);border-color:var(--ol-blue);color:#fff;}
+.act.ok:hover{background:var(--ol-blue-hover);}
+.act:hover{background:var(--bg-hover);}
+.act.ok:hover{background:var(--ol-blue-hover);}
+
+/* reading pane */
+.read{background:var(--bg-read);display:flex;flex-direction:column;overflow:hidden;}
+.read-empty{flex:1;display:grid;place-items:center;color:var(--fg-4);text-align:center;padding:40px;}
+.read-empty .big{font-size:18px;color:var(--fg-2);font-weight:600;margin-bottom:8px;}
+.read-head{padding:18px 24px 14px;border-bottom:1px solid var(--divider);}
+.read-subj{font-size:20px;font-weight:600;line-height:1.3;}
+.read-from{display:flex;align-items:center;gap:11px;margin-top:14px;}
+.read-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;}
+.read-fn{font-size:14px;font-weight:600;}
+.read-fm{font-size:12.5px;color:var(--fg-3);}
+.read-fm a{color:var(--ol-blue);text-decoration:none;}
+.read-time{margin-left:auto;font-size:12px;color:var(--fg-4);text-align:right;}
+.read-chips{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap;}
+.read-toolbar{display:flex;gap:7px;padding:12px 24px;border-bottom:1px solid var(--divider);background:var(--bg-app);}
+.rt{height:34px;padding:0 16px;border-radius:4px;border:1px solid var(--stroke);background:#fff;font-size:13px;font-weight:600;color:var(--fg-1);display:inline-flex;align-items:center;gap:8px;}
+.rt:hover{background:var(--bg-hover);}
+.rt.ok{background:var(--ol-blue);border-color:var(--ol-blue);color:#fff;}
+.rt.ok:hover{background:var(--ol-blue-hover);}
+.rt.no{color:var(--red);}
+.read-body{flex:1;overflow-y:auto;padding:20px 24px;}
+.rb-p{font-size:14px;color:var(--fg-2);line-height:1.6;margin:0 0 14px;}
+.rb-card{border:1px solid var(--divider);border-radius:6px;margin:14px 0;overflow:hidden;}
+.rb-card-h{padding:10px 14px;background:var(--bg-app);border-bottom:1px solid var(--divider);font-size:12.5px;font-weight:700;color:var(--fg-2);display:flex;align-items:center;gap:8px;}
+.rb-card-b{padding:14px;}
+.rb-diff{font-family:"Cascadia Code",Consolas,monospace;font-size:12.5px;line-height:1.7;}
+.rb-diff .del{background:#fde7e9;color:#7a1d24;display:block;padding:0 6px;}
+.rb-diff .add{background:#dff6dd;color:#0b5a0b;display:block;padding:0 6px;}
+.tl{position:relative;padding:4px 0 4px 24px;}
+.tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--divider);}
+.tl-row{position:relative;padding:6px 0;}
+.tl-dot{position:absolute;left:-23px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--ol-blue);border:2px solid #fff;}
+.tl-tx{font-size:12.5px;color:var(--fg-2);}
+.tl-tm{font-size:10.5px;color:var(--fg-4);margin-top:1px;}
+.reply-box{margin:6px 24px 20px;border:1px solid var(--stroke);border-radius:6px;padding:11px 14px;color:var(--fg-4);font-size:13px;display:flex;align-items:center;gap:9px;}
+
+/* ===== interaction layer (wired / pending + surfaces) ===== */
+.ax-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(12px);background:#201f1e;color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:6px;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:60;max-width:80vw;}
+.ax-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.ax-pend{position:relative;}
+.ax-pend::after{content:"";position:absolute;left:9px;right:9px;bottom:4px;border-bottom:1.5px dotted var(--fg-4);}
+.ax-surface{position:fixed;top:132px;left:48px;right:0;bottom:0;background:var(--bg-app);z-index:20;overflow:auto;}
+.ax-pending{min-height:100%;display:grid;place-items:center;padding:40px;}
+.ax-pending-card{max-width:460px;text-align:center;background:#fff;border:1px solid var(--divider);border-radius:10px;padding:28px 30px;box-shadow:var(--shadow);}
+.ax-pend-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--amber);background:var(--amber-bg);padding:3px 9px;border-radius:4px;margin-bottom:14px;}
+.ax-pending-card h2{margin:0 0 8px;font-size:18px;color:var(--fg-1);}
+.ax-pending-card p{margin:0 0 18px;font-size:13.5px;color:var(--fg-3);line-height:1.55;}
+.ax-back{border:1px solid var(--stroke);background:#fff;color:var(--fg-1);font-weight:600;font-size:13px;padding:8px 14px;border-radius:5px;cursor:pointer;font-family:var(--font);}
+.ax-back:hover{background:var(--bg-hover);}
+.ax-edit{width:100%;min-height:150px;border:1px solid var(--stroke);border-radius:6px;padding:12px;font-family:var(--font);font-size:13.5px;line-height:1.6;color:var(--fg-1);resize:vertical;}
+.ax-editbar{display:flex;gap:8px;margin-top:10px;}
+.ax-ask{margin-top:14px;border:1px solid var(--ol-blue-tint2);background:var(--ol-blue-tint);border-radius:8px;padding:12px 14px;}
+.ax-ask .q{font-weight:700;font-size:12.5px;color:var(--ol-blue-press);margin-bottom:6px;}
+.ax-ask .a{font-size:13px;color:var(--fg-2);line-height:1.55;}
+.ax-ask .src{margin-top:8px;font-size:11.5px;color:var(--fg-3);}
+/* rep surface: live "Redraft from the brain" console + the redrafted-email reveal */
+.re-con{margin-top:16px;border-top:1px solid var(--divider);padding-top:14px;}
+.re-con-h{font-size:12px;font-weight:700;color:var(--ol-blue-press);margin-bottom:8px;}
+.re-chips{margin-bottom:10px;}
+.re-mail{background:#fff;border:1px solid var(--divider);border-radius:8px;overflow:hidden;box-shadow:var(--shadow);max-width:600px;margin:0 auto;}
+.re-h{font-size:14px;font-weight:600;color:var(--fg-1);padding:13px 16px;border-bottom:1px solid var(--divider);background:var(--bg-folder);}
+.re-body{padding:14px 16px;font-size:13.5px;line-height:1.6;color:var(--fg-2);}
+.re-line{margin:0 0 3px;}
+.re-add{color:var(--fg-1);}
+/* manager roll-up */
+.mgr{padding:22px 26px;max-width:1080px;}
+.mgr-head{display:flex;align-items:center;gap:16px;margin-bottom:18px;flex-wrap:wrap;}
+.mgr-head h2{margin:0;font-size:18px;color:var(--fg-1);}
+.mgr-figs{display:flex;gap:24px;margin-left:auto;flex-wrap:wrap;}
+.mgr-fig{text-align:right;}
+.mgr-fig .v{font-size:19px;font-weight:700;color:var(--fg-1);line-height:1.1;}
+.mgr-fig .l{font-size:10.5px;color:var(--fg-3);text-transform:uppercase;letter-spacing:.04em;}
+.mgr-nudge{height:32px;}
+.mgr-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border:1px solid var(--divider);border-radius:8px;overflow:hidden;}
+.mgr-table th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--fg-3);background:var(--bg-folder);padding:9px 12px;border-bottom:1px solid var(--divider);}
+.mgr-row td{padding:11px 12px;border-bottom:1px solid var(--divider);cursor:pointer;}
+.mgr-row:hover td{background:var(--bg-hover);}
+.mgr-row td:nth-child(4){font-weight:600;}
+.mgr-badge{font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:10px;white-space:nowrap;}
+.mgr-badge.stall{color:var(--amber);background:var(--amber-bg);}
+.mgr-badge.ok{color:var(--green);background:#dff6dd;}
+.mgr-badge.won{color:#fff;background:var(--green);}
+.mgr-detail td{background:var(--bg-app);padding:0;border-bottom:1px solid var(--divider);}
+.mgr-detail .inner{padding:15px 16px;display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.mgr-detail .blk h4{margin:0 0 5px;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--ol-blue-press);}
+.mgr-detail .blk p{margin:0;font-size:13px;color:var(--fg-2);line-height:1.5;}
+.mgr-detail .src{grid-column:1/-1;font-size:11.5px;color:var(--fg-3);border-top:1px dashed var(--stroke);padding-top:9px;}
+/* marketer studio */
+.mk{padding:22px 26px;max-width:920px;}
+.mk-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:6px;}
+.mk-head h2{margin:0;font-size:18px;color:var(--fg-1);}
+.mk-idea{font-size:13px;color:var(--fg-3);margin-top:3px;}
+.mk-head .cmd{margin-left:auto;height:34px;}
+.mk-brief{font-size:13.5px;color:var(--fg-2);line-height:1.55;max-width:64ch;margin:8px 0 18px;}
+.mk-list{display:flex;flex-direction:column;gap:12px;}
+.mk-piece{border:1px solid var(--divider);border-radius:8px;background:#fff;padding:15px 18px;box-shadow:var(--shadow);}
+.mk-piece-top{display:flex;align-items:baseline;gap:10px;margin-bottom:11px;}
+.mk-kind{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--area-growth);flex-shrink:0;}
+.mk-ptitle{font-size:14.5px;font-weight:600;color:var(--fg-1);flex:1;line-height:1.3;}
+.mk-open{border:1px solid var(--ol-blue);background:#fff;color:var(--ol-blue);font-weight:600;font-size:12px;padding:5px 13px;border-radius:5px;cursor:pointer;font-family:var(--font);flex-shrink:0;}
+.mk-open:hover{background:var(--ol-blue);color:#fff;}
+.mk-aim,.mk-ground{font-size:12.5px;color:var(--fg-2);line-height:1.5;margin-top:4px;}
+.mk-k{display:inline-block;width:84px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--fg-4);vertical-align:top;}
+.mk-trig{color:var(--fg-4);}
+.mk-src{display:inline-block;font-size:11.5px;background:var(--ol-blue-tint);color:var(--ol-blue-press);border:1px solid var(--ol-blue-tint2);border-radius:4px;padding:1px 7px;margin:0 4px 4px 0;}
+.dlv-modal{width:760px;max-width:94vw;height:86vh;max-height:86vh;padding:0;border:0;border-radius:12px;box-shadow:var(--shadow-lg);overflow:hidden;}
+.dlv-modal::backdrop{background:rgba(20,20,20,.5);}
+.dlv-head{display:flex;align-items:center;height:48px;padding:0 10px 0 20px;border-bottom:1px solid var(--divider);background:#fff;}
+.dlv-title{font-size:13.5px;font-weight:600;flex:1;color:var(--fg-2);}
+.dlv-x{width:32px;height:32px;border:1px solid var(--divider);background:#fff;border-radius:6px;cursor:pointer;font-size:13px;}
+.dlv-scroll{height:calc(86vh - 48px);overflow-y:auto;background:var(--bg-app);}
+.lf{background:#fff;max-width:680px;margin:0 auto;padding:34px 40px 50px;}
+.lf-eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--area-growth);}
+.lf h1{font-size:27px;line-height:1.2;margin:10px 0 8px;color:var(--fg-1);letter-spacing:-.01em;}
+.lf-dek{font-size:16px;color:var(--fg-3);line-height:1.5;margin:0 0 22px;}
+.lf-stat{border-left:3px solid var(--area-growth);padding:6px 0 6px 16px;margin:22px 0;}
+.lf-stat-big{font-size:34px;font-weight:800;color:var(--fg-1);line-height:1;}
+.lf-stat-l{font-size:13px;color:var(--fg-3);margin-top:4px;}
+.lf h3{font-size:17px;margin:24px 0 7px;color:var(--fg-1);}
+.lf p{font-size:14.5px;line-height:1.65;color:var(--fg-2);margin:0 0 14px;}
+.lf-lead{font-size:15.5px;line-height:1.6;color:var(--fg-2);font-weight:500;margin:0 0 20px;padding-left:15px;border-left:2px solid var(--ol-blue-tint2);}
+.lf-pull{margin:26px 0;padding:6px 0 6px 20px;border-left:3px solid var(--area-growth);font-family:'Playfair Display',Georgia,serif;font-size:21px;line-height:1.36;color:var(--fg-1);font-style:italic;}
+.lf-cta{margin:30px 0 6px;padding:22px 24px;border-radius:12px;background:linear-gradient(135deg,var(--ol-blue) 0%,var(--ol-blue-press) 100%);color:#fff;}
+.lf-cta-h{font-size:18px;font-weight:700;margin-bottom:6px;}
+.lf-cta-b{font-size:13.5px;line-height:1.5;opacity:.93;margin-bottom:14px;}
+.lf-cta-btn{display:inline-block;background:#fff;color:var(--ol-blue-press);font-weight:600;font-size:13px;padding:8px 16px;border-radius:6px;}
+/* infographic viewer — scribe stat-grid template (1080x1350), scaled to fit, client-branded */
+.ig-frame{background:#0b1220;padding:22px;display:flex;justify-content:center;}
+.ig-wrap{width:712px;height:890px;overflow:hidden;border-radius:6px;box-shadow:0 12px 44px rgba(0,0,0,.45);}
+.ig-sheet{width:1080px;height:1350px;transform:scale(0.659);transform-origin:top left;background:linear-gradient(170deg,#0f172a 0%,#1e293b 100%);color:#fff;padding:72px 64px 60px;display:flex;flex-direction:column;font-family:'Inter',system-ui,-apple-system,sans-serif;}
+.ig-head{text-align:center;margin-bottom:44px;}
+.ig-eyebrow{font-size:15px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#ef4444;margin-bottom:18px;}
+.ig-h1{font-family:'Playfair Display',Georgia,serif;font-size:52px;font-weight:800;line-height:1.15;margin-bottom:16px;}
+.ig-sub{font-size:20px;color:#94a3b8;line-height:1.5;max-width:720px;margin:0 auto;}
+.ig-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;flex:1;}
+.ig-card{background:rgba(30,41,59,.8);border:1px solid rgba(59,130,246,.15);border-radius:20px;padding:36px 34px;text-align:center;display:flex;flex-direction:column;justify-content:center;}
+.ig-card.hl{border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.06);}
+.ig-num{font-size:64px;font-weight:800;color:#3b82f6;line-height:1;margin-bottom:14px;}
+.ig-card.hl .ig-num{color:#ef4444;}
+.ig-lbl{font-size:22px;font-weight:600;color:#e2e8f0;line-height:1.3;margin-bottom:10px;}
+.ig-ctx{font-size:16px;color:#64748b;line-height:1.4;}
+.ig-foot{margin-top:38px;text-align:center;}
+.ig-div{width:80px;height:2px;background:rgba(59,130,246,.3);margin:0 auto 18px;}
+.ig-src{font-size:14px;color:#475569;line-height:1.6;}
+.ig-brand{font-size:15px;font-weight:600;color:#64748b;margin-top:12px;letter-spacing:1px;}
+.li{background:#fff;max-width:540px;margin:24px auto;border:1px solid var(--stroke);border-radius:10px;padding:18px 20px;}
+.li-top{display:flex;gap:11px;align-items:center;margin-bottom:12px;}
+.li-av{width:46px;height:46px;border-radius:50%;background:var(--area-growth);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px;}
+.li-author{font-size:14.5px;font-weight:700;color:var(--fg-1);}
+.li-handle{font-size:12px;color:var(--fg-4);}
+.li-text{font-size:14px;line-height:1.55;color:var(--fg-1);}
+.li-tags{font-size:13px;color:var(--ol-blue);margin:10px 0 12px;}
+.li-bar{display:flex;gap:18px;border-top:1px solid var(--divider);padding-top:10px;font-size:12.5px;color:var(--fg-3);font-weight:600;}
+.nl{background:#fff;max-width:560px;margin:24px auto;border:1px solid var(--stroke);border-radius:10px;overflow:hidden;}
+.nl-mast{background:var(--ol-blue);color:#fff;padding:20px 24px;}
+.nl-name{font-size:20px;font-weight:800;}
+.nl-issue{font-size:12px;opacity:.85;margin-top:2px;text-transform:uppercase;letter-spacing:.06em;}
+.nl-dek{padding:14px 24px;font-size:13.5px;color:var(--fg-2);line-height:1.55;font-style:italic;border-bottom:1px solid var(--divider);}
+.nl-stat{display:flex;align-items:baseline;gap:11px;padding:14px 24px;border-bottom:1px solid var(--divider);background:var(--bg-app);}
+.nl-stat-n{font-size:25px;font-weight:800;color:var(--area-growth);font-family:'SF Mono',Consolas,monospace;white-space:nowrap;}
+.nl-stat-l{font-size:12px;color:var(--fg-3);line-height:1.4;}
+.nl-item{padding:16px 24px;border-bottom:1px solid var(--divider);}
+.nl-item h3{margin:0 0 5px;font-size:15px;color:var(--fg-1);}
+.nl-item p{margin:0;font-size:13.5px;color:var(--fg-3);line-height:1.5;}
+.nl-cta{display:block;margin:18px 24px 22px;background:var(--area-growth);color:#fff;border:0;border-radius:6px;padding:11px;font-size:13.5px;font-weight:600;cursor:pointer;width:calc(100% - 48px);}
+/* live brain — drafted in front of you from the org brain, real sources */
+.mk-live{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ol-blue);background:var(--ol-blue);color:#fff;font-weight:600;font-size:12px;padding:5px 12px;border-radius:5px;cursor:pointer;font-family:var(--font);flex-shrink:0;}
+.mk-live:hover{background:var(--ol-blue-press);border-color:var(--ol-blue-press);}
+.mk-live .lv-d{width:7px;height:7px;border-radius:50%;background:#6bdc8a;box-shadow:0 0 0 0 rgba(107,220,138,.7);animation:lvpulse 1.6s infinite;}
+.mk-live.off{background:#fff;color:var(--ol-blue);}
+.mk-live.off .lv-d{background:var(--fg-4);animation:none;box-shadow:none;}
+@keyframes lvpulse{0%{box-shadow:0 0 0 0 rgba(107,220,138,.6);}70%{box-shadow:0 0 0 6px rgba(107,220,138,0);}100%{box-shadow:0 0 0 0 rgba(107,220,138,0);}}
+.lv-wrap{padding:24px 28px;max-width:680px;margin:0 auto;}
+.lv-ask{display:inline-block;background:var(--ol-blue);color:#fff;font-size:13px;line-height:1.4;padding:9px 13px;border-radius:13px 13px 13px 3px;margin-bottom:16px;max-width:90%;}
+.lv-status{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--ol-blue-press);font-weight:600;margin-bottom:13px;text-transform:none;}
+.lv-status .lv-d{width:8px;height:8px;border-radius:50%;background:#19b562;animation:lvpulse 1.6s infinite;}
+.lv-body{background:#fff;border:1px solid var(--divider);border-radius:10px;padding:24px 28px;font-size:14.5px;line-height:1.62;color:var(--fg-1);white-space:pre-wrap;min-height:140px;box-shadow:var(--shadow);}
+.lv-body.fmt{white-space:normal;}
+.lv-body h3{font-size:16px;margin:16px 0 6px;color:var(--fg-1);}
+.lv-body h4{font-size:13.5px;margin:14px 0 5px;color:var(--ol-blue-press);}
+.lv-body strong{color:var(--fg-1);}
+.lv-cursor::after{content:'▌';color:var(--ol-blue);animation:lvblink 1s steps(1) infinite;margin-left:1px;}
+@keyframes lvblink{50%{opacity:0;}}
+.lv-src{margin-top:16px;font-size:11.5px;color:var(--fg-3);}
+.lv-src .lv-lbl{font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--fg-4);margin-right:6px;}
+.lv-chip{display:inline-flex;align-items:center;gap:5px;background:var(--ol-blue-tint);color:var(--ol-blue-press);border:1px solid var(--ol-blue-tint2);border-radius:5px;padding:3px 9px;margin:0 5px 5px 0;font-size:11.5px;font-weight:600;}
+.lv-foot{margin-top:14px;font-size:11px;color:var(--fg-4);border-top:1px dashed var(--stroke);padding-top:10px;}
+/* studio preset bar — every artifact presents as a live generation (simulated) */
+.mk-gen{background:#fff;border:1px solid var(--divider);border-radius:10px;padding:16px 18px;margin-bottom:18px;box-shadow:var(--shadow);}
+.mk-gen-h{font-size:14px;font-weight:700;color:var(--fg-1);}
+.mk-gen-sub{font-size:12px;color:var(--fg-3);margin:2px 0 12px;}
+.mk-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;}
+.mk-chip-go{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ol-blue-tint2);background:var(--ol-blue-tint);color:var(--ol-blue-press);font-size:12px;font-weight:600;padding:6px 11px;border-radius:16px;cursor:pointer;font-family:var(--font);}
+.mk-chip-go:hover,.mk-chip-go.on{background:var(--ol-blue);color:#fff;border-color:var(--ol-blue);}
+.mk-chip-go .mk-chip-k{font-size:10px;text-transform:uppercase;letter-spacing:.04em;opacity:.8;}
+.mk-genrow{display:flex;gap:8px;}
+.mk-input{flex:1;border:1px solid var(--stroke);border-radius:7px;padding:9px 12px;font-size:13px;font-family:var(--font);color:var(--fg-1);background:var(--bg-app);}
+.mk-input:focus{outline:none;border-color:var(--ol-blue);background:#fff;}
+.mk-go{border:1px solid var(--ol-blue);background:var(--ol-blue);color:#fff;font-weight:600;font-size:13px;padding:9px 16px;border-radius:7px;cursor:pointer;font-family:var(--font);white-space:nowrap;}
+.mk-go:hover{background:var(--ol-blue-press);}
+.mk-go:disabled{opacity:.45;cursor:not-allowed;}
+.mk-cchips{margin-top:11px;align-items:center;}
+.mk-cplabel{font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--fg-4);font-weight:700;margin-right:4px;}
+.mk-cpreset{font-size:11px;padding:4px 9px;}
+.mk-cardrow{margin-top:9px;}
+.mk-cardrow .mk-input{font-size:12.5px;padding:8px 11px;}
+.mk-cardrow .mk-go{padding:8px 14px;font-size:12.5px;}
+.lv-done .lv-status{margin-bottom:13px;}
+.lv-answer{margin-top:15px;font-size:14.5px;line-height:1.62;color:var(--fg-1);}
+/* ===== team-level generative engine (360 Sales Engine — Ask AI) ===== */
+.ch{height:100%;display:flex;flex-direction:column;background:var(--bg-app);}
+.ch-head{display:flex;align-items:center;gap:12px;padding:13px 24px;background:#fff;border-bottom:1px solid var(--divider);flex-shrink:0;}
+.ch-av{width:40px;height:40px;border-radius:9px;background:var(--ol-blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;}
+.ch-h-nm{font-size:15px;font-weight:600;color:var(--fg-1);display:flex;align-items:center;gap:9px;}
+.ch-chip{font-size:11px;font-weight:600;color:var(--green);background:#dff6dd;border-radius:4px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px;}
+.ch-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:lvpulse 1.7s infinite;}
+.ch-h-sub{font-size:12px;color:var(--fg-3);margin-top:2px;max-width:70ch;}
+.ch-thread{flex:1;overflow-y:auto;padding:24px;}
+.ch-thread-in{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:18px;}
+.ch-intro{text-align:center;color:var(--fg-3);font-size:13px;padding:12px 0 4px;}
+.ch-row{display:flex;gap:11px;align-items:flex-start;}
+.ch-user{justify-content:flex-end;}
+.ch-av-s{width:34px;height:34px;border-radius:8px;background:var(--ol-blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:11px;flex-shrink:0;}
+.ch-bub{max-width:82%;border-radius:14px;padding:13px 16px;font-size:13.5px;line-height:1.55;}
+.ch-ubub{background:var(--ol-blue);color:#fff;border-top-right-radius:4px;}
+.ch-bbub{background:#fff;border:1px solid var(--divider);border-top-left-radius:4px;color:var(--fg-1);box-shadow:var(--shadow);}
+.ch-headline{font-weight:700;color:var(--fg-1);font-size:14px;}
+.ch-sec{margin-top:11px;border-left:2px solid var(--ol-blue-tint2);padding-left:11px;}
+.ch-sec-l{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--fg-4);font-weight:700;margin-bottom:2px;}
+.ch-sec-t{font-size:13px;color:var(--fg-2);line-height:1.5;}
+.ch-srcrow{margin-top:13px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+.ch-srclbl{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--fg-4);font-weight:700;}
+.ch-src{font-size:11.5px;background:var(--bg-folder);border:1px solid var(--divider);border-radius:11px;padding:3px 9px;color:var(--fg-2);}
+.ch-conf{margin-top:11px;padding-top:9px;border-top:1px solid var(--divider);font-size:11.5px;color:var(--fg-3);}
+.ch-furow{margin-top:12px;display:flex;flex-direction:column;gap:6px;}
+.ch-fu{text-align:left;background:var(--ol-blue-tint);border:1px solid var(--ol-blue-tint2);color:var(--ol-blue-press);border-radius:8px;padding:8px 12px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:var(--font);}
+.ch-fu:hover{background:var(--ol-blue);color:#fff;border-color:var(--ol-blue);}
+.ch-think{display:inline-flex;gap:4px;align-items:center;}
+.ch-think i{width:6px;height:6px;border-radius:50%;background:var(--ol-blue);opacity:.4;animation:chbl 1.1s infinite;}
+.ch-think i:nth-child(2){animation-delay:.18s;}.ch-think i:nth-child(3){animation-delay:.36s;}
+@keyframes chbl{0%,100%{opacity:.3;transform:translateY(0);}50%{opacity:1;transform:translateY(-3px);}}
+.ch-gen{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;color:var(--ol-blue-press);}
+.ch-gd{width:8px;height:8px;border-radius:50%;background:var(--ol-blue);animation:lvpulse 1.5s infinite;}
+.ch-gd.done{background:#19b562;animation:none;}
+.ch-art{margin-top:13px;border:1px solid var(--divider);border-radius:10px;overflow:hidden;background:var(--bg-app);}
+.ch-art-top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#fff;border-bottom:1px solid var(--divider);}
+.ch-art-kind{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--ol-blue-press);font-weight:700;}
+.ch-art-title{font-size:14px;font-weight:600;color:var(--fg-1);margin-top:2px;}
+.ch-art-open{font-size:12px;font-weight:600;color:var(--ol-blue);border:1px solid var(--ol-blue);border-radius:6px;padding:6px 12px;text-decoration:none;white-space:nowrap;}
+.ch-art-open:hover{background:var(--ol-blue);color:#fff;}
+.ch-art-line{padding:9px 14px;font-size:12.5px;color:var(--fg-3);background:#fff;}
+.ch-art-pdf{width:100%;height:420px;border:0;display:block;background:#525659;}
+.ch-composer{flex-shrink:0;background:#fff;border-top:1px solid var(--divider);padding:12px 24px 16px;}
+.ch-composer-in{max-width:820px;margin:0 auto;}
+.ch-starters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px;}
+.ch-starter{font-size:12px;font-weight:600;color:var(--ol-blue-press);background:var(--ol-blue-tint);border:1px solid var(--ol-blue-tint2);border-radius:16px;padding:6px 12px;cursor:pointer;font-family:var(--font);}
+.ch-starter:hover{background:var(--ol-blue);color:#fff;border-color:var(--ol-blue);}
+.ch-box{display:flex;gap:8px;}
+.ch-input{flex:1;border:1px solid var(--stroke);border-radius:9px;padding:11px 14px;font-size:13.5px;font-family:var(--font);color:var(--fg-1);}
+.ch-input:focus{outline:none;border-color:var(--ol-blue);}
+.ch-send{border:0;background:var(--ol-blue);color:#fff;font-weight:600;font-size:13.5px;padding:0 20px;border-radius:9px;cursor:pointer;font-family:var(--font);}
+.ch-send:hover{background:var(--ol-blue-press);}
+/* ===== answer-engine FAB + demo-guide drawer (your-summit pattern) ===== */
+.rcc-fab{position:fixed;right:22px;bottom:22px;z-index:55;border:0;border-radius:24px;background:var(--ol-blue);color:#fff;font-weight:600;font-size:13.5px;padding:12px 20px;box-shadow:0 6px 20px rgba(0,95,170,.34);cursor:pointer;display:flex;align-items:center;gap:9px;font-family:var(--font);}
+.rcc-fab:hover{background:var(--ol-blue-press);}
+/* playbook canvas overlay — the "finalize it now" surface */
+.pbx{position:fixed;inset:0;z-index:80;background:rgba(20,20,20,.5);display:none;}
+.pbx.on{display:block;}
+.pbx-frame{position:absolute;inset:22px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.35);display:flex;flex-direction:column;}
+.pbx-h{height:46px;flex:0 0 46px;background:var(--ol-blue);color:#fff;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:14px;font-weight:600;}
+.pbx-h .sp{flex:1;}
+.pbx-h a{color:#cfe4fa;font-size:12.5px;text-decoration:none;}
+.pbx-h a:hover{color:#fff;}
+.pbx-h button{background:rgba(255,255,255,.18);border:0;color:#fff;width:30px;height:30px;border-radius:6px;cursor:pointer;font-size:15px;}
+.pbx-h button:hover{background:rgba(255,255,255,.30);}
+.pbx iframe{flex:1;border:0;width:100%;background:#fff;}
+/* deliverable PDF strip in the read view (the actual document a consultant opens) */
+.ax-doc{border:1px solid var(--divider);border-radius:8px;overflow:hidden;margin-bottom:15px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.ax-doc-h{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;background:var(--bg-folder);border-bottom:1px solid var(--divider);}
+.ax-doc-k{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ol-blue);}
+.ax-doc-open{font-size:12px;font-weight:600;color:var(--ol-blue);text-decoration:none;border:1px solid var(--ol-blue);border-radius:5px;padding:5px 11px;}
+.ax-doc-open:hover{background:var(--ol-blue);color:#fff;}
+.ax-doc-pdf{width:100%;height:440px;border:0;display:block;background:#f3f2f1;}
+/* client portals landing grid */
+.pt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:16px;}
+.pt-card{border:1px solid var(--divider);border-radius:10px;background:#fff;padding:16px 17px;display:flex;flex-direction:column;gap:7px;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+.pt-card.pt-ready{border-color:#bcd9f5;}
+.pt-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px;}
+.pt-mark{width:34px;height:34px;border-radius:8px;background:var(--ol-blue);color:#fff;font-weight:800;font-size:16px;display:grid;place-items:center;}
+.pt-chip{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:11px;}
+.pt-ready .pt-chip,.pt-chip.pt-ready{background:#e3f5ea;color:#107c10;}
+.pt-chip.pt-building{background:#fdf0dd;color:#8a5700;}
+.pt-chip.pt-discovery{background:#eef1f5;color:#5a6472;}
+.pt-name{font-size:15px;font-weight:700;color:var(--fg-1);}
+.pt-sector{font-size:12px;color:var(--fg-3);}
+.pt-note{font-size:12.5px;color:var(--fg-2);line-height:1.5;flex:1;margin:3px 0 9px;}
+.pt-open{align-self:flex-start;font-size:12.5px;font-weight:600;color:#fff;background:var(--ol-blue);text-decoration:none;border-radius:6px;padding:7px 14px;}
+.pt-open:hover{background:var(--ol-blue-press);}
+.pt-open.pt-dim{background:var(--bg-folder);color:var(--fg-4);cursor:default;border:1px solid var(--divider);}
+.pt-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;}
+.pt-deliv{background:#fff;color:var(--ol-blue);border:1px solid var(--ol-blue);cursor:pointer;font-family:var(--font);}
+.pt-deliv:hover{background:var(--ol-blue);color:#fff;}
+/* stuck-reason callout (reading pane, Stuck view) */
+.ax-why{background:#fdf3f3;border-left:3px solid #a4262c;border-radius:0 7px 7px 0;padding:11px 14px;margin-bottom:15px;}
+.ax-why-h{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#a4262c;margin-bottom:5px;}
+.ax-why p{font-size:13.5px;line-height:1.55;color:var(--fg-1);margin:0;}
+/* deal reading pane (Pipeline view) */
+.dlr{padding:20px 22px;}
+.dlr-h{border-bottom:1px solid var(--divider);padding-bottom:13px;margin-bottom:15px;}
+.dlr-acct{font-size:18px;font-weight:700;color:var(--fg-1);}
+.dlr-meta{font-size:12.5px;color:var(--fg-3);margin-top:3px;}
+.dlr-owner{font-size:12.5px;color:var(--fg-2);margin-top:6px;}
+.dlr-blk{margin-bottom:14px;}
+.dlr-blk h4{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--fg-4);margin:0 0 5px;}
+.dlr-blk p{font-size:14px;line-height:1.55;color:var(--fg-2);margin:0;}
+.dlr-src{font-size:11.5px;color:var(--fg-4);border-top:1px solid var(--divider);padding-top:9px;margin-top:4px;}
+/* deal reading pane — agent working surface (Pipeline view) */
+.dlr-head{display:flex;gap:9px;align-items:flex-start;background:var(--ol-blue-tint);border:1px solid var(--ol-blue-tint2);border-radius:9px;padding:12px 14px;margin-bottom:18px;font-size:13.5px;line-height:1.5;color:var(--fg-1);}
+.dlr-spark{width:15px;height:15px;flex-shrink:0;fill:var(--ol-blue);margin-top:1px;}
+.dlr-sig{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;}
+.dlr-sig li{display:flex;flex-direction:column;gap:2px;padding-left:13px;position:relative;}
+.dlr-sig li::before{content:"";position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:50%;background:var(--ol-blue);}
+.dlr-sig-l{font-size:13px;font-weight:600;color:var(--fg-1);}
+.dlr-sig-d{font-size:12.5px;line-height:1.5;color:var(--fg-2);}
+.dlr-pack{background:var(--bg-folder);border:1px solid var(--divider);border-radius:9px;padding:13px 15px;}
+.dlr-pack-t{font-size:13px;font-weight:700;color:var(--fg-1);}
+.dlr-pack-l{font-size:12px;color:var(--fg-3);margin:3px 0 9px;line-height:1.45;}
+.dlr-pack-i{margin:0;padding-left:17px;display:flex;flex-direction:column;gap:5px;}
+.dlr-pack-i li{font-size:12.5px;line-height:1.5;color:var(--fg-2);}
+.dlr-pack-s{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px;}
+.dlr-tag{font-size:10.5px;background:var(--ol-blue-tint);color:var(--ol-blue-press);border:1px solid var(--ol-blue-tint2);border-radius:4px;padding:1px 7px;}
+.dlr-stk{display:flex;flex-direction:column;gap:8px;}
+.dlr-stk-row{display:flex;align-items:center;gap:9px;}
+.dlr-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.dlr-dot.champion{background:var(--green);}
+.dlr-dot.blocker{background:#a4262c;}
+.dlr-dot.economic{background:var(--ol-blue);}
+.dlr-dot.neutral{background:#8a8886;}
+.dlr-stk-n{font-size:13px;font-weight:600;color:var(--fg-1);flex-shrink:0;}
+.dlr-stk-r{font-size:12px;color:var(--fg-3);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.dlr-stk-k{font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:4px;padding:1px 7px;flex-shrink:0;}
+.dlr-stk-k.champion{color:var(--green);background:#dff6dd;}
+.dlr-stk-k.blocker{color:#a4262c;background:#fdf3f3;}
+.dlr-stk-k.economic{color:var(--ol-blue-press);background:var(--ol-blue-tint);}
+.dlr-stk-k.neutral{color:var(--fg-3);background:var(--bg-folder);}
+.dlr-pill{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle;}
+.dlr-pill.ready{color:var(--ol-blue-press);background:var(--ol-blue-tint);}
+.dlr-pill.done{color:var(--green);background:#dff6dd;}
+.dlr-pill.active{color:var(--ol-blue-press);background:var(--ol-blue-tint);}
+.dlr-pill.queued{color:var(--fg-3);background:var(--bg-folder);}
+.dlr-move{border:1px solid var(--divider);border-left:3px solid var(--ol-blue);border-radius:0 8px 8px 0;background:#fff;padding:11px 14px;}
+.dlr-move-c{font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--ol-blue-press);margin-bottom:5px;}
+.dlr-move p{margin:0;font-size:13px;line-height:1.55;color:var(--fg-2);}
+.dlr-risks{display:flex;flex-direction:column;gap:7px;}
+.dlr-risk{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:var(--fg-2);}
+.dlr-risk-b{font-size:9.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:4px;padding:1px 7px;flex-shrink:0;margin-top:1px;}
+.dlr-risk.high .dlr-risk-b{color:#a4262c;background:#fdf3f3;}
+.dlr-risk.med .dlr-risk-b{color:var(--amber);background:var(--amber-bg);}
+.dlr-risk.low .dlr-risk-b{color:var(--fg-3);background:var(--bg-folder);}
+/* deal reading pane — won / delivery surface */
+.dlr-deliv{display:flex;flex-direction:column;}
+.dlr-deliv-row{display:flex;gap:11px;padding-bottom:13px;position:relative;}
+.dlr-deliv-row:not(:last-child)::after{content:"";position:absolute;left:5px;top:14px;bottom:0;width:2px;background:var(--divider);}
+.dlr-deliv-m{width:12px;height:12px;border-radius:50%;flex-shrink:0;margin-top:1px;border:2px solid #fff;box-shadow:0 0 0 1px var(--divider);z-index:1;}
+.dlr-deliv-row.done .dlr-deliv-m{background:var(--green);box-shadow:0 0 0 1px var(--green);}
+.dlr-deliv-row.active .dlr-deliv-m{background:var(--ol-blue);box-shadow:0 0 0 1px var(--ol-blue);}
+.dlr-deliv-row.queued .dlr-deliv-m{background:#fff;box-shadow:0 0 0 1px var(--fg-4);}
+.dlr-deliv-b{flex:1;min-width:0;}
+.dlr-deliv-t{font-size:13px;font-weight:600;color:var(--fg-1);}
+.dlr-deliv-d{font-size:12.5px;line-height:1.5;color:var(--fg-2);margin-top:2px;}
+.dlr-health{display:flex;align-items:baseline;gap:11px;background:var(--bg-folder);border:1px solid var(--divider);border-radius:9px;padding:11px 14px;}
+.dlr-health-s{font-size:15px;font-weight:800;color:var(--green);flex-shrink:0;}
+.dlr-health-n{font-size:12.5px;line-height:1.5;color:var(--fg-2);}
+/* waiting-on-human callout (both shapes) */
+.dlr-wait{background:var(--ol-blue-tint);border:1px solid var(--ol-blue-tint2);border-radius:9px;padding:13px 15px;margin-bottom:14px;}
+.dlr-wait-h{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ol-blue-press);margin-bottom:4px;}
+.dlr-wait-on{font-size:12px;font-weight:600;color:var(--fg-1);margin-bottom:5px;}
+.dlr-wait p{margin:0;font-size:13px;line-height:1.55;color:var(--fg-1);}
+/* pipeline deal row */
+.drow{display:block;padding:11px 16px;border-bottom:1px solid var(--divider);cursor:pointer;position:relative;}
+.drow:hover{background:var(--bg-hover);}
+.drow.active{background:var(--bg-sel);}
+.drow.active::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--bg-sel-line);}
+.drow-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+.drow-acct{flex:1;min-width:0;font-size:13.5px;font-weight:600;color:var(--fg-1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.drow-val{font-size:12.5px;font-weight:700;color:var(--ol-blue);flex-shrink:0;}
+.drow-sub{font-size:12px;color:var(--fg-3);margin-top:3px;}
+.drow-chips{display:flex;align-items:center;gap:7px;margin-top:9px;}
+.drow-own{font-size:10.5px;font-weight:600;color:#fff;background:#8a8886;border-radius:4px;padding:2px 8px;}
+.drow-own.me{background:var(--ol-blue);}
+.drow .mgr-badge{font-size:10.5px;}
+/* file browser (org-level + client-level) */
+.fb{padding:24px 30px;}
+.fb-head{margin-bottom:16px;}
+.fb-crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:2px;font-size:16px;font-weight:700;color:var(--fg-1);}
+.fb-crumb{background:none;border:0;cursor:pointer;font:inherit;color:var(--ol-blue);padding:2px 4px;border-radius:4px;}
+.fb-crumb:last-child{color:var(--fg-1);cursor:default;}
+.fb-crumb:hover:not(:last-child){background:var(--bg-hover);}
+.fb-sep{color:var(--fg-4);font-weight:400;}
+.fb-sub{font-size:12.5px;color:var(--fg-3);margin-top:4px;}
+.fb-list{max-width:760px;border:1px solid var(--divider);border-radius:9px;overflow:hidden;background:var(--bg-card,#fff);}
+.fb-row{display:flex;align-items:center;gap:11px;padding:10px 15px;border-bottom:1px solid var(--divider);cursor:pointer;}
+.fb-row:last-child{border-bottom:0;}
+.fb-row:hover{background:var(--bg-hover);}
+.fb-fic{width:18px;height:18px;color:var(--amber);flex-shrink:0;}
+.fb-nm{flex:1;min-width:0;font-size:13.5px;color:var(--fg-1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.fb-cnt{font-size:11px;color:var(--fg-4);background:var(--bg-folder);border:1px solid var(--divider);border-radius:9px;padding:0 7px;}
+.fb-chev{width:14px;height:14px;color:var(--fg-4);flex-shrink:0;}
+.fb-ext{flex-shrink:0;width:30px;text-align:center;font-size:8.5px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:#fff;border-radius:3px;padding:3px 0;background:#8a8886;}
+.fb-ext.docx{background:#2b579a;}.fb-ext.pptx{background:#c43e1c;}.fb-ext.xlsx{background:#217346;}.fb-ext.pdf{background:#a4262c;}.fb-ext.png{background:#8a5700;}
+.fb-empty{padding:26px;text-align:center;color:var(--fg-4);font-size:13px;}
+.rcc-fab .d{width:8px;height:8px;border-radius:50%;background:#6bdc8a;box-shadow:0 0 0 0 rgba(107,220,138,.7);animation:lvpulse 1.6s infinite;}
+.rcc-railguide{width:40px;height:40px;border-radius:5px;border:0;background:transparent;color:var(--ol-blue);display:grid;place-items:center;cursor:pointer;margin-bottom:4px;border-top:1px solid var(--divider);padding-top:5px;box-sizing:content-box;}
+.rcc-railguide:hover{background:var(--ol-blue-tint);}
+.rcc-hide{display:none!important;}
+.rcc-guide{position:fixed;top:0;right:0;height:100vh;width:348px;background:#fff;border-left:1px solid var(--divider);box-shadow:-8px 0 28px rgba(0,0,0,.12);transform:translateX(100%);transition:transform .22s ease;z-index:60;display:flex;flex-direction:column;font-size:13px;color:var(--fg-2);}
+.rcc-guide.open{transform:none;}
+.rcc-g-h{display:flex;align-items:center;gap:10px;padding:16px 18px 12px;border-bottom:1px solid var(--divider);}
+.rcc-g-h .t{font-weight:700;font-size:15px;color:var(--fg-1);flex:1;}
+.rcc-g-x{border:0;background:transparent;font-size:22px;line-height:1;color:var(--fg-3);cursor:pointer;padding:0 4px;}
+.rcc-g-sub{padding:11px 18px;color:var(--fg-3);font-size:12px;line-height:1.5;border-bottom:1px solid var(--divider);}
+.rcc-g-body{overflow:auto;padding:6px 12px 16px;flex:1;}
+.rcc-g-grp{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--fg-4);margin:15px 8px 5px;}
+.gs{display:flex;gap:11px;width:100%;text-align:left;border:0;background:transparent;border-radius:8px;padding:9px 10px;cursor:pointer;align-items:flex-start;font-family:var(--font);}
+.gs:hover{background:var(--bg-hover);}
+.gs.cur{background:var(--ol-blue-tint);}
+.gs.cur .gnum{background:var(--ol-blue);color:#fff;}
+.gnum{flex-shrink:0;width:22px;height:22px;border-radius:6px;background:var(--bg-folder);color:var(--fg-2);font-weight:700;font-size:12px;display:grid;place-items:center;margin-top:1px;}
+.gtt{display:block;font-weight:600;color:var(--fg-1);margin-bottom:2px;}
+.gtx{display:block;color:var(--fg-3);font-size:12px;line-height:1.45;}
+.gs>span{min-width:0;}
+.rcc-g-foot{padding:10px 18px;border-top:1px solid var(--divider);color:var(--fg-4);font-size:11px;line-height:1.5;}
+
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <button class="tb-waffle"><svg class="ico" style="width:18px;height:18px"><use href="#i-waffle"/></svg></button>
+    <div class="tb-name">AI Hub</div>
+    <div class="tb-search"><svg class="ico" style="width:15px;height:15px"><use href="#i-search"/></svg>Search Leads, requests, files, skills…</div>
+    <div class="tb-right">
+      <button class="tb-btn"><svg class="ico"><use href="#i-bell"/></svg></button>
+      <button class="tb-btn"><svg class="ico"><use href="#i-gear"/></svg></button>
+      <div class="tb-avatar">ZA</div>
+      <div class="win">
+        <button><svg class="ico" style="width:11px;height:11px"><use href="#i-min"/></svg></button>
+        <button><svg class="ico" style="width:11px;height:11px"><use href="#i-max"/></svg></button>
+        <button class="close"><svg class="ico" style="width:11px;height:11px"><use href="#i-x"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIBBON -->
+  <div class="ribbon">
+    <div class="rb-tabs">
+      <button class="rb-hamb"><svg class="ico" style="width:18px"><use href="#i-menu"/></svg></button>
+      <button class="rb-tab active">Home</button>
+      <button class="rb-tab">View</button>
+      <button class="rb-tab">Help</button>
+    </div>
+    <div class="cmdbar">
+      <button class="cmd primary"><svg class="ico" style="width:16px"><use href="#i-plus"/></svg>New Lead</button>
+      <span class="cmd-sep"></span>
+      <button class="cmd"><svg class="ico"><use href="#i-check"/></svg>Approve</button>
+      <button class="cmd"><svg class="ico"><use href="#i-edit"/></svg>Edit</button>
+      <button class="cmd"><svg class="ico"><use href="#i-x"/></svg>Reject</button>
+      <span class="cmd-sep"></span>
+      <button class="cmd"><svg class="ico"><use href="#i-archive"/></svg>Archive</button>
+      <button class="cmd"><svg class="ico"><use href="#i-snooze"/></svg>Snooze</button>
+      <button class="cmd"><svg class="ico"><use href="#i-flag"/></svg>Flag</button>
+      <span class="cmd-sep"></span>
+      <button class="cmd"><svg class="ico"><use href="#i-chat"/></svg>Open chat</button>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- thin app rail -->
+    <nav class="rail" id="rail"></nav>
+
+    <!-- folder tree -->
+    <aside class="folders"><div class="fl-scroll" id="folders"></div></aside>
+
+    <!-- message list -->
+    <section class="list">
+      <div class="list-head">
+        <div class="list-title" id="listTitle"><svg class="ico" style="width:18px;height:18px"><use href="#i-inbox"/></svg>Inbox</div>
+        <div class="pivot" id="pivot"></div>
+      </div>
+      <div class="list-tools">
+        <button class="lt"><svg class="ico"><use href="#i-refresh"/></svg></button>
+        <button class="lt"><svg class="ico"><use href="#i-filter"/></svg></button>
+        <button class="lt"><svg class="ico"><use href="#i-sort"/></svg></button>
+        <span class="meta" id="listMeta"></span>
+      </div>
+      <div class="list-scroll" id="msglist"></div>
+    </section>
+
+    <!-- reading pane -->
+    <section class="read" id="read"></section>
+
+  </div>
+</div>
+
+<!-- ICONS -->
+<svg width="0" height="0" style="position:absolute"><defs>
+<g id="i-waffle"><circle cx="5" cy="5" r="1.4"/><circle cx="12" cy="5" r="1.4"/><circle cx="19" cy="5" r="1.4"/><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/><circle cx="5" cy="19" r="1.4"/><circle cx="12" cy="19" r="1.4"/><circle cx="19" cy="19" r="1.4"/></g>
+<g id="i-search"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></g>
+<g id="i-bell"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></g>
+<g id="i-gear"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.5-2.4 1a7 7 0 0 0-1.7-1l-.3-2.5h-4l-.3 2.5a7 7 0 0 0-1.7 1l-2.4-1-2 3.5 2 1.5a7 7 0 0 0 0 2l-2 1.5 2 3.5 2.4-1a7 7 0 0 0 1.7 1l.3 2.5h4l.3-2.5a7 7 0 0 0 1.7-1l2.4 1 2-3.5-2-1.5a7 7 0 0 0 .1-1z"/></g>
+<g id="i-min"><path d="M5 12h14"/></g><g id="i-max"><rect x="5" y="5" width="14" height="14" rx="1"/></g>
+<g id="i-x"><path d="M6 6l12 12M18 6L6 18"/></g>
+<g id="i-menu"><path d="M4 6h16M4 12h16M4 18h16"/></g>
+<g id="i-plus"><path d="M12 5v14M5 12h14"/></g>
+<g id="i-check"><path d="M5 13l4 4L19 7"/></g>
+<g id="i-edit"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></g>
+<g id="i-archive"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></g>
+<g id="i-snooze"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></g>
+<g id="i-flag"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></g>
+<g id="i-chat"><path d="M21 11.5a8.5 8.5 0 0 1-12 7.7L3 21l1.8-6A8.5 8.5 0 1 1 21 11.5z"/></g>
+<g id="i-inbox"><path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/></g>
+<g id="i-refresh"><path d="M20 11a8 8 0 1 0-.5 4M20 5v6h-6"/></g>
+<g id="i-filter"><path d="M3 5h18l-7 8v5l-4 2v-7z"/></g>
+<g id="i-sort"><path d="M7 4v16M7 20l-3-3M7 4l3 3M17 20V4M17 4l3 3M17 20l-3-3"/></g>
+<g id="i-chevron"><path d="M9 18l6-6-6-6"/></g>
+<g id="i-star"><path d="M12 3l2.6 6.3L21 9l-5 4.3L17.5 21 12 17.5 6.5 21 8 13.3 3 9l6.4-.7z"/></g>
+<g id="i-check2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-5"/></g>
+<g id="i-all"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></g>
+<g id="i-sent"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></g>
+<g id="i-people"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 6a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/></g>
+<g id="i-cal"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></g>
+<g id="i-skills"><path d="M12 2l2.6 6.3L21 9l-5 4.3L17.5 21 12 17.5 6.5 21 8 13.3 3 9l6.4-.7z"/></g>
+<g id="i-brain"><path d="M9 3a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 1 5 3 3 0 0 0 5 1V4a2 2 0 0 0-1-1zM15 3a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-1 5 3 3 0 0 1-5 1"/></g>
+<g id="i-files"><path d="M4 5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M13 3v5h5"/></g>
+<g id="i-copilot"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/><path d="M9 12l2 2 4-4"/></g>
+<g id="i-mail"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g>
+<g id="i-chart"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 16v-4M12 16V9M16 16v-6"/></g>
+<g id="i-answer"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v3l2 1"/></g>
+<g id="i-doc"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 13h6M9 17h6"/></g>
+</defs></svg>
+
+<script>
+/* ====================== DATA ====================== */
+const BRAND="BLUE RIDGE INDUSTRIAL";
+const BRAND_LABEL="Blue Ridge Industrial";
+const AREA_COLOR={finance:"var(--area-finance)",delivery:"var(--area-delivery)",growth:"var(--area-growth)",enablement:"var(--area-enablement)"};
+const AREA_LABEL={finance:"Finance",delivery:"Delivery",growth:"Growth",enablement:"Enablement"};
+
+const AREAS=[{"id": "discovery", "label": "Discovery", "leads": [["D1", "Discovery & Assessment Lead"], ["D2", "Client Intelligence Lead"]]}, {"id": "playbook", "label": "Playbook", "leads": [["P1", "Ideal Client Profile Lead"], ["P2", "Value Proposition Lead"], ["P3", "Sales Story Lead"], ["P4", "Sales Process Lead"], ["P5", "Competitive Intelligence Lead"]]}, {"id": "enablement", "label": "Enablement", "leads": [["E1", "Comp Plan Lead"], ["E2", "EOS Scorecard Lead"], ["E3", "Behavioral Interview Lead"]]}, {"id": "outreach", "label": "Outreach", "leads": [["N1", "Campaign Lead (Nova)"], ["N2", "Investor Outreach Lead"]]}];
+
+const INBOX=[{"id": 1, "area": "playbook", "code": "P1", "from": "Ideal Client Profile Lead", "subj": "Acquisitions ICP drafted — ready to review (Blue Ridge)", "prev": "Built the Ideal Acquisition Profile from BRI's own deal criteria: $30-50MM, multi-tenant, below-market rent roll, off-market professional landlord. Approve to lock it into the playbook.", "type": "appr", "grp": "Today", "time": "7:35 AM", "read": 0, "file": "artifacts/out/playbook-bri-acquisitions-icp.pdf", "body": ["Blue Ridge's playbook deck had the Acquisitions ICP scattered across a slide of half-formed bullets. I pulled it into a clean Ideal Acquisition Profile across the three lenses BRI uses: building demographic, owner psychographic, and geographic, plus an explicit not-ideal column so the team can disqualify fast.", "Approving locks this as Section Two of the Acquisitions playbook and feeds it to the Sales Process Lead for the phase gates."], "diff": ["  ACQUISITIONS — Ideal Acquisition Profile", "+ Building: commercial/industrial, $30-50MM, multi-tenant, dock doors, functional + well-located, below-market rent roll, park setting", "+ Owner: off-market professional landlord who manages to value not cash flow, enforces lease terms, has a compelling reason to sell", "+ Geographic: in or near current invested markets (DFW, Knoxville, Carolinas, Vegas, Houston, Atlanta)", "- Not ideal: heavy office buildouts, incubator tenants <2,000sf, sub-$20MM, over-$150MM for now, NYC sellers, weak brokers"], "tl": [["Pulled company facts + deal criteria from the <b>BRI-360 Playbook deck</b>", "this morning"], ["Cross-checked against BRI's <b>current 76-building portfolio</b> profile", "14m ago"], ["Drafted the ICP in the 360 playbook format (demographic/psychographic/geographic)", "9m ago"]]}, {"id": 2, "area": "playbook", "code": "P3", "from": "Sales Story Lead", "subj": "Investor sales story drafted — power statement + differentiators", "prev": "Wrote the investor sales story from BRI's 30-second commercials and value prop: vertically integrated, institutional reporting, monthly dividends, above-market returns. Approve or edit the differentiators.", "type": "appr", "grp": "Today", "time": "8:20 AM", "read": 0, "body": ["Built the investor-facing sales story in 360's power-statement / transition / differentiators format, drawn straight from Blue Ridge's 30-second commercials and the investor value-prop slide. It leads with the vertically-integrated boutique positioning and the four differentiators BRI already uses on calls.", "Approve to lock it as the investor playbook's Sales Story, or edit any differentiator before it goes in."], "diff": ["  INVESTORS — Sales Story", "+ Power: Blue Ridge Industrial is a Dallas-based real estate private equity firm acquiring, developing and managing functional, well-located industrial real estate.", "+ Transition — investors work with us when they want above-market returns, an experienced industrial RE experience, and to diversify a portfolio with a proven track record.", "+ Differentiators: vertically integrated (properties + equity + leasing nationwide); institutional-level monthly reporting; monthly dividends; above-market return track record."], "tl": [["Read BRI's <b>30-second commercials</b> + investor value-prop slide", "1h ago"], ["Matched the differentiators to the <b>monthly-reporting + dividend</b> proof points", "40m ago"], ["Drafted in BRI's own voice (vertically integrated, transparent, principal-led)", "31m ago"]]}, {"id": 3, "area": "discovery", "code": "D1", "from": "Discovery & Assessment Lead", "subj": "Phase One Assessment ready — Blue Ridge sales engine", "prev": "Assessed BRI's sales org across the five 360 lenses (People, Strategy, Process, Tools, Comp). Two structural gaps flagged, four quick wins. Approve to release to Blue Ridge ahead of the workshop.", "type": "appr", "grp": "Today", "time": "9:05 AM", "read": 0, "file": "artifacts/out/phase-one-assessment-bri.pdf", "body": ["Produced the Phase One Assessment of Blue Ridge's sales engine against the five 360 scope areas. The headline: three separate sales motions (Acquisitions, Leasing, Investors) run off one undocumented playbook, and the KPI targets exist but aren't instrumented in a scorecard the team actually runs.", "Approve to release the assessment + validation questions to Blue Ridge ahead of the workshop. Numbers in brackets are flagged for client verification."], "diff": ["  PHASE ONE ASSESSMENT — Blue Ridge Industrial", "+ People: three motions, one team; owners (Trapani, Leifeld) still carry investor outreach personally — key-person risk.", "+ Strategy: clear vertical goals ($100MM acquisitions, 95% occupancy, 25 new investors/yr) but no shared target list discipline.", "+ Process: phase gates with win % exist per motion but live in a deck, not a CRM. [Monday.com used for acquisitions pipeline only].", "+ Comp / Tools: comp-to-KPI alignment unconfirmed; EOS scorecard exists but isn't run weekly."], "tl": [["Read the <b>Blue Ridge 360 SOW</b> + intake notes for scope", "Today"], ["Pulled KPI targets from the <b>company-goals slide</b> + the <b>EOS scorecard</b>", "1h ago"], ["Scored the five lenses; drafted quick wins + validation questions", "38m ago"]]}, {"id": 4, "area": "enablement", "code": "E1", "from": "Comp Plan Lead", "subj": "Comp plan drafted — Leasing Rep (base + occupancy bonus)", "prev": "Built a Leasing Rep comp plan off BRI's actual KPIs: 95% portfolio occupancy, call 5 tenants/week, 45 min/day cold outreach. 70/30 base/variable. Approve or adjust the accelerator.", "type": "appr", "grp": "Today", "time": "9:40 AM", "read": 1, "file": "artifacts/out/comp-plan-bri-leasing.pdf", "body": ["Drafted a Leasing Rep compensation plan tied to the leasing KPIs already in Blue Ridge's playbook: 95% average occupancy across the portfolio, five tenant calls a week, and 45 minutes a day of cold outreach to brokers and tenants. Structured 70/30 base-to-variable with an occupancy accelerator above the 95% target.", "Approve to add it to the enablement pack, or adjust the accelerator band before it goes to the principals."], "diff": ["  LEASING REP — 2026 Compensation Plan", "+ Target total comp split 70% base / 30% variable", "+ Variable tied to: portfolio occupancy vs 95% target, leases signed, renewal capture", "+ Accelerator: occupancy held above 95% across a full quarter unlocks a 1.25x multiplier on the occupancy component", "- No commission on deals below the BRI tenant ICP (credit-conscious, 3yr+, low-maintenance)"], "tl": [["Read the leasing KPIs from the <b>company-goals slide</b>", "Today"], ["Pulled market comp ranges for industrial leasing reps (DFW)", "55m ago"], ["Drafted the plan in the 360 comp-plan format (purpose / components / mechanics)", "22m ago"]]}, {"id": 5, "area": "enablement", "code": "E2", "from": "EOS Scorecard Lead", "subj": "Weekly BRI scorecard updated — 6 KPIs, 2 off-target", "prev": "Refreshed the BRI EOS scorecard against this week's activity. Call connects and qualified offers are on target; investor adds and one occupancy KPI are behind. FYI — no action needed.", "type": "run", "grp": "Yesterday", "time": "Mon 7:00 AM", "read": 1, "body": ["Updated Blue Ridge's EOS scorecard for the L10. Six KPIs tracked off the playbook targets: 3 call connects/day and 1 qualified offer/week are green; the 25-new-qualified-investors/year pace and one market's occupancy (RCIP to 100%) are amber.", "This is an FYI for the weekly. Open it to see the per-KPI trend and which workstream owns each amber."], "tl": [["Pulled this week's activity into the <b>360 EOS Scorecard — BRI</b>", "Mon"], ["Scored each KPI vs the <b>playbook targets</b>; flagged 2 amber", "Mon"]]}, {"id": 6, "area": "outreach", "code": "N1", "from": "Campaign Lead (Nova)", "subj": "Investor LinkedIn campaign drafted — Warm Network play", "prev": "Drafted a three-touch investor outreach campaign in BRI's voice, aimed at HNWI/family-office investors who've done industrial RE before. Approve to load into the sequence, or open to read the messages.", "type": "appr", "grp": "Yesterday", "time": "Mon 2:15 PM", "read": 1, "body": ["Nova drafted an investor LinkedIn campaign on the Warm Network pattern, aimed at the BRI investor ICP: business owners and family offices, $20M+, who understand real estate and want consistent cash flow. The messages lead with the better-investment-experience angle, not the ask.", "Approve to load the three-touch sequence, or open to edit the messages before they queue."], "diff": ["  INVESTOR OUTREACH — Warm Network (3 touches)", "+ Touch 1: value-first, references their industrial-RE experience; offers the monthly-reporting sample", "+ Touch 2: the BRI track record (76 buildings, 6 markets, 3M sq ft) as proof, not pitch", "+ Touch 3: soft invite to a deal-flow conversation; scarcity framed honestly (per-deal allocation)"], "tl": [["Read the <b>investor ICP</b> + 30-second commercials for voice", "Mon"], ["Reused the <b>Nova Warm Network</b> pattern from the 360 campaign library", "Mon"], ["Drafted 3 touches aimed at the HNWI / family-office segment", "Mon"]]}, {"id": 7, "area": "playbook", "code": "P5", "from": "Competitive Intelligence Lead", "subj": "Battlecard drafted — Blue Ridge vs ATCAP Partners", "prev": "Built a one-page battlecard for BRI's most-cited competitor, ATCAP: where we win, where we compete, where we might lose. Grounded in the playbook's competition slides. FYI.", "type": "run", "grp": "Yesterday", "time": "Mon 11:30 AM", "read": 1, "body": ["Drafted the ATCAP Partners battlecard from Blue Ridge's own competition analysis. Where BRI wins: more diligent process, price-we-offer-is-price-we-close, capital in hand, willing to pay a premium and post a non-refundable deposit. Where BRI might lose: ATCAP's institutional JV with Brookfield, longer track record, lower cost of capital.", "FYI for the acquisitions team. Open to see the full win/compete/lose grid."], "tl": [["Pulled the <b>competition slides</b> (ATCAP, BKM, M2G) from the playbook deck", "Mon"], ["Structured the ATCAP card: where-we-win / compete / might-lose", "Mon"]]}, {"id": 8, "area": "enablement", "code": "E3", "from": "Behavioral Interview Lead", "subj": "Broker interview kit drafted — 10 behavioral questions", "prev": "Assembled a behavioral-interview kit for screening leasing brokers, built from the questions already in BRI's workshop deck plus the broker ICP. FYI — ready when they next hire.", "type": "run", "grp": "Last week", "time": "Fri 4:10 PM", "read": 1, "body": ["Pulled together a behavioral-interview kit for Blue Ridge to screen leasing brokers against their broker ICP (responsive, market-savvy, low-ego/high-confidence, deal-motivated). Ten behavioral questions, each mapped to a trait BRI said matters, with what-good-looks-like notes.", "FYI — parked in the enablement pack for the next broker hire."], "tl": [["Read the <b>behavioral-questions slide</b> + broker ICP from the deck", "Fri"], ["Mapped 10 questions to BRI's named broker traits", "Fri"]]}, {"id": 9, "area": "playbook", "code": "P2", "from": "Value Proposition Lead", "subj": "Acquisitions value prop — needs your call on the deal-size ceiling", "prev": "The source material disagrees with itself on the deal-size band. I won't guess the ceiling — tell me and I'll finish it.", "type": "appr", "grp": "Today", "time": "8:05 AM", "read": 0, "bucket": "stuck", "why": "Two slides disagree: the ICP calls the sweet spot $30-50MM, but the deal-screen slide excludes anything over $150MM 'for now'. The value prop hinges on this band. Is the real ceiling $50MM, or $150MM?", "body": ["I drafted the acquisitions value proposition, but it rests on the deal-size band, and Blue Ridge's own deck contradicts itself on the ceiling.", "Give me the number and I'll lock the section."], "tl": [["Pulled the band from the <b>ICP</b> + <b>deal-screen</b> slides", "20m ago"], ["Flagged the conflict instead of guessing", "18m ago"]]}, {"id": 10, "area": "enablement", "code": "E1", "from": "Comp Plan Lead", "subj": "Investor comp plan — two conflicting commission structures", "prev": "The May 19 and May 26 meeting notes describe different commission structures. Which one is current?", "type": "appr", "grp": "Today", "time": "9:20 AM", "read": 0, "bucket": "stuck", "why": "The May 19 notes describe a flat 2% raise fee; the May 26 notes describe a tiered structure (2% up to $1M, 1.5% above). Both can't be live. Which do we build the comp plan on?", "body": ["The investor comp plan is ready except for the commission structure, where two meetings with the principals contradict each other.", "Point me at the current one and it ships."], "tl": [["Read the <b>May 19</b> and <b>May 26</b> meeting notes", "35m ago"], ["Surfaced the contradiction for your call", "30m ago"]]}, {"id": 11, "area": "playbook", "code": "P1", "from": "Ideal Client Profile Lead", "subj": "Tenant ICP — the credit bar is undefined", "prev": "The leasing ICP says tenants must be 'credit-conscious' but never sets a number. The team can't qualify against a feeling.", "type": "appr", "grp": "Yesterday", "time": "Mon 4:10 PM", "read": 1, "bucket": "stuck", "why": "The leasing playbook calls for 'credit-conscious' tenants but never defines the bar. The team needs a threshold to qualify against. What is it — a credit score, years in business, or a financials test?", "body": ["The tenant ICP is drafted, but 'credit-conscious' has no number behind it, so the leasing team can't actually qualify with it.", "Set the threshold and I'll finish the section."], "tl": [["Read the <b>leasing tenant ICP</b> slide", "Mon"], ["Flagged the missing credit threshold", "Mon"]]}];
+
+const MANAGER={"figures": {"drafted": "12", "inReview": "6", "approved": "4", "released": "2"}, "deals": [{"account": "Acquisitions — Ideal Client Profile", "stage": "Acquisitions playbook", "days": "today", "owner": "ICP Lead", "status": "review", "why": "Section Two of the Acquisitions playbook: the Ideal Acquisition Profile across building / owner / geographic, with a not-ideal column.", "doing": "Pulled the deal criteria from BRI's playbook deck and drafted the ICP in the 360 format; waiting on the consultant's approval.", "sources": ["BRI-360 Playbook deck (slide 9)", "current 76-building portfolio profile"]}, {"account": "Investors — Sales Story", "stage": "Investors playbook", "days": "today", "owner": "Sales Story Lead", "status": "review", "why": "The investor-facing power statement, transition, and four differentiators (vertically integrated, institutional reporting, monthly dividends, above-market returns).", "doing": "Drafted from BRI's 30-second commercials and the investor value-prop slide, in BRI's own voice; in the queue for review.", "sources": ["30-second commercials", "investor value-prop slide (slide 36)"]}, {"account": "Phase One Assessment", "stage": "Discovery", "days": "today", "owner": "Discovery & Assessment Lead", "status": "review", "why": "The five-lens assessment of BRI's sales engine (People / Strategy / Process / Tools / Comp) with two structural gaps and four quick wins.", "doing": "Scored the lenses against the SOW, the goals slide, the EOS scorecard and the PI reports; drafted validation questions for the workshop.", "sources": ["Blue Ridge 360 SOW", "company-goals slide", "360 EOS Scorecard — BRI", "PI behavioral reports"]}, {"account": "Leasing Rep — Compensation Plan", "stage": "Enablement", "days": "today", "owner": "Comp Plan Lead", "status": "review", "why": "70/30 base-to-variable plan tied to BRI's leasing KPIs (95% occupancy, five tenant calls a week), with an occupancy accelerator.", "doing": "Read the leasing KPIs and DFW market comp ranges; drafted in the 360 comp-plan format. Awaiting review before it goes to the principals.", "sources": ["company-goals slide (leasing KPIs)", "DFW market comp ranges"]}, {"account": "Investor LinkedIn campaign (Nova)", "stage": "Outreach", "days": "1d", "owner": "Campaign Lead (Nova)", "status": "review", "why": "A three-touch Warm Network sequence aimed at HNWI / family-office investors, leading with the better-investment-experience angle.", "doing": "Reused the Nova Warm Network pattern and the investor ICP; drafted three touches in BRI's voice. In the queue for approval.", "sources": ["investor ICP", "30-second commercials", "Nova Warm Network pattern"]}, {"account": "Acquisitions — Value Proposition", "stage": "Acquisitions playbook", "days": "1d", "owner": "Value Proposition Lead", "status": "blocked", "why": "Pains / problems-we-solve / opportunities / results for the acquisitions motion, drawn from the value-prop slide.", "doing": "Drafted, but the deal-size band ($30-50MM vs the over-$150MM exclusion) needs the principals to confirm before it locks.", "sources": ["acquisitions value-prop slide (slide 10)", "deal-screen criteria"]}, {"account": "Blue Ridge vs ATCAP — Battlecard", "stage": "Playbook", "days": "1d", "owner": "Competitive Intelligence Lead", "status": "approved", "why": "One-page competitive battlecard: where BRI wins, where it competes, where it might lose against ATCAP Partners.", "doing": "Built from BRI's own competition slides; approved by the consultant and added to the acquisitions enablement pack.", "sources": ["competition slides (ATCAP, slide 5)"]}, {"account": "Broker behavioral-interview kit", "stage": "Enablement", "days": "3d", "owner": "Behavioral Interview Lead", "status": "approved", "why": "Ten behavioral questions for screening leasing brokers, each mapped to a trait in BRI's broker ICP.", "doing": "Pulled from the behavioral-questions slide and the broker ICP; approved and parked for the next broker hire.", "sources": ["behavioral-questions slide (slide 44)", "broker ICP (slide 19)"]}, {"account": "Leasing — Ideal Client Profile (brokers)", "stage": "Leasing playbook", "days": "3d", "owner": "ICP Lead", "status": "approved", "why": "The broker-facing ICP for the leasing motion: responsive, market-savvy, low-ego/high-confidence, deal-motivated.", "doing": "Drafted from the leasing broker ICP slide; approved and locked into the leasing playbook.", "sources": ["leasing broker ICP (slide 19)"]}, {"account": "Acquisitions — Sales Story", "stage": "Acquisitions playbook", "days": "4d", "owner": "Sales Story Lead", "status": "approved", "why": "The seller-facing acquisitions sales story: engaged-with-principals, diligence-up-front, expect-to-close-at-offer.", "doing": "Drafted from the acquisitions sales-story slide; approved and locked.", "sources": ["acquisitions sales-story slide (slide 11)"]}, {"account": "EOS Scorecard — weekly refresh", "stage": "Enablement", "days": "Mon", "owner": "EOS Scorecard Lead", "status": "released", "why": "The BRI weekly scorecard: six KPIs against the playbook targets, two amber this week.", "doing": "Auto-refreshed from this week's activity and released to the L10 weekly; no approval gate.", "sources": ["360 EOS Scorecard — BRI", "playbook KPI targets"]}, {"account": "Investors — Ideal Client Profile", "stage": "Investors playbook", "days": "Tue", "owner": "ICP Lead", "status": "released", "why": "The investor ICP: business owners and family offices, $20M+, repeat real-estate investors who value cash flow and transparency.", "doing": "Drafted from the investor ICP slide, approved, and released into the playbook the principals already use on calls.", "sources": ["investor ICP slide (slide 34)"]}]};
+
+const MARKETER={"brainLine": "The engine knows 360's positioning, its framework, and its track record across the client roster. It produces only what a campaign asks for, aimed at a named prospect segment.", "set": [{"type": "longform", "title": "Why a stalled sales team isn't a hiring problem — it's a process problem", "aim": {"who": "CEOs and owners of $5-50MM companies whose sales growth has flatlined", "trigger": "Top-of-funnel campaign needs a credibility anchor that reframes the buyer's problem"}, "brandLabel": "360 Consulting", "grounding": ["the 360 fractional-VP-of-Sales model", "the Sales Xceleration framework (the five sales-org scope areas)", "the Greywater and Blue Ridge engagement outcomes"], "presets": ["Why a stalled sales team isn't a hiring problem", "The five things every sales org is missing when growth stalls", "What a fractional VP of Sales actually does in the first 90 days"], "dek": "When revenue plateaus, most owners reach for another rep or a new CRM. The teams that break the plateau fix the system first: the playbook, the process, the comp, and the leadership running it. Here is what that looks like, and why a fractional VP of Sales gets you there faster than a full-time hire.", "lead": "The owners who break a sales plateau aren't the ones who hire hardest. They're the ones who stop treating sales as a personality and start treating it as a system: a documented process, a real playbook, comp tied to the right behaviors, and a sales leader steering it every week.", "stat": {"big": "25+", "label": "years of sales leadership behind every 360 engagement"}, "sections": [{"h": "A plateau is a system telling you it's maxed out", "p": "When the same team that grew you to $8MM can't get you to $12MM, the people usually aren't the problem. The system is. There's no documented sales process, the playbook lives in the founder's head, comp rewards activity instead of outcomes, and nobody owns the number but the owner. 360 assesses all five of these at once against the Sales Xceleration framework, so you see the whole system, not one symptom."}, {"h": "A fractional VP of Sales is leadership without the full-time bet", "p": "Hiring a full-time VP of Sales is a six-figure, twelve-month gamble before you know if it worked. A 360 fractional VP brings 25+ years of sales leadership into your business immediately: building the playbook, installing the process, fixing the comp plan, and running the team week to week. You get senior sales leadership now, sized to where you actually are. We do the work for you, not a deck of recommendations you have to execute alone."}, {"h": "What changes in the first 90 days", "p": "Inside the first quarter, the sales motion gets documented, the pipeline gets a real stage-and-gate discipline, comp gets aligned to the behaviors that drive revenue, and the weekly scorecard goes live so the team manages to the number instead of hoping for it. The outcome isn't a strategy memo. It's a sales engine the business keeps running after we hand it back."}], "pullquote": "An owner doesn't want another rep to manage. They want a sales engine that runs without them.", "cta": {"headline": "See where your sales engine stands", "body": "We'll walk your team through the five-area assessment 360 runs at the start of every engagement, and show you exactly where the growth is leaking, before you commit to anything."}}, {"type": "infographic", "title": "The 360 Consulting track record", "aim": {"who": "Owners and CEOs evaluating 360 for the first time", "trigger": "Proof anchor for the outbound campaign and the first sales conversation"}, "brand": "360 CONSULTING", "grounding": ["the 360 engagement roster", "the Sales Xceleration framework", "delivered playbook and assessment outcomes"], "presets": ["The 360 Consulting track record", "What 'we do the work for you' looks like in numbers", "The fractional VP model, by the numbers"], "eyebrow": "Sales process consulting", "headline": "The 360 Consulting track record", "subtitle": "A fractional VP of Sales who builds the engine, then runs it with your team.", "stats": [{"n": "25+", "label": "Years of sales leadership", "context": "Behind every fractional VP engagement", "highlight": true}, {"n": "5", "label": "Sales-org areas assessed", "context": "People, Strategy, Process, Tools, Comp"}, {"n": "90", "label": "Days to a working sales engine", "context": "Playbook, process, comp, and scorecard live"}, {"n": "1", "label": "Proven framework", "context": "Sales Xceleration, run the same way every time"}], "sources": "360 Consulting engagement method — Sales Xceleration framework"}, {"type": "linkedin", "title": "Why we don't lead with hiring more reps", "author": "360 Consulting", "handle": "Fractional VP of Sales · Sales process consulting", "aim": {"who": "Owners and CEOs whose sales growth has stalled", "trigger": "Top-of-funnel outbound campaign, touch 1"}, "brand": "360 CONSULTING", "grounding": ["the 360 fractional-VP model", "the 'we do the work for you' positioning", "the five-area assessment voice"], "presets": ["Why we don't lead with hiring more reps", "What a fractional VP of Sales actually fixes first", "The plateau is the system, not the people"], "text": "An owner told me last week his sales were stuck and he was about to hire two more reps.\n\nI asked him one question: when a new rep starts Monday, what do you hand them?\n\nLong pause. There was no playbook. No documented process. No comp plan that rewarded the right behavior. Just a number and good luck.\n\nTwo more reps into that system doesn't fix the plateau. It just spreads the same broken process across more people.\n\nThis is why we lead with the system, not the headcount. We build the playbook, install the process, fix the comp, and run the team week to week as your fractional VP of Sales. 25+ years of sales leadership, doing the work for you, sized to where your business actually is.\n\nHire the rep after the engine is built. Not before.", "tags": ["#sales", "#salesleadership", "#fractionalexecutive"], "reactions": "214", "comments": "37"}, {"type": "newsletter", "title": "The 360 Sales Leadership Brief", "issue": "June 2026", "aim": {"who": "Owners and sales leaders on the 360 list", "trigger": "Monthly cadence; one client outcome + one framework idea"}, "brand": "360 CONSULTING", "grounding": ["this month's engagement outcomes", "the five-area assessment", "the fractional-VP method"], "presets": ["This month: an outcome, a framework idea, a tip", "What we shipped for clients this month", "The 360 Sales Leadership Brief, June"], "dek": "One client engine went live, one plateau broke, and a reminder on the one number most owners aren't watching. The short version of 360's month.", "stat": {"n": "90", "label": "days from kickoff to a working sales engine in a typical 360 engagement"}, "items": [{"h": "A sales engine went live", "p": "A new client engagement crossed from assessment to live sales engine this month: documented playbook, stage-and-gate pipeline, a comp plan tied to the right behaviors, and a weekly scorecard the team now runs themselves. The fractional-VP model is what makes that 90-day turn possible: leadership in the business, doing the work, not handing over a deck."}, {"h": "A plateau broke", "p": "Another client that had been flat for three quarters started moving again, not from new reps but from fixing the process underneath them. The same team, a better system. That's almost always where stalled growth actually lives."}, {"h": "The number most owners miss", "p": "Most owners watch revenue and close rate. The leading number that predicts both is qualified-pipeline coverage, and almost nobody tracks it weekly. If you only add one line to your scorecard this month, make it that. It tells you what next quarter looks like before next quarter arrives."}], "cta": "See the assessment we run first"}]};
+
+const CHAT={"agent": "360 Sales Engine", "tagline": "One engine over every 360 client engagement and the BD pipeline — every meeting and file captured to the 360 data lake. Ask it what needs you across all your clients, cited — and it generates any artifact the 360 agents produce: a playbook section, a Phase One assessment, a comp plan.", "starters": ["What needs me across all my clients today?", "What did the agents surface overnight?", "Cascade comp plan — the May meetings disagree, what do I tell them?", "Where does my BD pipeline stand?", "Why is the Tindall deal stalling?"], "exchanges": [{"match": ["what needs me", "all my clients", "across", "needs me", "today", "what needs"], "headline": "Five things need your call today across four clients — three are agent-drafted and waiting, two are stuck on a decision only you can make.", "sections": [{"l": "Waiting on your yes", "t": "Three deliverables the agents drafted overnight are ready to ship: the Blue Ridge Acquisitions ICP (P1), the investor sales story (P3), and the Phase One Assessment (D1, due to Blue Ridge ahead of the workshop). Approving the ICP and sales story also unblocks the Sales Process Lead."}, {"l": "Stuck on a decision", "t": "Two are blocked on facts only the client can confirm: the Blue Ridge acquisitions value prop (the deck contradicts itself on the deal-size ceiling — $50MM or $150MM?) and the investor comp plan (the May 19 and May 26 principal meetings describe different commission structures). The agents flagged both instead of guessing."}, {"l": "My recommendation", "t": "Clear the three approvals first — they're two minutes each and one unblocks a downstream agent. Then settle the two decisions: the comp-plan contradiction needs a one-line answer from the principals, and the deal-size ceiling is a quick call to the client. Nothing here is waiting on more drafting."}], "sources": ["deliverables queue (3 pending approval)", "stuck bucket (2 blocked)", "captured Blue Ridge meetings"], "confidence": "84%", "followups": ["What did the agents surface overnight?", "Cascade comp plan — the May meetings disagree, what do I tell them?", "Generate the Acquisitions ICP"]}, {"match": ["overnight", "agents surface", "surfaced", "while i", "last night", "what did the agents"], "headline": "Overnight the agents drafted four deliverables and flagged two contradictions — the highest-value one holds a 60k sf renewal that protects occupancy.", "sections": [{"l": "Drafted while you were out", "t": "The agents produced four finished deliverables grounded in the clients' own files: the Blue Ridge Acquisitions ICP, the investor sales story, the Phase One Assessment, and a Leasing Rep comp plan tied to the 95% occupancy KPI. Each opens as evidence, cited to the source file, not as a promise."}, {"l": "What they caught that matters", "t": "The Competitive Intelligence Lead built a fresh ATCAP battlecard before the next acquisitions bid, and the EOS scorecard refresh flagged two KPIs going amber (investor adds and one market's occupancy). The Value Prop and Comp Plan Leads both refused to guess on contradictory source material and surfaced the conflict instead."}, {"l": "My recommendation", "t": "Read the Phase One Assessment first — it's the one going to a client this week, and the bracketed numbers need your eyes before it releases. Everything else is queued and safe to clear in order."}], "sources": ["deliverables queue (4 drafted overnight)", "ATCAP battlecard", "360 EOS Scorecard — BRI"], "confidence": "81%", "followups": ["Build the Phase One Assessment", "What needs me across all my clients today?", "Where does my BD pipeline stand?"]}, {"match": ["cascade comp", "may meetings", "comp plan", "commission", "disagree", "what do i tell", "conflicting", "two structures"], "headline": "Two principal meetings describe different commission structures — I won't build the comp plan on a guess, so here's exactly what to ask.", "sections": [{"l": "The contradiction", "t": "The May 19 meeting notes describe a flat 2% raise fee; the May 26 notes describe a tiered structure (2% up to $1M, 1.5% above). Both are captured to the data lake, both can't be live. The investor comp plan is drafted and ready except for this one number."}, {"l": "Why it's surfaced, not guessed", "t": "The Comp Plan Lead read both meetings, saw they conflict, and stopped rather than pick one — because a comp plan built on the wrong structure is worse than a late one. This is the engine deferring to you on the one fact it can't resolve from the record."}, {"l": "What to tell them", "t": "Send the principals one line: 'Confirming the current investor raise fee — flat 2% (May 19) or tiered 2% / 1.5% above $1M (May 26)?' The moment you point me at the live one, the comp plan ships. Everything else in it is already done."}], "sources": ["May 19 meeting notes", "May 26 meeting notes", "investor comp plan (drafted, blocked)"], "confidence": "88%", "followups": ["Draft the Leasing comp plan", "What needs me across all my clients today?"]}, {"match": ["bd pipeline", "my pipeline", "pipeline stand", "business development", "book of business", "where does my", "deals"], "headline": "Seven deals across four consultants: one just closed, two proposals are live and on track, and Tindall is the one slipping.", "sections": [{"l": "Moving well", "t": "Greywater Industrial closed last week and is handed to delivery. Cascade Freight (Chris) and Summit Med Devices (Dean) both have proposals out and are on track — Cascade follows up after Thursday's board meeting, Summit has a reference call set with a current client. Harborline and Brightway are early but progressing."}, {"l": "Needs attention", "t": "Tindall Manufacturing (Maya, Negotiation) is stalling — strong fit, but procurement is slow-walking the contract. It's the only deal flagged off-track, and it's the furthest along, so it's where a nudge pays the most."}, {"l": "My recommendation", "t": "Back Maya on Tindall this week — the champion's been asked to apply internal pressure, but a peer call from you or a sharpened close plan moves it faster than waiting on procurement. Cascade and Summit just need their scheduled follow-ups to land."}], "sources": ["BD pipeline (7 deals)", "Cascade discovery call 6-02", "Tindall SOW draft + stakeholder map"], "confidence": "80%", "followups": ["Why is the Tindall deal stalling?", "What needs me across all my clients today?"]}, {"match": ["tindall", "stalling", "stalled", "negotiation", "procurement", "why is the tindall"], "headline": "Tindall isn't stalled on fit or price — it's stuck in procurement, and the champion is the lever.", "sections": [{"l": "The record", "t": "Tindall Manufacturing (Maya, Negotiation) is a strong fit and terms are agreed — but procurement is slow-walking the contract. It's the most advanced deal in the pipeline and the only one flagged off-track, so the cost of it slipping is the highest."}, {"l": "Where it's actually stuck", "t": "This is a process stall, not a deal-quality stall. The stakeholder map shows the champion wants it; the friction is internal contracting cycle time. Holding terms is right — discounting to unstick a procurement queue trains the buyer to slow-walk again."}, {"l": "My recommendation", "t": "Keep terms held and put weight behind the champion: give them a one-page internal business case they can forward, and set a soft date ('we'd want to kick off by month-end') to create a reason for procurement to move. A peer call from you to their sponsor is the faster lever if the champion stays blocked."}], "sources": ["BD pipeline — Tindall (Negotiation)", "Tindall SOW draft", "Tindall stakeholder map"], "confidence": "79%", "followups": ["Where does my BD pipeline stand?", "What needs me across all my clients today?"]}, {"match": ["state", "playbook", "where are we", "engagement", "blue ridge playbook"], "headline": "The Blue Ridge playbook is ~70% drafted: all three motions have ICP and sales story; process gates and comp are the gap.", "sections": [{"l": "What's done", "t": "Acquisitions, Leasing, and Investors each have a drafted Ideal Client Profile, value proposition, and sales story, pulled from BRI's own deck and every captured Blue Ridge meeting. Six deliverables are in the consultant's queue waiting on approval, including the Phase One Assessment."}, {"l": "What's the gap", "t": "The sales-process phase gates exist in the deck per motion but aren't wired into a CRM or a scorecard the team runs weekly. Comp-to-KPI alignment is drafted for Leasing only. The EOS scorecard is built but two KPIs are amber."}, {"l": "My recommendation", "t": "Approve the Acquisitions ICP and the investor sales story first (they unblock the Sales Process Lead), then run the Phase One Assessment with Chris in the workshop to validate the bracketed numbers before the comp plans go to the principals."}], "sources": ["BRI-360 Playbook deck", "deliverables queue (6 pending)", "360 EOS Scorecard — BRI"], "confidence": "82%", "followups": ["Generate the Acquisitions ICP", "Build the Phase One Assessment", "What needs me across all my clients today?"]}, {"match": ["gip", "renewal", "leasing renewal", "rate before discovery"], "headline": "The GIP renewal is stalled on a rate-before-discovery loop, not on price.", "sections": [{"l": "The record", "t": "Proposal out 19 days. The broker keeps asking for rates before discovery is complete, which the leasing playbook's Phase 3 explicitly says to slow-roll. It's a 60k sf renewal that holds occupancy at GIP."}, {"l": "Pattern from the playbook", "t": "BRI's own leasing process puts expectation-setting before rate for a reason: sharing rates pre-qualification trains the broker to shop you. The deals that hold rate are the ones where value was shown first."}, {"l": "My recommendation", "t": "Send the slow-roll reply the Leasing Agent drafted: show the space value and the proven process, set the discovery expectation, then quote. Hold to the GIP occupancy target before conceding rate."}], "sources": ["BRI Leasing phase gates (Phase 3-4)", "GIP occupancy KPI", "tenant ICP"], "confidence": "78%", "followups": ["Draft the Leasing comp plan", "What needs me across all my clients today?"]}], "generates": [{"match": ["acquisitions icp", "icp", "ideal client", "acquisition profile"], "artifact": "playbook", "kind": "Playbook section · PDF", "title": "Acquisitions Ideal Client Profile — Blue Ridge", "file": "artifacts/out/playbook-bri-acquisitions-icp.pdf", "sources": ["BRI-360 Playbook deck", "current portfolio profile", "360 playbook format"], "line": "The Ideal Acquisition Profile across building / owner / geographic, with an explicit not-ideal column."}, {"match": ["phase one", "assessment", "phase 1"], "artifact": "assessment", "kind": "Assessment · PDF", "title": "Phase One Assessment — Blue Ridge Sales Engine", "file": "artifacts/out/phase-one-assessment-bri.pdf", "sources": ["Blue Ridge 360 SOW", "company-goals slide", "EOS scorecard", "PI behavioral reports"], "line": "Five lenses (People / Strategy / Process / Tools / Comp), two structural gaps, four quick wins, validation questions."}, {"match": ["comp plan", "compensation", "leasing comp"], "artifact": "comp", "kind": "Comp plan · PDF", "title": "Leasing Rep Compensation Plan — Blue Ridge", "file": "artifacts/out/comp-plan-bri-leasing.pdf", "sources": ["leasing KPIs (95% occupancy)", "DFW market comp ranges", "360 comp-plan format"], "line": "70/30 base-to-variable, occupancy accelerator, tied to BRI's own leasing KPIs."}]};
+
+const GUIDE={"sub": "Walk it in order. Each step drives the live screen, then say the line. The screen is the truth.", "groups": [{"name": "The deliverables queue", "steps": [{"t": "Pre-generated, waiting on approval", "x": "Six deliverables the engine drafted overnight, each grounded in a real Blue Ridge file. The consultant opens to a review queue, not a blank page.", "go": "rep"}, {"t": "A deliverable opens as evidence", "x": "Open the Acquisitions ICP and hit Ask. The engine shows what it's grounded in, cited from BRI's own deck.", "go": "rep", "arg": 1}, {"t": "Redraft in the client's voice", "x": "Pick the investor sales story, hit Redraft. It rewrites grounded in BRI's 30-second commercials.", "go": "rep", "arg": 2}]}, {"name": "The delivery roll-up", "steps": [{"t": "Every deliverable, by status", "x": "All twelve playbook deliverables across the three motions, by status: drafted, in review, approved, released. Each traceable to the source it's grounded in. Click one to expand.", "go": "manager"}]}, {"name": "The campaign studio", "steps": [{"t": "Outreach, grounded and aimed", "x": "Each piece leads with who it's aimed at and what it's grounded in. The artifact is the receipt; the grounding is the product.", "go": "content"}, {"t": "Drafted live from the engine", "x": "Hit Draft on the investor LinkedIn post. It reads the brain and writes it in BRI's voice, real sources.", "go": "content"}]}, {"name": "The Sales Engine — one brain", "steps": [{"t": "Ask the engine", "x": "Ask the state of the Blue Ridge playbook. It answers across all three motions, cited.", "go": "chat", "arg": "What's the state of the Blue Ridge playbook?"}, {"t": "Generate a playbook section", "x": "Ask it to generate the Acquisitions ICP. It produces the official PDF a consultant hands the client.", "go": "chat", "arg": "Generate the Acquisitions ICP"}, {"t": "Generate the assessment", "x": "Build the Phase One Assessment: five lenses, gaps, quick wins. Official PDF.", "go": "chat", "arg": "Build the Phase One Assessment"}]}]};
+
+const PORTALS={"sub": "Every 360 client's Sales OS portal, in one place. 360 builds and hosts each one; open a client to preview exactly what they see. One is live today; the rest are in build as their playbooks come together.", "clients": [{"name": "Blue Ridge Industrial", "sector": "Industrial real estate private equity · Dallas", "status": "ready", "statusLabel": "Live", "url": "http://127.0.0.1:8773/index.html", "note": "Sales OS live: scorecard, pipeline, the three-motion playbook, and the Ask-AI assistant grounded in their KB."}, {"name": "Cascade Freight Systems", "sector": "Logistics & 3PL", "status": "building", "statusLabel": "Building", "note": "Phase One Assessment in review; pipeline and scorecard wiring next."}, {"name": "Harborline Capital Partners", "sector": "Private investment management", "status": "building", "statusLabel": "Building", "note": "Playbook drafting underway: ICP, value proposition, and sales story."}, {"name": "Brightway Dental Group", "sector": "Multi-site dental care", "status": "discovery", "statusLabel": "Discovery", "note": "Discovery workshop scheduled; intake transcripts captured to the data lake."}, {"name": "Tindall Manufacturing", "sector": "Industrial equipment", "status": "discovery", "statusLabel": "Discovery", "note": "Intake complete; the engagement is being scoped."}]};
+
+const PIPELINE={"_note": "360's own business-development pipeline — prospective clients each consultant is working. Chris and the team are peers; everyone sees everyone's deals. Deal sizes are intentionally omitted. The structured agent fields are what the background agents surfaced per deal.", "deals": [{"account": "Cascade Freight Systems", "client": "Logistics & 3PL", "stage": "Proposal", "owner": "Chris G.", "status": "on track", "why": "Warm intro off a Blue Ridge reference; they want a fractional VP to build a repeatable sales motion before they scale.", "doing": "Proposal is out; following up after their board meeting Thursday.", "headline": "Proposal is in the buyer's hands and the agents read it as close — the board meeting Thursday is the gate, and the champion is carrying it.", "signals": [{"label": "Hiring a VP of Sales", "detail": "Reposted a VP Sales req twice in 60 days, then pulled it — the classic build-vs-hire moment the fractional model displaces."}, {"label": "Board pressure on growth", "detail": "Intake notes name a Thursday board meeting where the sales plan is on the agenda; timing the proposal to land before it was deliberate."}, {"label": "Reference momentum", "detail": "Opened the Blue Ridge case study link three times this week, twice from the COO's device — they're socializing it internally."}], "pack": {"title": "Buyer pack — Cascade Freight Systems", "line": "Compiled overnight from the discovery transcript, the public footprint, and the 360 logistics playbook lens.", "items": ["Sales org today: 4 AEs, no sales leader, owner still closing the top accounts personally — single-point-of-failure on revenue.", "Motion gap: inbound-dependent, no outbound discipline, no defined stages — exactly the repeatable-motion build 360 sells.", "Growth trigger: just signed a regional shipper that doubles lanes; they need process before headcount, not after."], "sources": ["Discovery call 6-02 transcript", "Cascade public job posts", "360 logistics playbook lens"]}, "stakeholders": [{"name": "Dana Reyes", "role": "COO — sponsor", "kind": "champion"}, {"name": "Mark Olsen", "role": "Founder / CEO — economic buyer", "kind": "economic"}, {"name": "Priya Anand", "role": "CFO — guards the spend", "kind": "blocker"}, {"name": "The 4 AEs", "role": "Future users of the motion", "kind": "neutral"}], "nextMove": {"drafted": true, "channel": "Email to Dana, pre-board", "body": "One-pager that arms Dana for the board: the three-line case (single-point-of-failure on the founder, doubled lanes, no motion), the 90-day build milestones, and the one ask — a yes to start, not a yes to everything. Holds price; leads with the board's own growth language."}, "risks": [{"level": "med", "text": "CFO hasn't been in a room yet — the proposal could die on spend if Dana can't carry the ROI story alone."}, {"level": "low", "text": "Board could defer to next quarter; the one-pager is built to force a start-now decision."}], "waiting": {"on": "Chris", "ask": "Approve the pre-board one-pager to Dana, or send it yourself — it needs to land before Thursday."}, "sources": ["Discovery call 6-02", "Blue Ridge referral note"]}, {"account": "Brightway Dental Group", "client": "Multi-site dental", "stage": "Qualification", "owner": "Chris G.", "status": "on track", "why": "12-location group with no sales infrastructure; the founder already recognizes the gap.", "doing": "Booking the discovery workshop and sizing the engagement.", "headline": "Founder-recognized gap and a clean fit — the agents qualified it as real, and the only open question is scope, not interest.", "signals": [{"label": "Founder named the gap first", "detail": "On the intake call the founder said 'we grow by referral and luck' unprompted — the buyer is pre-sold on the problem."}, {"label": "Multi-site sprawl", "detail": "12 locations, each office manager running its own patient-acquisition by feel — no shared motion, no scorecard, the exact 360 build."}, {"label": "Funded for growth", "detail": "LinkedIn shows a recent private-equity recap; growth mandate plus no sales infrastructure is a fast-qualifying combination."}], "pack": {"title": "Buyer pack — Brightway Dental Group", "line": "Assembled from the intake transcript and the public footprint; the agents are sizing the engagement, not yet proposing.", "items": ["No sales leader across 12 sites; patient acquisition is local marketing plus walk-in, nothing repeatable.", "PE-backed roll-up thesis — they buy practices and need a growth engine to justify the multiple.", "Fast-qualifier: the founder owns the decision and already agrees there's a gap; the work is scoping, not convincing."], "sources": ["Intake call transcript", "Brightway public footprint", "PE recap signal"]}, "stakeholders": [{"name": "Dr. Lena Osei", "role": "Founder / CEO — decision maker", "kind": "champion"}, {"name": "PE operating partner", "role": "Backs the growth mandate", "kind": "economic"}, {"name": "Office managers (12)", "role": "Run acquisition locally today", "kind": "neutral"}], "nextMove": {"drafted": true, "channel": "Discovery workshop invite + agenda", "body": "Workshop invite with a pre-read: a one-page map of where Brightway's patient-acquisition leaks across the 12 sites, framed as the questions the workshop will answer. Booking it is the qualifier — a yes to the workshop is a yes to the engagement shape."}, "risks": [{"level": "med", "text": "Scope could balloon to all 12 sites at once; the agents recommend a 3-site pilot to prove the motion before the roll-out."}, {"level": "low", "text": "PE partner not yet met — economic buyer is one layer back from the founder."}], "waiting": {"on": "Chris", "ask": "Pick the workshop date and send the drafted invite + pre-read, then decide pilot-3 vs all-12 for the sizing."}, "sources": ["Intake call", "LinkedIn signal"]}, {"account": "Greywater Industrial", "client": "Industrial services", "stage": "Won", "owner": "Chris G.", "status": "won", "why": "Closed last week; kickoff scheduled. A clean fit for the playbook build.", "doing": "Handed to delivery; onboarding the engagement.", "headline": "Closed and in onboarding — the engagement folder is already seeding from the discovery record, and the agents have flagged an expansion lane before kickoff.", "delivery": [{"label": "SOW signed & countersigned", "state": "done", "detail": "Executed last week; terms and start date locked."}, {"label": "Engagement folder provisioned", "state": "done", "detail": "Discovery transcript and intake notes captured to the data lake; the playbook agents have grounding to start from."}, {"label": "Kickoff workshop", "state": "active", "detail": "Scheduled; the agents have pre-drafted the agenda and the five-lens assessment skeleton off the discovery record."}, {"label": "Phase One Assessment", "state": "queued", "detail": "Will draft the moment the kickoff confirms the org map — same shape that ran for Blue Ridge."}], "health": {"score": "Strong", "note": "Clean close, champion engaged, no open commercial threads. First delivery milestone is the kickoff, on schedule."}, "expansion": [{"label": "Second division", "detail": "Discovery surfaced a separate field-services arm with its own sales gap — a natural second engagement once the first motion proves out."}, {"label": "Reference candidate", "detail": "Champion already offered to be a reference; the agents have tagged them for the case-study pipeline."}], "waiting": {"on": "Chris", "ask": "Confirm the kickoff agenda the agents pre-drafted so the Phase One Assessment can start."}, "sources": ["Signed SOW"]}, {"account": "Harborline Capital Partners", "client": "Private investment", "stage": "Discovery", "owner": "Dean R.", "status": "on track", "why": "Inbound from a webinar; the investor-relations team wants outbound discipline.", "doing": "Second discovery call scheduled; mapping stakeholders.", "headline": "Inbound interest is real but early — the agents are still mapping who actually owns the decision.", "signals": [{"label": "Webinar inbound", "detail": "Came from the 360 webinar and booked a call same-day — warm, self-initiated interest."}, {"label": "IR wants outbound", "detail": "Notes show the investor-relations team frustrated with referral-only growth; they're asking for discipline they don't have."}], "pack": {"title": "Buyer pack — Harborline Capital Partners", "line": "Early grounding from the webinar lead notes and first call; thin until discovery call two.", "items": ["IR-led interest, but the economic buyer (managing partner) hasn't surfaced yet.", "Outbound is net-new for them — bigger change-management lift than a process tune-up."], "sources": ["Webinar lead notes", "Discovery call 1 notes"]}, "stakeholders": [{"name": "IR lead", "role": "Inbound contact — sponsor", "kind": "champion"}, {"name": "Managing partner", "role": "Economic buyer — not yet met", "kind": "economic"}], "nextMove": {"drafted": true, "channel": "Discovery call 2 agenda", "body": "Agenda built to pull the managing partner into the room and pressure-test whether the appetite for outbound is real or aspirational."}, "risks": [{"level": "med", "text": "Decision owner unmapped — the deal can't qualify until the managing partner is in a call."}], "waiting": {"on": "Dean R.", "ask": "Run discovery call 2 with the managing partner present, per the drafted agenda."}, "sources": ["Webinar lead", "intake notes"]}, {"account": "Summit Med Devices", "client": "Medical devices", "stage": "Proposal", "owner": "Dean R.", "status": "on track", "why": "Referral from Tindall; wants the same playbook build their peer got.", "doing": "Proposal sent; reference call set with a current client.", "headline": "Peer-referral deal with a reference call set — the agents read it as warm and de-risked.", "signals": [{"label": "Peer referral", "detail": "Came in off Tindall wanting the same build; referral deals close faster and discount less."}, {"label": "Reference requested", "detail": "Asked for a reference call — a late-stage buying signal, not a stalling one."}], "pack": {"title": "Buyer pack — Summit Med Devices", "line": "Grounded in the referral context and the discovery call; mirrors the Tindall engagement shape.", "items": ["Wants a near-copy of the peer's playbook build — low scoping ambiguity.", "Regulated-sales nuance (med-device reps) is the one place the playbook needs a tailored lens."], "sources": ["Tindall referral", "Discovery call notes"]}, "stakeholders": [{"name": "VP Commercial", "role": "Sponsor + likely buyer", "kind": "champion"}, {"name": "Tindall contact", "role": "Referrer / reference", "kind": "neutral"}], "nextMove": {"drafted": true, "channel": "Post-reference-call follow-up", "body": "Follow-up queued to fire right after the reference call, restating the Tindall-equivalent scope and asking for the start date."}, "risks": [{"level": "low", "text": "Med-device regulatory lens needs tailoring — flagged so the proposal doesn't read as a generic copy."}], "waiting": {"on": "Dean R.", "ask": "Hold the reference call, then approve the queued follow-up."}, "sources": ["Referral", "discovery call"]}, {"account": "Tindall Manufacturing", "client": "Industrial equipment", "stage": "Negotiation", "owner": "Maya P.", "status": "stalling", "why": "Strong fit, but procurement is slow-walking the contract.", "doing": "Holding terms; asked the champion to apply internal pressure.", "headline": "Sold on the work, stuck in procurement — the agents flag this as a process stall, not a lost deal.", "signals": [{"label": "Champion still pushing", "detail": "The sponsor replied within the hour to the last note — internal will is intact; the friction is procurement, not interest."}, {"label": "Terms, not price", "detail": "Redlines are all on liability and notice clauses, not the fee — a sign they intend to sign."}], "pack": {"title": "Buyer pack — Tindall Manufacturing", "line": "Grounded in the SOW draft and the stakeholder map; the blocker is structural, not commercial.", "items": ["Strong fit on the work; the only open items are contract terms in legal/procurement.", "Champion has internal capital but limited procurement pull — needs air cover from the economic buyer."], "sources": ["SOW draft", "Stakeholder map"]}, "stakeholders": [{"name": "Ops VP", "role": "Champion — wants this", "kind": "champion"}, {"name": "Procurement lead", "role": "Slow-walking the paper", "kind": "blocker"}, {"name": "Division GM", "role": "Economic buyer — can unstick it", "kind": "economic"}], "nextMove": {"drafted": true, "channel": "Note to the champion + GM", "body": "Drafted a two-line nudge giving the champion language to take to the GM: reframe the delay as a cost of waiting, ask the GM to set a procurement deadline. Holds terms; no concession offered."}, "risks": [{"level": "high", "text": "Stall risk compounds — every week in procurement raises the odds it slips a quarter. Needs the GM to set a date."}, {"level": "med", "text": "If terms get re-opened on liability, legal could re-anchor the whole negotiation."}], "waiting": {"on": "Maya P.", "ask": "Decide whether to escalate to the division GM now, or give the champion one more week — the drafted nudge is ready either way."}, "sources": ["SOW draft", "stakeholder map"]}, {"account": "Northwind Logistics", "client": "3PL", "stage": "Prospect", "owner": "Jordan K.", "status": "on track", "why": "Cold outreach landed; they just posted a VP Sales role we can displace with the fractional model.", "doing": "Nurture sequence running; first call requested.", "headline": "Cold outreach caught a live hiring signal — the agents are nurturing toward a first call.", "signals": [{"label": "Open VP Sales req", "detail": "Just posted a VP Sales role — the exact hire the fractional model displaces, and a timing window to interrupt the search."}, {"label": "Engaged the sequence", "detail": "Opened all three nurture touches and clicked the case study; warm enough to ask for the call."}], "pack": {"title": "Buyer pack — Northwind Logistics", "line": "Light early grounding from the job-post signal and the nurture engagement.", "items": ["Active VP Sales search = a budget already allocated to the problem 360 solves.", "No relationship yet — the play is to land the first call before they interview candidates."], "sources": ["Job-post signal", "Nurture engagement data"]}, "stakeholders": [{"name": "Unknown decision owner", "role": "To be mapped on first call", "kind": "neutral"}], "nextMove": {"drafted": true, "channel": "First-call request", "body": "Drafted a direct ask referencing the open req: 'before you interview, see the fractional alternative.' Built to convert the warm engagement into a booked call."}, "risks": [{"level": "med", "text": "They could hire before we get the call — the open req is a clock, not just a signal."}], "waiting": {"on": "Jordan K.", "ask": "Approve the first-call request that references the open VP Sales req, while the window is open."}, "sources": ["Job-post signal"]}]};
+
+const FILES={"name": "Files", "children": [{"name": "Blue Ridge Industrial", "children": [{"name": "Playbook", "children": [{"name": "BRI-360 Playbook.pptx"}, {"name": "BRI 30 second commercials.docx"}, {"name": "BRI-360 Consulting ICP-VP-Process_draft for AI.pptx"}, {"name": "Instructions for 360 Consulting Playbook.docx"}]}, {"name": "Meeting Agendas", "children": [{"name": "360-EOS Scorecard_BRI.xlsx"}, {"name": "BRI Behavioral Questions.docx"}, {"name": "BRI-360 Sales 1-1 Meeting.docx"}, {"name": "BRI-360 RevOps 1-1 Meeting.docx"}]}, {"name": "PI", "children": [{"name": "Owner - Michael_Trapani_BehavioralReport.pdf"}, {"name": "Owner - Nate_Leifeld_BehavioralReport.pdf"}, {"name": "Analyst - John_Sokolowski_BehavioralReport.pdf"}, {"name": "Property Management - Dee_Milton_BehavioralReport.pdf"}]}, {"name": "Leasing", "children": [{"name": "BRI Lease Analysis.xlsx"}, {"name": "BRI Leasing Timeline.xlsx"}, {"name": "BRI Leasing Timeline - Internal Leasing Process.xlsx"}]}, {"name": "Acquisitions Pipeline", "children": [{"name": "Monday.com - Acquisition Pipeline.xlsx"}, {"name": "Dead Deals.xlsx"}]}, {"name": "CRM", "children": [{"name": "BRI Sales Process for CRM.pptx"}, {"name": "CRM Roadmap.docx"}, {"name": "BRI Gantt.png"}]}, {"name": "Recent Deals Won", "children": [{"name": "Acquisitions - BRI Track Record - Investment Performance.pdf"}, {"name": "Equity - BRI Track Record.docx"}, {"name": "BRI Leasing Summary 03.03.25.xlsx"}]}, {"name": "Workshops", "children": [{"name": "BRI-360 Consulting Acquisition Homework.pptx"}, {"name": "BRI-360 Consulting ICP-VP-Process_working.pptx"}, {"name": "BRI-360 Consulting Leasing Story.pptx"}]}, {"name": "Agreements", "children": [{"name": "Blue Ridge 360 SOW 1-21-2025.docx"}, {"name": "Blue Ridge 360 SOW.docx"}]}]}, {"name": "Cascade Freight Systems", "children": [{"name": "Discovery", "children": [{"name": "Intake call 2026-05-28.docx"}, {"name": "Phase One Assessment - draft.docx"}]}, {"name": "Agreements", "children": [{"name": "Cascade 360 SOW - draft.docx"}]}]}, {"name": "Harborline Capital Partners", "children": [{"name": "Discovery", "children": [{"name": "Webinar lead notes.docx"}, {"name": "Discovery call 2 - agenda.docx"}]}]}, {"name": "Brightway Dental Group", "children": [{"name": "Discovery", "children": [{"name": "Intake call.docx"}]}]}, {"name": "Tindall Manufacturing", "children": [{"name": "Agreements", "children": [{"name": "Tindall SOW - draft.docx"}]}]}, {"name": "Campaigns", "children": [{"name": "360 Consulting LinkedIn Campaign Report - Nova.docx"}, {"name": "Email Copy - Nova AI Assistant.docx"}]}, {"name": "Training", "children": [{"name": "Sales Xceleration Framework.pptx"}]}, {"name": "Assets", "children": [{"name": "360 Sales Engine.pptx"}, {"name": "360 Logo.png"}]}, {"name": "Recruiting", "children": [{"name": "Open roles - fractional VPs.docx"}]}]};
+
+const FAVORITES=[
+  {id:"inbox",label:"Inbox",icon:"i-inbox",filter:"attention"},
+  {id:"completed",label:"Completed",icon:"i-check2",filter:"completed"},
+  {id:"sent",label:"Approved by me",icon:"i-sent",filter:"sent"},
+  {id:"flagged",label:"Flagged",icon:"i-flag",filter:"flagged"},
+];
+const RAIL=[
+  {id:"inbox",icon:"i-inbox",badge:7},
+  {id:"insights",icon:"i-chart"},
+  {id:"content",icon:"i-doc"},
+  {id:"chat",icon:"i-chat"},
+  {id:"portals",icon:"i-portals"},
+];
+
+/* ====================== STATE ====================== */
+let pivot="attention";          // attention | completed | all
+let selId=INBOX[0].id;
+try{const _q=new URLSearchParams(location.search).get('sel');if(_q){const _n=parseInt(_q);if(INBOX.some(m=>m.id===_n))selId=_n;}}catch(e){}
+let openAreas={enablement:false,delivery:false,growth:true,finance:false};
+let scope="inbox";              // which folder/lead filter — "inbox" or "L:E3" etc.
+
+/* ====================== RAIL ====================== */
+function renderRail(){
+  document.getElementById("rail").innerHTML=
+    RAIL.map((r,i)=>`<button class="rail-i ${i===0?'active':''}" title="${r.id}">
+      <svg class="ico"><use href="#${r.icon}"/></svg>${r.badge?`<span class="b">${r.badge}</span>`:""}
+    </button>`).join("")+`<div class="rail-sp"></div>`;
+}
+
+/* ====================== FOLDER TREE ====================== */
+function unreadFor(area){ return INBOX.filter(m=>m.area===area && !m.read).length; }
+function renderFolders(){
+  const fav=FAVORITES.map(f=>{
+    const active = scope==="inbox" && f.id==="inbox" ? "active":"";
+    const n = f.id==="inbox" ? INBOX.filter(m=>!m.read).length : (f.id==="completed"?2:0);
+    return `<button class="fl-item ${active}" data-fav="${f.id}">
+      <svg class="ico"><use href="#${f.icon}"/></svg><span class="nm">${f.label}</span>
+      ${n?`<span class="fl-badge">${n}</span>`:""}</button>`;
+  }).join("");
+  const areas=AREAS.map(a=>{
+    const u=unreadFor(a.id);
+    const head=`<button class="fl-area ${openAreas[a.id]?'open':''}" data-area="${a.id}">
+        <svg class="ico chev" style="width:13px;height:13px"><use href="#i-chevron"/></svg>
+        <span class="sw" style="background:${AREA_COLOR[a.id]}"></span>
+        <span class="nm">${a.label}</span>
+        ${u?`<span class="fl-badge">${u}</span>`:`<span class="ct">${a.leads.length}</span>`}
+      </button>`;
+    const kids=openAreas[a.id] ? a.leads.map(l=>{
+      const u2=INBOX.filter(m=>m.code===l[0] && !m.read).length;
+      const act = scope==="L:"+l[0] ? "active":"";
+      return `<button class="fl-leadrow ${act}" data-lead="${l[0]}">
+        <span class="code" style="background:${AREA_COLOR[a.id]}">${l[0]}</span>
+        <span class="nm">${l[1]}</span>
+        ${u2?`<span class="b">${u2}</span>`:""}</button>`;}).join("") : "";
+    return head+kids;
+  }).join("");
+  document.getElementById("folders").innerHTML=
+    `<div class="fl-group"><svg class="ico"><use href="#i-chevron"/></svg>Favorites</div>${fav}`+
+    `<div class="fl-group" style="margin-top:6px"><svg class="ico"><use href="#i-chevron"/></svg>Org Brain</div>`+
+    `<button class="fl-item" data-fav="files"><svg class="ico"><use href="#i-files"/></svg><span class="nm">Files</span></button>`+
+    `<button class="fl-item" data-fav="skills"><svg class="ico"><use href="#i-skills"/></svg><span class="nm">Skills</span></button>`+
+    `<button class="fl-item" data-fav="kbs"><svg class="ico"><use href="#i-doc"/></svg><span class="nm">KBs</span></button>`+
+    `<button class="fl-item" data-fav="kgs"><svg class="ico"><use href="#i-people"/></svg><span class="nm">KGs</span></button>`+
+    `<div class="fl-group" style="margin-top:6px"><svg class="ico"><use href="#i-chevron"/></svg>Areas &amp; Leads</div>${areas}`;
+  // bind
+  document.querySelectorAll(".fl-item[data-fav]").forEach(el=>el.onclick=()=>{ if(el.dataset.fav==="inbox"){scope="inbox";renderAll();} });
+  document.querySelectorAll(".fl-area").forEach(el=>el.onclick=()=>{ const a=el.dataset.area; openAreas[a]=!openAreas[a]; renderFolders(); });
+  document.querySelectorAll(".fl-leadrow").forEach(el=>el.onclick=()=>{ scope="L:"+el.dataset.lead; const first=INBOX.find(m=>m.code===el.dataset.lead); if(first)selId=first.id; renderAll(); });
+}
+
+/* ====================== PIVOT + LIST ====================== */
+function visible(){
+  let items=INBOX;
+  if(scope.startsWith("L:")) items=items.filter(m=>m.code===scope.slice(2));
+  if(pivot==="attention") items=items.filter(m=>m.type==="appr"||m.type==="run");
+  // completed/all are illustrative; keep attention populated
+  return items;
+}
+function renderPivot(){
+  const att=INBOX.filter(m=>!m.read).length;
+  document.getElementById("pivot").innerHTML=`
+    <button class="piv ${pivot==='attention'?'active':''}" data-p="attention">Needs Attention ${att?`<span class="b">${att}</span>`:""}</button>
+    <button class="piv ${pivot==='completed'?'active':''}" data-p="completed">Completed</button>
+    <button class="piv ${pivot==='all'?'active':''}" data-p="all">All</button>`;
+  document.querySelectorAll(".piv").forEach(el=>el.onclick=()=>{pivot=el.dataset.p;renderList();renderPivot();});
+}
+function renderList(){
+  const items=visible();
+  document.getElementById("listMeta").textContent=`${items.length} request${items.length!==1?'s':''}`;
+  const groups=["Today","Yesterday","Last week"];
+  let html="";
+  groups.forEach(g=>{
+    const gi=items.filter(m=>m.grp===g);
+    if(!gi.length) return;
+    html+=`<div class="grp"><svg class="ico"><use href="#i-chevron"/></svg>${g}</div>`;
+    html+=gi.map(m=>msgRow(m)).join("");
+  });
+  if(pivot==="completed") html=`<div style="padding:40px;text-align:center;color:var(--fg-4);font-size:13px">Approved &amp; auto-completed requests appear here.</div>`;
+  document.getElementById("msglist").innerHTML=html;
+  document.querySelectorAll(".msg").forEach(el=>el.onclick=()=>{selId=parseInt(el.dataset.id);markRead(selId);renderAll();});
+  document.querySelectorAll(".act").forEach(el=>el.onclick=(e)=>{e.stopPropagation();});
+}
+function msgRow(m){
+  const sel=m.id===selId?"active":"";
+  const rd=m.read?"read":"unread";
+  const chip = m.type==="appr"
+    ? `<span class="chip appr"><svg class="ico" style="width:11px;height:11px"><use href="#i-check2"/></svg>Needs approval</span>`
+    : `<span class="chip run">FYI · completed</span>`;
+  const areaChip=`<span class="chip area" style="background:${AREA_COLOR[m.area]}">${m.code} · ${AREA_LABEL[m.area]}</span>`;
+  const actions = m.type==="appr" ? `<div class="msg-action">
+      <button class="act ok">Approve</button><button class="act">Edit</button><button class="act">Reject</button></div>`:"";
+  return `<div class="msg ${sel} ${rd}" data-id="${m.id}">
+    <div class="msg-av" style="background:${AREA_COLOR[m.area]}">${m.code}</div>
+    <div class="msg-main">
+      <div class="msg-top"><span class="msg-from">${m.from}</span><span class="msg-time">${m.time}</span></div>
+      <div class="msg-subj">${m.subj}</div>
+      <div class="msg-prev">${m.prev}</div>
+      <div class="msg-chips">${chip}${areaChip}</div>
+      ${actions}
+    </div></div>`;
+}
+function markRead(id){ const m=INBOX.find(x=>x.id===id); if(m)m.read=1; }
+
+/* ====================== READING PANE ====================== */
+function renderRead(){
+  const m=INBOX.find(x=>x.id===selId);
+  const r=document.getElementById("read");
+  if(!m){ r.innerHTML=`<div class="read-empty"><div><div class="big">Select a request</div>Your AI workforce drops what it needs from you here.</div></div>`; return; }
+  const diff = m.diff ? `<div class="rb-card"><div class="rb-card-h"><svg class="ico" style="width:14px;height:14px"><use href="#i-edit"/></svg>What changes if you approve</div>
+      <div class="rb-card-b"><div class="rb-diff">${m.diff.map(d=>{
+        if(d.startsWith("+"))return `<span class="add">${d}</span>`;
+        if(d.startsWith("-"))return `<span class="del">${d}</span>`;
+        return `<span>${d}</span>`;}).join("")}</div></div></div>`:"";
+  const tl = `<div class="rb-card"><div class="rb-card-h"><svg class="ico" style="width:14px;height:14px"><use href="#i-refresh"/></svg>How this Lead got here</div>
+      <div class="rb-card-b"><div class="tl">${m.tl.map(t=>`<div class="tl-row"><span class="tl-dot"></span><div class="tl-tx">${t[0]}</div><div class="tl-tm">${t[1]}</div></div>`).join("")}</div></div></div>`;
+  const chips = m.type==="appr"
+    ? `<span class="chip appr"><svg class="ico" style="width:11px;height:11px"><use href="#i-check2"/></svg>Needs approval</span><span class="chip area" style="background:${AREA_COLOR[m.area]}">${m.code} · ${AREA_LABEL[m.area]}</span>`
+    : `<span class="chip run">FYI · completed</span><span class="chip area" style="background:${AREA_COLOR[m.area]}">${m.code} · ${AREA_LABEL[m.area]}</span>`;
+  const toolbar = m.type==="appr"
+    ? `<button class="rt ok"><svg class="ico"><use href="#i-check"/></svg>Approve</button>
+       <button class="rt"><svg class="ico"><use href="#i-edit"/></svg>Edit</button>
+       <button class="rt no"><svg class="ico"><use href="#i-x"/></svg>Reject</button>
+       <button class="rt"><svg class="ico"><use href="#i-chat"/></svg>Ask a question</button>`
+    : `<button class="rt"><svg class="ico"><use href="#i-edit"/></svg>Open</button>
+       <button class="rt"><svg class="ico"><use href="#i-archive"/></svg>Archive</button>`;
+  r.innerHTML=`
+    <div class="read-head">
+      <div class="read-subj">${m.subj}</div>
+      <div class="read-from">
+        <div class="read-av" style="background:${AREA_COLOR[m.area]}">${m.code}</div>
+        <div><div class="read-fn">${m.from}</div><div class="read-fm">${AREA_LABEL[m.area]} · <a href="#">view Lead</a> · to You</div></div>
+        <div class="read-time">${m.grp}<br>${m.time}</div>
+      </div>
+      <div class="read-chips">${chips}</div>
+    </div>
+    <div class="read-toolbar">${toolbar}</div>
+    <div class="read-body">
+      ${m.body.map(p=>`<p class="rb-p">${p}</p>`).join("")}
+      ${diff}${tl}
+    </div>
+    <div class="reply-box"><svg class="ico"><use href="#i-chat"/></svg>Reply to ${m.from}…</div>`;
+}
+
+/* ====================== BOOT ====================== */
+function renderAll(){ renderRail(); renderFolders(); renderPivot(); renderList(); renderRead(); }
+renderAll();
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-portals" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol></svg>
+<div id="ax-toast" class="ax-toast"></div>
+<div id="ax-surface" class="ax-surface" hidden></div>
+<dialog id="dlv-modal" class="dlv-modal"><div class="dlv-head"><div class="dlv-title" id="dlv-title"></div><button class="dlv-x" id="dlv-x">✕</button></div><div class="dlv-scroll"><div id="dlv-body"></div></div></dialog>
+<button id="rcc-fab" class="rcc-fab"><span class="d"></span>Ask AI</button>
+<aside id="rcc-guide" class="rcc-guide"><div class="rcc-g-h"><div class="t">Demo guide</div><button class="rcc-g-x" id="rcc-g-x">×</button></div><div class="rcc-g-sub" id="rcc-g-sub"></div><div class="rcc-g-body" id="rcc-g-body"></div><div class="rcc-g-foot">This guide drives the live screen. If they ever disagree, the screen wins.</div></aside>
+<div id="pbx" class="pbx"><div class="pbx-frame"><div class="pbx-h"><span>Blue Ridge playbook &middot; finalize</span><span class="sp"></span><a href="http://127.0.0.1:8770/playbooks.html" target="_blank" rel="noopener">Open full &#8599;</a><button id="pbx-x" title="Close">&#10005;</button></div><iframe id="pbx-if" title="Playbook canvas" allow="microphone"></iframe></div></div>
+<script>
+/* Interaction layer. Every visible button is wired to a real, intentional result,
+   or visibly marked "not wired yet". The two pending surfaces (manager, marketer)
+   show an honest placeholder; the next smoke fills them. */
+(function(){
+  const toastEl=document.getElementById('ax-toast');
+  const surf=document.getElementById('ax-surface');
+  function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toastEl._t);toastEl._t=setTimeout(function(){toastEl.classList.remove('show');},2600);}
+  const PENDING={
+    manager:{t:'Manager roll-up',d:'The pipeline view: which deals are stalling, what each agent is doing about them, and why, every number traceable to its source. Wired in the next smoke.'},
+    content:{t:'Content studio',d:'The marketer surface: pick a format (cold-email sequence, LinkedIn carousel, long-form article) and the brain drafts it on-brand, with sources. Wired in the next smoke.'}
+  };
+  function showSurface(kind){
+    if(kind==='rep'){surf.hidden=true;return;}
+    if(kind==='manager'){renderManager();surf.hidden=false;return;}
+    if(kind==='content'){renderMarketer();surf.hidden=false;return;}
+    if(kind==='chat'){renderChat();surf.hidden=false;return;}
+    if(kind==='portals'){renderPortals();surf.hidden=false;return;}
+    const m=PENDING[kind]||{t:kind,d:'Wired in a later smoke.'};
+    surf.innerHTML='<div class="ax-pending"><div class="ax-pending-card"><div class="ax-pend-badge">Not wired yet &middot; next smoke</div><h2>'+m.t+'</h2><p>'+m.d+'</p><button class="ax-back" id="ax-back">&#8592; Back to the rep inbox</button></div></div>';
+    surf.hidden=false;
+    const back=document.getElementById('ax-back');
+    if(back)back.onclick=function(){showSurface('rep');bindRail();};
+  }
+  function fig(v,l){return '<div class="mgr-fig"><div class="v">'+(v==null?'—':v)+'</div><div class="l">'+l+'</div></div>';}
+  function renderManager(){
+    var M=(typeof MANAGER!=='undefined')?MANAGER:{figures:{},deals:[]};
+    var f=M.figures||{};
+    var rows=(M.deals||[]).map(function(d,i){
+      var cls=d.status==='blocked'?'stall':d.status==='released'?'won':'ok';
+      var label=d.statusLabel||(d.status==='blocked'?'needs input':d.status==='released'?'released':d.status==='approved'?'approved':'in review');
+      var badge='<span class="mgr-badge '+cls+'">'+label+'</span>';
+      var detail=(d.why||d.doing)?'<tr class="mgr-detail" id="mgrd-'+i+'" hidden><td colspan="5"><div class="inner">'+
+        '<div class="blk"><h4>What it is</h4><p>'+(d.why||'')+'</p></div>'+
+        '<div class="blk"><h4>What the agent did</h4><p>'+(d.doing||'')+'</p></div>'+
+        (d.sources?'<div class="src">Grounded in: '+d.sources.join('; ')+'</div>':'')+
+        '</div></td></tr>':'';
+      return '<tr class="mgr-row" data-i="'+i+'"><td><b>'+d.account+'</b></td><td>'+d.stage+'</td><td>'+d.days+'</td><td>'+d.owner+'</td><td>'+badge+'</td></tr>'+detail;
+    }).join('');
+    surf.innerHTML='<div class="mgr"><div class="mgr-head"><h2>Delivery &mdash; Blue Ridge engagement</h2>'+
+      '<div class="mgr-figs">'+fig(f.drafted,'drafted')+fig(f.inReview,'in review')+fig(f.approved,'approved')+fig(f.released,'released')+'</div>'+
+      '<button class="cmd primary mgr-nudge" id="mgr-nudge">Open the next for review</button></div>'+
+      '<table class="mgr-table"><thead><tr><th>Deliverable</th><th>Workstream</th><th>Age</th><th>Agent</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+      '<p style="font-size:11.5px;color:var(--fg-4);margin-top:12px">Click any deliverable to see what it is, what the agent did, and the source it\'s grounded in. Back to the deliverables queue from the inbox icon on the left.</p></div>';
+    surf.querySelectorAll('.mgr-row').forEach(function(r){r.onclick=function(){var d=document.getElementById('mgrd-'+r.dataset.i);if(d)d.hidden=!d.hidden;};});
+    var nb=document.getElementById('mgr-nudge');if(nb)nb.onclick=function(){toast('Opening the next deliverable awaiting review');};
+  }
+  function renderPortals(){
+    var P=(typeof PORTALS!=='undefined')?PORTALS:{clients:[]};
+    var cards=(P.clients||[]).map(function(c){
+      var ready=c.status==='ready';
+      var chip='<span class="pt-chip pt-'+(c.status||'building')+'">'+(c.statusLabel||c.status||'building')+'</span>';
+      var portalBtn=ready
+        ? '<a class="pt-open" href="'+esc(c.url)+'" target="_blank" rel="noopener">Open portal &#8599;</a>'
+        : '<span class="pt-open pt-dim">In build</span>';
+      var delivBtn='<button class="pt-open pt-deliv" type="button">Deliverables &#8599;</button>';
+      var filesBtn='<button class="pt-open pt-deliv pt-files" type="button" data-c="'+esc(c.name)+'">Files &#8599;</button>';
+      return '<div class="pt-card'+(ready?' pt-ready':'')+'">'+
+        '<div class="pt-top"><div class="pt-mark">'+esc((c.name||'?').charAt(0))+'</div>'+chip+'</div>'+
+        '<div class="pt-name">'+esc(c.name)+'</div><div class="pt-sector">'+esc(c.sector||'')+'</div>'+
+        '<div class="pt-note">'+esc(c.note||'')+'</div>'+
+        '<div class="pt-actions">'+portalBtn+delivBtn+filesBtn+'</div></div>';
+    }).join('');
+    surf.innerHTML='<div class="mgr"><div class="mgr-head"><h2>Client portals</h2></div>'+
+      '<p style="font-size:13px;color:var(--fg-3);margin:-4px 0 18px;max-width:70ch">'+esc(P.sub||'Every client\'s portal, in one place.')+'</p>'+
+      '<div class="pt-grid">'+cards+'</div></div>';
+    surf.querySelectorAll('.pt-deliv:not(.pt-files)').forEach(function(b){b.onclick=function(){openPlaybookCanvas();};});
+    surf.querySelectorAll('.pt-files').forEach(function(b){b.onclick=function(){showFiles([b.dataset.c]);};});
+  }
+  /* ===== file browser: org-level (root) + client-level (deep) ===== */
+  var filePath=[];
+  function fileNodeAt(path){var n=(typeof FILES!=='undefined')?FILES:{children:[]};for(var i=0;i<path.length;i++){var c=(n.children||[]).filter(function(x){return x.name===path[i];})[0];if(!c)break;n=c;}return n;}
+  function isFolder(x){return !!(x&&x.children);}
+  function renderFiles(){
+    var node=fileNodeAt(filePath);
+    var kids=(node.children||[]).slice().sort(function(a,b){return (isFolder(b)?1:0)-(isFolder(a)?1:0);});
+    var crumbs='<button class="fb-crumb" data-d="0">Files</button>';
+    filePath.forEach(function(p,i){crumbs+='<span class="fb-sep">/</span><button class="fb-crumb" data-d="'+(i+1)+'">'+esc(p)+'</button>';});
+    var rows=kids.map(function(x){
+      if(isFolder(x)){return '<div class="fb-row fb-folder" data-name="'+esc(x.name)+'">'+
+        '<svg class="fb-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>'+
+        '<span class="fb-nm">'+esc(x.name)+'</span><span class="fb-cnt">'+(x.children||[]).length+'</span>'+
+        '<svg class="fb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></div>';}
+      var ext=(x.name.split('.').pop()||'').toLowerCase();
+      return '<div class="fb-row fb-file" data-name="'+esc(x.name)+'"><span class="fb-ext '+ext+'">'+esc(ext)+'</span><span class="fb-nm">'+esc(x.name)+'</span></div>';
+    }).join('');
+    var sub=filePath.length?('Client files &middot; '+esc(filePath[0])+' &mdash; you came in deep; the path above climbs back to org files')
+                            :'Org files &middot; every client and shared area, in one place';
+    surf.innerHTML='<div class="fb"><div class="fb-head"><div class="fb-crumbs">'+crumbs+'</div><div class="fb-sub">'+sub+'</div></div><div class="fb-list">'+(rows||'<div class="fb-empty">Empty folder.</div>')+'</div></div>';
+    surf.querySelectorAll('.fb-folder').forEach(function(el){el.onclick=function(){filePath=filePath.concat([el.dataset.name]);renderFiles();};});
+    surf.querySelectorAll('.fb-file').forEach(function(el){el.onclick=function(){toast('Open '+el.dataset.name+' (mock)');};});
+    surf.querySelectorAll('.fb-crumb').forEach(function(el){el.onclick=function(){filePath=filePath.slice(0,parseInt(el.dataset.d,10));renderFiles();};});
+  }
+  function showFiles(path){filePath=(path||[]).slice();renderFiles();surf.hidden=false;}
+  function esc(s){return String(s==null?'':s);}
+  /* ── live brain: a marketer piece drafted in front of you by a real local claude -p
+        that reads the demo's brain/ folder and shows the actual files it opened. ── */
+  var BRIDGE='http://127.0.0.1:5050';
+  var _bridgeUp=null, _lvCtl=null, _simTimers=[], mkActive=null;
+  function probeBridge(cb){
+    if(_bridgeUp!==null){cb(_bridgeUp);return;}
+    var ctl=new AbortController();var to=setTimeout(function(){ctl.abort();},1300);
+    fetch(BRIDGE+'/health',{signal:ctl.signal}).then(function(r){return r.json();})
+      .then(function(j){clearTimeout(to);_bridgeUp=!!(j&&j.ok);cb(_bridgeUp);})
+      .catch(function(){clearTimeout(to);_bridgeUp=false;cb(false);});
+  }
+  function mdLite(s){return esc(s)
+    .replace(/^### (.*)$/gm,'<h4>$1</h4>').replace(/^## (.*)$/gm,'<h3>$1</h3>')
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\n{2,}/g,'<br><br>').replace(/\n/g,'<br>');}
+  function liveDraft(piece,ask){
+    if(!piece)return;
+    probeBridge(function(up){
+      if(!up){simStudio(piece,ask);return;}
+      var dlg=document.getElementById('dlv-modal');var body=document.getElementById('dlv-body');var ttl=document.getElementById('dlv-title');
+      ttl.textContent='LinkedIn post — drafting live';
+      var askHtml=ask?'<div class="lv-ask">'+esc(ask)+'</div>':'';
+      body.innerHTML='<div class="lv-wrap">'+askHtml+'<div class="lv-status"><span class="lv-d"></span><span id="lv-stat">Reading the brain…</span></div>'+
+        '<div class="lv-body lv-cursor" id="lv-body"></div>'+
+        '<div class="lv-src" id="lv-src" hidden><span class="lv-lbl">Sources read</span><span id="lv-chips"></span></div>'+
+        '<div class="lv-foot">Drafted just now by a local claude -p over this demo\'s brain/ folder — the sources above are the files it actually opened.</div></div>';
+      if(!dlg.open)dlg.showModal();
+      var pane=document.getElementById('lv-body');var stat=document.getElementById('lv-stat');
+      var srcWrap=document.getElementById('lv-src');var chips=document.getElementById('lv-chips');
+      var got='';var seen={};
+      _lvCtl=new AbortController();
+      var aim=piece.aim||{};
+      fetch(BRIDGE+'/draft',{method:'POST',headers:{'Content-Type':'application/json'},signal:_lvCtl.signal,
+        body:JSON.stringify({type:piece.type,title:piece.title||piece.author||'',who:aim.who||'',trigger:aim.trigger||''})})
+      .then(function(res){
+        var reader=res.body.getReader();var dec=new TextDecoder();var buf='';
+        (function pump(){return reader.read().then(function(r){
+          if(r.done){return;}
+          buf+=dec.decode(r.value,{stream:true});var parts=buf.split('\n\n');buf=parts.pop();
+          parts.forEach(function(p){
+            var ev='',data='';p.split('\n').forEach(function(l){if(l.indexOf('event:')===0)ev=l.slice(6).trim();else if(l.indexOf('data:')===0)data=l.slice(5).trim();});
+            if(!data)return;var o={};try{o=JSON.parse(data);}catch(e){return;}
+            if(ev==='status'){stat.textContent=o.text+'…';}
+            else if(ev==='source'){stat.textContent='Reading '+o.file+'…';if(!seen[o.file]){seen[o.file]=1;srcWrap.hidden=false;var c=document.createElement('span');c.className='lv-chip';c.textContent=o.file;chips.appendChild(c);}}
+            else if(ev==='token'){if(got===''){stat.textContent='Writing the post…';}got+=o.text;pane.textContent=got;pane.scrollIntoView({behavior:'smooth',block:'nearest'});}
+            else if(ev==='sources'){if(o.files&&o.files.length){srcWrap.hidden=false;chips.innerHTML='';o.files.forEach(function(f){var c=document.createElement('span');c.className='lv-chip';c.textContent=f;chips.appendChild(c);});}}
+            else if(ev==='done'){stat.textContent='Drafted live · grounded in the brain';pane.classList.remove('lv-cursor');pane.classList.add('fmt');pane.innerHTML=mdLite(got);}
+            else if(ev==='error'){stat.textContent='Brain error';pane.classList.remove('lv-cursor');pane.textContent='⚠ '+o.text;}
+          });
+          return pump();
+        });})();
+      }).catch(function(e){if(e&&e.name==='AbortError')return;stat.textContent='Live brain unreachable';pane.classList.remove('lv-cursor');pane.textContent='⚠ Could not reach the bridge. Run bridge.py and retry.';});
+    });
+  }
+  /* ── simulated live generation: present any studio piece as if drafted live from the
+        brain (replays the saved draft — no model call). Reuses the lv-* live UX. ── */
+  function promptLine(type,topic){
+    var m={longform:'Write a long-form article',infographic:'Build an infographic',linkedin:'Draft a LinkedIn post',newsletter:'Draft this month\'s newsletter'};
+    return (m[type]||'Draft a piece')+': '+(topic||'');
+  }
+  function promptFor(p){ return promptLine(p&&p.type, (p&&(p.title||p.author))||''); }
+  function streamFor(p){
+    if(p.type==='linkedin')return p.text||'';
+    if(p.type==='longform')return (p.dek||'')+'\n\n'+(p.lead||'');
+    if(p.type==='newsletter')return (p.items||[]).map(function(it){return it.h+'. '+it.p;}).join('\n\n');
+    if(p.type==='infographic')return (p.headline||'')+'\n'+(p.subtitle||'')+'\n\n'+(p.stats||[]).map(function(s){return s.n+' — '+s.label;}).join('\n');
+    return p.title||'';
+  }
+  // one live-generation engine for every surface (marketer, rep, manager): read sources → stream → reveal
+  function runLiveGen(o){
+    var dlg=document.getElementById('dlv-modal'),body=document.getElementById('dlv-body'),ttl=document.getElementById('dlv-title');
+    ttl.textContent=o.title||'Drafting live';
+    var askHtml=o.ask?'<div class="lv-ask">'+esc(o.ask)+'</div>':'';
+    var grounds=o.sources||[],text=o.text||'';
+    body.innerHTML='<div class="lv-wrap">'+askHtml+'<div class="lv-status"><span class="lv-d"></span><span id="lv-stat">'+esc(o.reading||'Reading the brain…')+'</span></div>'+
+      '<div class="lv-body lv-cursor" id="lv-body"></div>'+
+      '<div class="lv-src" id="lv-src" hidden><span class="lv-lbl">'+esc(o.srcLabel||'Grounded in')+'</span><span id="lv-chips"></span></div>'+
+      '<div class="lv-foot">'+esc(o.foot||'Drafted from the engagement brain.')+'</div></div>';
+    if(!dlg.open)dlg.showModal();
+    var pane=document.getElementById('lv-body'),stat=document.getElementById('lv-stat');
+    var srcWrap=document.getElementById('lv-src'),chips=document.getElementById('lv-chips');
+    _simTimers.forEach(clearTimeout);_simTimers=[];
+    function T(fn,ms){_simTimers.push(setTimeout(fn,ms));}
+    var t=450;
+    grounds.forEach(function(g){T(function(){srcWrap.hidden=false;var c=document.createElement('span');c.className='lv-chip';c.textContent=g;chips.appendChild(c);},t);t+=400;});
+    T(function(){stat.textContent=o.writing||'Writing…';},t);t+=260;
+    var idx=0,step=Math.max(2,Math.round((text.length||1)/110));
+    function type(){
+      if(idx<text.length){idx=Math.min(text.length,idx+step);pane.textContent=text.slice(0,idx);pane.scrollIntoView({block:'nearest'});_simTimers.push(setTimeout(type,16));}
+      else{
+        // keep the streamed text as the result when there is no final artifact (e.g. the rep's Ask answer)
+        var inWrap=o.finalHtml?'':('<div class="lv-answer">'+esc(text).replace(/\n{2,}/g,'<br><br>').replace(/\n/g,'<br>')+'</div>');
+        body.innerHTML='<div class="lv-wrap lv-done">'+askHtml+'<div class="lv-status"><span class="lv-d" style="animation:none;background:#19b562"></span>'+esc(o.doneLabel||'Drafted live · grounded in the brain')+'</div>'+
+          '<div class="lv-src"><span class="lv-lbl">'+esc(o.srcLabel||'Grounded in')+'</span>'+grounds.map(function(g){return '<span class="lv-chip">'+esc(g)+'</span>';}).join('')+'</div>'+inWrap+'</div>'+(o.finalHtml||'');
+      }
+    }
+    T(type,t);
+  }
+  function simStudio(p,ask){
+    if(!p)return;
+    var labels={longform:'Long-form article',infographic:'Infographic',linkedin:'LinkedIn post',newsletter:'Newsletter'};
+    var view=p.type==='longform'?lfView(p):p.type==='infographic'?igView(p):p.type==='linkedin'?liView(p):p.type==='newsletter'?nlView(p):'';
+    runLiveGen({title:(labels[p.type]||'Piece')+' — drafting live', ask:ask, sources:(p.grounding||[]),
+      text:streamFor(p), writing:'Writing the '+(labels[p.type]||'piece').toLowerCase()+'…', finalHtml:view});
+  }
+  // one shape for every artifact: LinkedIn uses the real brain when the bridge is up; all others simulate
+  function openStudio(p,ask){ if(p&&p.type==='linkedin'){liveDraft(p,ask);} else {simStudio(p,ask);} }
+  function renderMarketer(){
+    var MK=(typeof MARKETER!=='undefined')?MARKETER:{set:[]};
+    var labels={longform:'Long-form article',infographic:'Infographic',linkedin:'LinkedIn post',newsletter:'Newsletter'};
+    var pieces=(MK.set||[]).map(function(d,i){
+      var aim=d.aim||{};
+      var ground=(d.grounding||[]).map(function(g){return '<span class="mk-src">'+esc(g)+'</span>';}).join('');
+      var cpresets=(d.presets||[]).map(function(t){return '<button class="mk-chip-go mk-cpreset" data-i="'+i+'" data-topic="'+esc(t).replace(/"/g,'&quot;')+'">'+esc(t)+'</button>';}).join('');
+      return '<div class="mk-piece">'+
+        '<div class="mk-piece-top"><span class="mk-kind">'+(labels[d.type]||d.type)+'</span><span class="mk-ptitle">'+esc(d.title||d.author||'')+'</span></div>'+
+        '<div class="mk-aim"><span class="mk-k">Aimed at</span>'+esc(aim.who)+'<span class="mk-trig"> &middot; '+esc(aim.trigger)+'</span></div>'+
+        '<div class="mk-ground"><span class="mk-k">Grounded in</span>'+ground+'</div>'+
+        '<div class="mk-chips mk-cchips"><span class="mk-cplabel">Presets</span>'+cpresets+'</div>'+
+        '<div class="mk-genrow mk-cardrow"><input class="mk-input mk-cinput" data-i="'+i+'" value="'+esc(promptFor(d)).replace(/"/g,'&quot;')+'"><button class="mk-go mk-carddraft" data-i="'+i+'">Draft &#9658;</button></div>'+
+      '</div>';
+    }).join('');
+    var chipLabels={longform:'Long-form',infographic:'Infographic',linkedin:'LinkedIn',newsletter:'Newsletter'};
+    var chips=(MK.set||[]).map(function(d,i){
+      return '<button class="mk-chip-go" data-i="'+i+'"><span class="mk-chip-k">'+(chipLabels[d.type]||d.type)+'</span>'+esc(d.title||d.author||'')+'</button>';
+    }).join('');
+    var gen='<div class="mk-gen"><div class="mk-gen-h">Draft a piece from the brain</div>'+
+      '<div class="mk-gen-sub">Ask for any piece &mdash; type a request, or tap a preset to load one. Edit it, then Draft.</div>'+
+      '<div class="mk-chips">'+chips+'</div>'+
+      '<div class="mk-genrow"><input id="mk-input" class="mk-input" placeholder="Ask the studio for any piece…"><button id="mk-go" class="mk-go">Draft &#9658;</button></div></div>';
+    surf.innerHTML='<div class="mk"><div class="mk-head"><div><h2>Content studio</h2><div class="mk-idea">'+esc(MK.brainLine)+'</div></div></div>'+
+      gen+'<div class="mk-list">'+pieces+'</div></div>';
+    // every artifact opens through the live-generation shape (preset bar + each card's Open)
+    // every artifact opens through the same live shape; LinkedIn uses the real brain when the bridge is up
+    var mkInput=document.getElementById('mk-input'),mkGo=document.getElementById('mk-go');
+    function mkSelect(i){  // load an editable prompt into the input + mark the active artifact
+      mkActive=i;
+      if(mkInput)mkInput.value=promptFor(MK.set[i]);
+      surf.querySelectorAll('.mk-chip-go').forEach(function(x){x.classList.toggle('on',parseInt(x.dataset.i,10)===i);});
+    }
+    function mkDraft(){ if(mkActive==null)mkActive=0; openStudio(MK.set[mkActive], mkInput?mkInput.value:''); }
+    mkSelect(0);  // a real editable prompt sits in the box from the start — "ask for anything" is obvious
+    // one path for everything: a preset loads the editable prompt; a card's Draft loads it AND drafts; the console Draft drafts
+    surf.querySelectorAll('.mk-chip-go').forEach(function(c){c.onclick=function(){mkSelect(parseInt(c.dataset.i,10));if(mkInput)mkInput.focus();};});
+    // each card is its own console: its Draft (and Enter in its input) drafts that piece from its own editable prompt
+    function cardDraft(i){var inp=surf.querySelector('.mk-cinput[data-i="'+i+'"]');mkActive=i;openStudio(MK.set[i],inp?inp.value:promptFor(MK.set[i]));}
+    surf.querySelectorAll('.mk-carddraft').forEach(function(b){b.onclick=function(){cardDraft(parseInt(b.dataset.i,10));};});
+    surf.querySelectorAll('.mk-cinput').forEach(function(inp){inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();cardDraft(parseInt(inp.dataset.i,10));}});});
+    // per-card presets: clicking one rewrites THAT card's input — same behavior as the top row
+    surf.querySelectorAll('.mk-cpreset').forEach(function(c){c.onclick=function(){
+      var i=parseInt(c.dataset.i,10),inp=surf.querySelector('.mk-cinput[data-i="'+i+'"]');
+      if(inp)inp.value=promptLine(MK.set[i].type,c.dataset.topic);
+      c.parentNode.querySelectorAll('.mk-cpreset').forEach(function(x){x.classList.toggle('on',x===c);});
+    };});
+    if(mkGo)mkGo.onclick=mkDraft;
+    if(mkInput)mkInput.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();mkDraft();}});
+  }
+  function lfView(d){
+    var arr=(d.sections||[]);
+    var pull=d.pullquote?'<blockquote class="lf-pull">'+esc(d.pullquote)+'</blockquote>':'';
+    var pullAt=arr.length>=2?1:arr.length-1;  // drop the pull quote after the 2nd section
+    var secs=arr.map(function(s,i){
+      return '<h3>'+esc(s.h)+'</h3><p>'+esc(s.p)+'</p>'+((pull&&i===pullAt)?pull:'');
+    }).join('');
+    var lead=d.lead?'<p class="lf-lead">'+esc(d.lead)+'</p>':'';
+    var stat=d.stat?'<div class="lf-stat"><div class="lf-stat-big">'+esc(d.stat.big)+'</div><div class="lf-stat-l">'+esc(d.stat.label)+'</div></div>':'';
+    var cta=d.cta?'<div class="lf-cta"><div class="lf-cta-h">'+esc(d.cta.headline)+'</div><div class="lf-cta-b">'+esc(d.cta.body)+'</div><span class="lf-cta-btn">Start a conversation</span></div>':'';
+    return '<article class="lf"><div class="lf-eyebrow">'+esc(d.brandLabel||BRAND_LABEL)+' &middot; Blog</div><h1>'+esc(d.title)+'</h1><p class="lf-dek">'+esc(d.dek)+'</p>'+lead+stat+secs+cta+'</article>';
+  }
+  function igView(d){
+    var cards=(d.stats||[]).map(function(s){
+      return '<div class="ig-card'+(s.highlight?' hl':'')+'"><span class="ig-num">'+esc(s.n)+'</span><span class="ig-lbl">'+esc(s.label)+'</span><span class="ig-ctx">'+esc(s.context)+'</span></div>';
+    }).join('');
+    return '<div class="ig-frame"><div class="ig-wrap"><div class="ig-sheet">'+
+      '<div class="ig-head"><div class="ig-eyebrow">'+esc(d.eyebrow)+'</div><div class="ig-h1">'+esc(d.headline)+'</div><div class="ig-sub">'+esc(d.subtitle)+'</div></div>'+
+      '<div class="ig-grid">'+cards+'</div>'+
+      '<div class="ig-foot"><div class="ig-div"></div><div class="ig-src">Sources: '+esc(d.sources)+'</div><div class="ig-brand">'+esc(d.brand||BRAND)+'</div></div>'+
+      '</div></div></div>';
+  }
+  function liView(d){
+    var tags=(d.tags||[]).join(' ');
+    var text=esc(d.text).replace(/\n/g,'<br>');
+    var av=(d.author||'').replace(/[^A-Za-z0-9 ]/g,'').trim().split(/\s+/).map(function(w){return w[0];}).join('').slice(0,2).toUpperCase()||'360';
+    return '<div class="li"><div class="li-top"><div class="li-av">'+esc(av)+'</div><div><div class="li-author">'+esc(d.author)+'</div><div class="li-handle">'+esc(d.handle)+' &middot; 1d</div></div></div><div class="li-text">'+text+'</div><div class="li-tags">'+tags+'</div><div class="li-bar"><span>Like &middot; '+esc(d.reactions)+'</span><span>Comment &middot; '+esc(d.comments)+'</span><span>Repost</span></div></div>';
+  }
+  function nlView(d){
+    var dek=d.dek?'<div class="nl-dek">'+esc(d.dek)+'</div>':'';
+    var stat=d.stat?'<div class="nl-stat"><span class="nl-stat-n">'+esc(d.stat.n)+'</span><span class="nl-stat-l">'+esc(d.stat.label)+'</span></div>':'';
+    var items=(d.items||[]).map(function(it){return '<div class="nl-item"><h3>'+esc(it.h)+'</h3><p>'+esc(it.p)+'</p></div>';}).join('');
+    return '<div class="nl"><div class="nl-mast"><div class="nl-name">'+esc(d.title)+'</div><div class="nl-issue">'+esc(d.issue)+'</div></div>'+dek+stat+items+'<button class="nl-cta">'+esc(d.cta)+'</button></div>';
+  }
+  function openDeliverable(d){
+    if(!d)return;var dlg=document.getElementById('dlv-modal');var body=document.getElementById('dlv-body');var ttl=document.getElementById('dlv-title');
+    var labels={longform:'Long-form article',infographic:'Infographic',linkedin:'LinkedIn post',newsletter:'Newsletter'};
+    var html=d.type==='longform'?lfView(d):d.type==='infographic'?igView(d):d.type==='linkedin'?liView(d):d.type==='newsletter'?nlView(d):'';
+    body.innerHTML=html;ttl.textContent=labels[d.type]||'Deliverable';
+    if(!dlg.open)dlg.showModal();
+  }
+  (function(){var dlg=document.getElementById('dlv-modal');if(!dlg)return;var x=document.getElementById('dlv-x');if(x)x.onclick=function(){dlg.close();};
+    dlg.addEventListener('close',function(){if(_lvCtl){_lvCtl.abort();_lvCtl=null;}_simTimers.forEach(clearTimeout);_simTimers=[];});
+    dlg.addEventListener('click',function(e){var r=dlg.getBoundingClientRect();var inside=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;if(!inside)dlg.close();});})();
+  /* ── team-level generative engine: one chat that ANSWERS (grounded, cited) and GENERATES
+        (says "generating…" then reveals a pregenerated official artifact — proposal/estimate PDF
+        or content). Manager pipeline questions live here as starters. ── */
+  var _chatN=0;
+  function chatLc(s){return (s||'').toLowerCase();}
+  function chatThread(){return document.getElementById('ch-thread-in');}
+  function chatScroll(){var t=document.querySelector('.ch-thread');if(t)t.scrollTop=t.scrollHeight;}
+  function renderChat(){
+    var C=(typeof CHAT!=='undefined')?CHAT:{};
+    var starters=(C.starters||[]).map(function(s){return '<button class="ch-starter">'+esc(s)+'</button>';}).join('');
+    surf.innerHTML='<div class="ch">'+
+      '<div class="ch-head"><div class="ch-av">SL</div><div><div class="ch-h-nm">'+esc(C.agent||'Strategy Lead')+' <span class="ch-chip"><span class="ch-dot"></span>Active</span></div><div class="ch-h-sub">'+esc(C.tagline||'')+'</div></div></div>'+
+      '<div class="ch-thread"><div class="ch-thread-in" id="ch-thread-in"><div class="ch-intro">Ask AI. It answers any question over the Blue Ridge engagement, and generates what you hand the client.</div></div></div>'+
+      '<div class="ch-composer"><div class="ch-composer-in"><div class="ch-starters">'+starters+'</div>'+
+        '<div class="ch-box"><input id="ch-input" class="ch-input" placeholder="Ask anything — or ask it to draft a proposal, an estimate, or a post…"><button id="ch-send" class="ch-send">Ask</button></div></div></div>'+
+    '</div>';
+    surf.querySelectorAll('.ch-starter').forEach(function(b){b.onclick=function(){chatSend(b.textContent);};});
+    var inp=document.getElementById('ch-input'),snd=document.getElementById('ch-send');
+    if(snd)snd.onclick=function(){chatSend(inp.value);};
+    if(inp)inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();chatSend(inp.value);}});
+  }
+  function chatMatch(list,text){var t=chatLc(text);for(var i=0;i<list.length;i++){if((list[i].match||[]).some(function(k){return t.indexOf(k)>=0;}))return list[i];}return null;}
+  function chatDefault(){return {headline:'Here is what I can see.',sections:[{l:'What I can answer',t:'I read every client meeting, the playbooks in build, and the BD pipeline. Ask me what needs you today, where a client engagement stands, what the agents surfaced overnight, or to draft a deliverable grounded in a client meeting.'}],sources:['Client meetings','Playbooks','BD pipeline'],confidence:'—',followups:["What needs me across all my clients today?","What did the agents surface overnight?"]};}
+  function chatSend(text){
+    text=(text||'').trim();if(!text)return;
+    var tin=chatThread();if(!tin)return;
+    tin.insertAdjacentHTML('beforeend','<div class="ch-row ch-user"><div class="ch-bub ch-ubub">'+esc(text)+'</div></div>');
+    var inp=document.getElementById('ch-input');if(inp)inp.value='';
+    chatScroll();
+    if(chatLc(text).indexOf('finali')>=0){chatOpenCanvas();return;}
+    var g=chatMatch((CHAT.generates||[]),text);if(g){chatGenerate(g);return;}
+    var a=chatMatch((CHAT.exchanges||[]),text);chatAnswer(a||chatDefault());
+  }
+  function openPlaybookCanvas(){
+    var x=document.getElementById('pbx');if(!x)return;
+    var f=document.getElementById('pbx-if');if(f&&!f.getAttribute('src'))f.setAttribute('src','http://127.0.0.1:8770/playbooks.html');
+    x.classList.add('on');
+    var xb=document.getElementById('pbx-x');if(xb)xb.onclick=function(){x.classList.remove('on');};
+    x.onclick=function(e){if(e.target===x)x.classList.remove('on');};
+  }
+  function chatOpenCanvas(){
+    var tin=chatThread();
+    if(tin){var id='cb'+(_chatN++);tin.insertAdjacentHTML('beforeend','<div class="ch-row ch-bot"><div class="ch-av-s">SL</div><div class="ch-bub ch-bbub" id="'+id+'">Opening the Blue Ridge playbook in the canvas to finish it.</div></div>');chatScroll();}
+    _simTimers.push(setTimeout(openPlaybookCanvas,450));
+  }
+  function chatTypeInto(el,text,cb){var i=0,step=Math.max(1,Math.round((text.length||1)/40));(function t(){if(i<text.length){i=Math.min(text.length,i+step);el.textContent=text.slice(0,i);chatScroll();_simTimers.push(setTimeout(t,18));}else if(cb)cb();})();}
+  function chatAnswer(a){
+    var tin=chatThread();if(!tin)return;var id='cb'+(_chatN++);
+    tin.insertAdjacentHTML('beforeend','<div class="ch-row ch-bot"><div class="ch-av-s">SL</div><div class="ch-bub ch-bbub" id="'+id+'"><span class="ch-think"><i></i><i></i><i></i></span></div></div>');
+    chatScroll();
+    _simTimers.push(setTimeout(function(){
+      var bub=document.getElementById(id);if(!bub)return;
+      bub.innerHTML='<div class="ch-headline"></div>';
+      chatTypeInto(bub.querySelector('.ch-headline'),a.headline||'',function(){
+        var secs=(a.sections||[]).map(function(s){return '<div class="ch-sec"><div class="ch-sec-l">'+esc(s.l)+'</div><div class="ch-sec-t">'+esc(s.t)+'</div></div>';}).join('');
+        var src=(a.sources||[]).map(function(s){return '<span class="ch-src">'+esc(s)+'</span>';}).join('');
+        var conf=a.confidence?'<div class="ch-conf">Confidence: <b>'+esc(a.confidence)+'</b> &middot; drew on '+(a.sources||[]).length+' sources</div>':'';
+        var fu=(a.followups||[]).map(function(f){return '<button class="ch-fu">'+esc(f)+'</button>';}).join('');
+        bub.insertAdjacentHTML('beforeend',secs+'<div class="ch-srcrow"><span class="ch-srclbl">Sources</span>'+src+'</div>'+conf+(fu?'<div class="ch-furow">'+fu+'</div>':''));
+        bub.querySelectorAll('.ch-fu').forEach(function(b){b.onclick=function(){chatSend(b.textContent);};});
+        chatScroll();
+      });
+    },850));
+    chatScroll();
+  }
+  function chatPdfCard(g){
+    return '<div class="ch-art"><div class="ch-art-top"><div><div class="ch-art-kind">'+esc(g.kind)+'</div><div class="ch-art-title">'+esc(g.title)+'</div></div><a class="ch-art-open" href="'+esc(g.file)+'" target="_blank">Open PDF &#8599;</a></div>'+
+      (g.line?'<div class="ch-art-line">'+esc(g.line)+'</div>':'')+
+      '<iframe class="ch-art-pdf" src="'+esc(g.file)+'#toolbar=0&navpanes=0&view=FitH" title="'+esc(g.title)+'"></iframe></div>';
+  }
+  function chatContentCard(g){
+    var p=((typeof MARKETER!=='undefined'?MARKETER.set:[])||[]).filter(function(x){return x.type==='linkedin';})[0];
+    return '<div class="ch-art"><div class="ch-art-top"><div><div class="ch-art-kind">'+esc(g.kind)+'</div><div class="ch-art-title">'+esc(g.title)+'</div></div></div>'+
+      (g.line?'<div class="ch-art-line">'+esc(g.line)+'</div>':'')+'<div style="padding:14px;background:#fff">'+(p?liView(p):'')+'</div></div>';
+  }
+  function chatGenerate(g){
+    var tin=chatThread();if(!tin)return;var id='cg'+(_chatN++);
+    tin.insertAdjacentHTML('beforeend','<div class="ch-row ch-bot"><div class="ch-av-s">SL</div><div class="ch-bub ch-bbub" id="'+id+'"><div class="ch-gen" id="'+id+'-g"><span class="ch-gd"></span><span>Generating the '+esc((g.kind||'artifact').split(' · ')[0].toLowerCase())+'…</span></div><div class="ch-srcrow" id="'+id+'-src" hidden><span class="ch-srclbl">Grounded in</span></div></div></div>');
+    chatScroll();
+    var srcRow=document.getElementById(id+'-src');var grounds=g.sources||[];var t=500;
+    grounds.forEach(function(s){_simTimers.push(setTimeout(function(){if(srcRow){srcRow.hidden=false;srcRow.insertAdjacentHTML('beforeend','<span class="ch-src">'+esc(s)+'</span>');chatScroll();}},t));t+=420;});
+    _simTimers.push(setTimeout(function(){
+      var gel=document.getElementById(id+'-g'),bub=document.getElementById(id);if(!bub)return;
+      if(gel)gel.innerHTML='<span class="ch-gd done"></span>Generated &middot; '+esc(g.kind);
+      bub.insertAdjacentHTML('beforeend', g.artifact==='content-linkedin'?chatContentCard(g):chatPdfCard(g));
+      chatScroll();
+    },t+200));
+    chatScroll();
+  }
+  /* ── demo guide (presenter's script + remote) + answer-engine FAB, both reachable anywhere.
+        Each step drives the live screen via gGo, like your-summit's gStep. ── */
+  function gStep(el,fn){document.querySelectorAll('#rcc-guide .gs').forEach(function(x){x.classList.remove('cur');});if(el)el.classList.add('cur');if(fn)fn();}
+  function gGo(kind,arg){
+    var rails=document.querySelectorAll('.rail-i');rails.forEach(function(x){x.classList.remove('active');});
+    var idx={rep:0,manager:1,content:2,chat:3}[kind];if(rails[idx])rails[idx].classList.add('active');
+    if(kind==='rep'){if(arg){var n=parseInt(arg,10);if(!isNaN(n))selId=n;}showSurface('rep');if(typeof renderAll==='function')renderAll();}
+    else if(kind==='chat'){showSurface('chat');if(arg)chatSend(arg);}
+    else{showSurface(kind);}
+  }
+  function openGuide(){var g=document.getElementById('rcc-guide');if(g)g.classList.add('open');var f=document.getElementById('rcc-fab');if(f)f.classList.add('rcc-hide');}
+  function closeGuide(){var g=document.getElementById('rcc-guide');if(g)g.classList.remove('open');var f=document.getElementById('rcc-fab');if(f)f.classList.remove('rcc-hide');}
+  function injectRailGuide(){
+    var rail=document.getElementById('rail');if(!rail||document.getElementById('rcc-railguide'))return;
+    var b=document.createElement('button');b.id='rcc-railguide';b.className='rcc-railguide';b.title='Demo guide';
+    b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><polygon points="7 5 19 12 7 19 7 5"></polygon></svg>';
+    b.onclick=openGuide;rail.appendChild(b);
+  }
+  function renderGuide(){
+    var G=(typeof GUIDE!=='undefined')?GUIDE:{};var n=0,html='';
+    (G.groups||[]).forEach(function(grp){
+      html+='<div class="rcc-g-grp">'+esc(grp.name)+'</div>';
+      (grp.steps||[]).forEach(function(s){n++;
+        html+='<button class="gs" data-go="'+esc(s.go)+'" data-arg="'+esc(s.arg==null?'':String(s.arg)).replace(/"/g,'&quot;')+'"><span class="gnum">'+n+'</span><span><span class="gtt">'+esc(s.t)+'</span><span class="gtx">'+esc(s.x)+'</span></span></button>';
+      });
+    });
+    var body=document.getElementById('rcc-g-body');if(body){body.innerHTML=html;
+      body.querySelectorAll('.gs').forEach(function(b){b.onclick=function(){gStep(b,function(){gGo(b.dataset.go,b.dataset.arg);});};});}
+    var sub=document.getElementById('rcc-g-sub');if(sub)sub.textContent=G.sub||'';
+  }
+  function guideInit(){
+    renderGuide();injectRailGuide();
+    var fab=document.getElementById('rcc-fab');if(fab)fab.onclick=function(){gGo('chat');};
+    var gx=document.getElementById('rcc-g-x');if(gx)gx.onclick=closeGuide;
+  }
+  function bindRail(){
+    const rails=Array.prototype.slice.call(document.querySelectorAll('.rail-i'));
+    var ids=(typeof RAIL!=='undefined')?RAIL.map(function(r){return r.id;}):[];
+    var map={inbox:'rep',insights:'manager',content:'content',chat:'chat',portals:'portals'};
+    rails.forEach(function(b,i){
+      b.onclick=function(){
+        rails.forEach(function(x){x.classList.remove('active');});
+        var surface=map[ids[i]];
+        if(surface){b.classList.add('active');showSurface(surface);}
+        else{rails[0].classList.add('active');showSurface('rep');toast('Not wired yet — coming in a later smoke');}
+      };
+    });
+  }
+  function markPending(){
+    document.querySelectorAll('.cmd').forEach(function(c){var t=c.textContent.trim();if(['New Lead','Archive','Snooze','Flag'].indexOf(t)>=0)c.classList.add('ax-pend');});
+  }
+  function sel(){return INBOX.find(function(x){return x.id===selId;});}
+  function approve(){var m=sel();if(!m)return;m._done=true;selId=null;toast('Approved — sent');renderAll();}
+  function edit(){
+    var m=sel();if(!m)return;var body=document.querySelector('#read .read-body');if(!body)return;
+    var lines=m.diff?m.diff.filter(function(d){return d.trim().charAt(0)==='+';}).map(function(d){return d.replace(/^\s*\+\s?/,'');}):[m.prev];
+    if(!lines.length)lines=[m.prev];
+    var ta=document.createElement('textarea');ta.className='ax-edit';ta.value=lines.join('\n');
+    body.innerHTML='';body.appendChild(ta);
+    var bar=document.createElement('div');bar.className='ax-editbar';
+    var save=document.createElement('button');save.className='rt ok';save.textContent='Save draft';
+    var cancel=document.createElement('button');cancel.className='rt';cancel.textContent='Cancel';
+    bar.appendChild(save);bar.appendChild(cancel);body.appendChild(bar);
+    save.onclick=function(){toast('Draft saved');renderRead();};
+    cancel.onclick=function(){renderRead();};
+    ta.focus();
+  }
+  // ── rep surface, brought to the live bar: the same runLiveGen engine over the deal record ──
+  function repSources(m){return (m.tl||[]).map(function(t){return t[0].replace(/<[^>]+>/g,'');});}
+  function ask(){  // "Ask" now streams a live, grounded answer from the deal record (was a static panel)
+    var m=sel();if(!m)return;
+    var first=(m.tl&&m.tl[0])?m.tl[0][0].replace(/<[^>]+>/g,'').toLowerCase():'the timing and the record lined up';
+    var text='I surfaced this now because '+first+'. The draft is built from your own last messages and this deal\'s thread, so it reads like you, not a template. Approve sends it and logs the touch against the deal.';
+    runLiveGen({title:'Why this, and why now', ask:'Why now — and what did you use?', sources:repSources(m), srcLabel:'Read from the deal record',
+      text:text, reading:'Pulling the deal record…', writing:'Answering…', doneLabel:'Answered · grounded in the deal record',
+      foot:'Grounded in this deal\'s record, not a template.'});
+  }
+  function repEmailHtml(m){
+    var lines=(m.diff||[]).map(function(d){var s=d.charAt(0);return '<div class="re-line'+(s==='+'?' re-add':'')+'">'+esc(d.replace(/^[+\- ]\s?/,''))+'</div>';}).join('');
+    return '<div class="re-mail"><div class="re-h">'+esc(m.subj||'Draft')+'</div><div class="re-body">'+(lines||esc(m.prev||''))+'</div></div>';
+  }
+  function repRedraft(m,angle){
+    if(!m)return;
+    var draft=(m.diff||[]).filter(function(d){return d.charAt(0)==='+';}).map(function(d){return d.replace(/^\+\s?/,'');}).join('\n');
+    if(!draft)draft=m.prev||'';
+    runLiveGen({title:'Redrafting from the brain', ask:angle, sources:repSources(m), srcLabel:'Read from the deal record',
+      text:draft, reading:'Pulling your voice + the thread…', writing:'Redrafting in your voice…',
+      doneLabel:'Redrafted · grounded in the deal record', finalHtml:repEmailHtml(m),
+      foot:'Rewritten from your past messages and this deal\'s thread.'});
+  }
+  function injectDocLink(){  // if this deliverable has a finished PDF, surface it at the top of the read view
+    var m=sel();if(!m||!m.file)return;
+    var body=document.querySelector('#read .read-body');if(!body||body.querySelector('.ax-doc'))return;
+    var doc=document.createElement('div');doc.className='ax-doc';
+    doc.innerHTML='<div class="ax-doc-h"><span class="ax-doc-k">Deliverable &middot; PDF</span>'+
+      '<a class="ax-doc-open" href="'+esc(m.file)+'" target="_blank" rel="noopener">Open the full PDF &#8599;</a></div>'+
+      '<iframe class="ax-doc-pdf" src="'+esc(m.file)+'#toolbar=0&navpanes=0&view=FitH" title="'+esc(m.subj||'Deliverable')+'"></iframe>';
+    body.insertBefore(doc, body.firstChild);
+  }
+  function injectRepConsole(){  // a per-item "Redraft from the brain" console — presets + editable request + Redraft
+    var m=sel();if(!m)return;
+    var body=document.querySelector('#read .read-body');if(!body||body.querySelector('.re-con'))return;
+    var angles=['Keep it tight','More direct','Lead with the lead-time proof','Offer the save-cost option'];
+    var chips=angles.map(function(a){return '<button class="mk-chip-go re-preset">'+a+'</button>';}).join('');
+    var con=document.createElement('div');con.className='re-con';
+    con.innerHTML='<div class="re-con-h">Redraft from the brain</div><div class="mk-chips re-chips">'+chips+'</div>'+
+      '<div class="mk-genrow"><input class="mk-input re-input" value="'+angles[0]+'"><button class="mk-go re-go">Redraft &#9658;</button></div>';
+    body.appendChild(con);
+    var inp=con.querySelector('.re-input');
+    con.querySelectorAll('.re-preset').forEach(function(c){c.onclick=function(){inp.value=c.textContent;con.querySelectorAll('.re-preset').forEach(function(x){x.classList.toggle('on',x===c);});};});
+    con.querySelector('.re-go').onclick=function(){repRedraft(m,inp.value);};
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();repRedraft(m,inp.value);}});
+  }
+  document.addEventListener('click',function(e){
+    if(!surf.hidden)return;
+    var btn=e.target.closest('.rt')||e.target.closest('.act')||e.target.closest('.cmd');
+    if(!btn)return;
+    var t=btn.textContent.trim();
+    var known=['Approve','Edit','Ask','Reject','Archive','Snooze','Flag','New Lead','Open'];
+    if(!known.some(function(k){return t.indexOf(k)===0;}))return;
+    e.preventDefault();
+    var row=e.target.closest('.msg');
+    if(row){selId=parseInt(row.dataset.id,10);if(typeof markRead==='function')markRead(selId);}
+    if(t.indexOf('Approve')===0){approve();}
+    else if(t.indexOf('Edit')===0){if(row)renderAll();edit();}
+    else if(t.indexOf('Ask')===0){if(row)renderAll();ask();}
+    else{toast(t.split('—')[0].trim()+': not wired yet — next smoke');}
+  },true);
+  /* ===== Inbox redesign: 3 views (Ready / Stuck / Pipeline), org-only folders ===== */
+  var inboxView='pipeline';         // pipeline is the only view that survived review
+  var pipeScope='all';              // all | mine | team
+  var _pipeSel=0;
+  var ME='Chris G.';
+  function bucketOf(m){return m.bucket||'ready';}
+  function readyItems(){return INBOX.filter(function(m){return bucketOf(m)==='ready'&&!m._done;});}
+  function stuckItems(){return INBOX.filter(function(m){return bucketOf(m)==='stuck'&&!m._done;});}
+  function pipeAll(){return (typeof PIPELINE!=='undefined'&&PIPELINE.deals)?PIPELINE.deals:[];}
+  function pipeDeals(){return pipeAll().filter(function(x){return pipeScope==='all'||(pipeScope==='mine'?x.owner===ME:x.owner!==ME);});}
+
+  window.visible=function(){return inboxView==='stuck'?stuckItems():readyItems();};
+
+  window.renderFolders=function(){
+    var views=[['pipeline',"What's in the pipeline?",'i-chart',pipeAll().length]];
+    var vh=views.map(function(v){var on=inboxView===v[0]?'active':'';return '<button class="fl-item '+on+'" data-view="'+v[0]+'"><svg class="ico"><use href="#'+v[2]+'"/></svg><span class="nm">'+v[1]+'</span>'+(v[3]?'<span class="fl-badge">'+v[3]+'</span>':'')+'</button>';}).join('');
+    document.getElementById('folders').innerHTML=
+      '<div class="fl-group"><svg class="ico"><use href="#i-chevron"/></svg>Views</div>'+vh+
+      '<div class="fl-group" style="margin-top:8px"><svg class="ico"><use href="#i-chevron"/></svg>Org brain</div>'+
+      '<button class="fl-item" data-fav="kgs"><svg class="ico"><use href="#i-people"/></svg><span class="nm">Knowledge graphs</span></button>'+
+      '<button class="fl-item" data-fav="kbs"><svg class="ico"><use href="#i-doc"/></svg><span class="nm">Knowledge bases</span></button>'+
+      '<button class="fl-item" data-fav="skills"><svg class="ico"><use href="#i-skills"/></svg><span class="nm">Skills</span></button>'+
+      '<button class="fl-item" data-fav="files"><svg class="ico"><use href="#i-files"/></svg><span class="nm">Files</span></button>';
+    document.querySelectorAll('.fl-item[data-view]').forEach(function(el){el.onclick=function(){inboxView=el.dataset.view;if(inboxView==='pipeline'){_pipeSel=0;}else{var L=inboxView==='stuck'?stuckItems():readyItems();if(L.length)selId=L[0].id;}renderAll();};});
+    var fbtn=document.querySelector('.fl-item[data-fav="files"]');if(fbtn)fbtn.onclick=function(){showFiles([]);};
+  };
+
+  window.renderPivot=function(){
+    var p=document.getElementById('pivot');if(!p)return;
+    if(inboxView==='pipeline'){
+      var tabs=[['all','All'],['mine','Mine'],['team','Team']];
+      p.innerHTML=tabs.map(function(t){return '<button class="piv '+(pipeScope===t[0]?'active':'')+'" data-ps="'+t[0]+'">'+t[1]+'</button>';}).join('');
+      p.querySelectorAll('.piv').forEach(function(el){el.onclick=function(){pipeScope=el.dataset.ps;_pipeSel=0;renderList();renderPivot();renderDealRead();};});
+    } else {
+      p.innerHTML='<button class="piv active">'+(inboxView==='stuck'?'Needs a decision':'Awaiting your sign-off')+'</button>';
+    }
+  };
+
+  var _renderList=window.renderList;
+  window.renderList=function(){
+    if(inboxView!=='pipeline'){_renderList();return;}
+    var deals=pipeDeals();
+    var meta=document.getElementById('listMeta');if(meta)meta.textContent=deals.length+' deal'+(deals.length!==1?'s':'');
+    document.getElementById('msglist').innerHTML=deals.length?deals.map(function(d,i){return dealRow(d,i);}).join(''):'<div style="padding:30px;text-align:center;color:var(--fg-4);font-size:13px">No deals in this view.</div>';
+    document.querySelectorAll('.drow').forEach(function(el){el.onclick=function(){_pipeSel=parseInt(el.dataset.i,10);renderList();renderDealRead();};});
+  };
+  function dealRow(d,i){
+    var mine=d.owner===ME;var sel=i===_pipeSel?' active':'';
+    var st={'on track':'ok','won':'won','stalling':'stall'}[d.status]||'ok';
+    return '<div class="drow'+sel+'" data-i="'+i+'">'+
+      '<div class="drow-top"><span class="drow-acct">'+esc(d.account)+'</span></div>'+
+      '<div class="drow-sub">'+esc(d.client||'')+' &middot; '+esc(d.stage)+'</div>'+
+      '<div class="drow-chips"><span class="drow-own'+(mine?' me':'')+'">'+(mine?'Mine':esc(d.owner))+'</span><span class="mgr-badge '+st+'">'+esc(d.status)+'</span></div></div>';
+  }
+  function renderDealRead(){
+    var read=document.getElementById('read');if(!read)return;
+    var d=pipeDeals()[_pipeSel];if(!d){read.innerHTML='';return;}
+    var won=d.status==='won';
+    var h='<div class="dlr">'+
+      '<div class="dlr-h"><div class="dlr-acct">'+esc(d.account)+'</div>'+
+      '<div class="dlr-meta">'+esc(d.client||'')+' &middot; '+esc(d.stage)+'</div>'+
+      '<div class="dlr-owner">Owner: <b>'+esc(d.owner)+'</b>'+(d.owner===ME?' (you)':'')+'</div></div>';
+
+    // agent read line
+    if(d.headline){
+      h+='<div class="dlr-head"><svg class="dlr-spark" viewBox="0 0 16 16"><path d="M8 1l1.6 4.4L14 7 9.6 8.6 8 13 6.4 8.6 2 7l4.4-1.6z"/></svg>'+
+         '<span>'+esc(d.headline)+'</span></div>';
+    }
+
+    if(!won){
+      // ===== OPEN-DEAL agent working surface =====
+      if(d.signals&&d.signals.length){
+        h+='<div class="dlr-blk"><h4>Buying signals detected</h4><ul class="dlr-sig">'+
+          d.signals.map(function(s){return '<li><span class="dlr-sig-l">'+esc(s.label)+'</span><span class="dlr-sig-d">'+esc(s.detail)+'</span></li>';}).join('')+
+          '</ul></div>';
+      }
+      if(d.pack){
+        h+='<div class="dlr-blk"><h4>Research pack compiled</h4>'+
+          '<div class="dlr-pack"><div class="dlr-pack-t">'+esc(d.pack.title||'')+'</div>'+
+          (d.pack.line?'<div class="dlr-pack-l">'+esc(d.pack.line)+'</div>':'')+
+          (d.pack.items&&d.pack.items.length?'<ul class="dlr-pack-i">'+d.pack.items.map(function(it){return '<li>'+esc(it)+'</li>';}).join('')+'</ul>':'')+
+          (d.pack.sources&&d.pack.sources.length?'<div class="dlr-pack-s">'+d.pack.sources.map(function(s){return '<span class="dlr-tag">'+esc(s)+'</span>';}).join('')+'</div>':'')+
+          '</div></div>';
+      }
+      if(d.stakeholders&&d.stakeholders.length){
+        var kindLbl={champion:'Champion',blocker:'Blocker',economic:'Economic',neutral:'Mapped'};
+        h+='<div class="dlr-blk"><h4>Stakeholder map</h4><div class="dlr-stk">'+
+          d.stakeholders.map(function(p){var k=kindLbl[p.kind]?p.kind:'neutral';
+            return '<div class="dlr-stk-row"><span class="dlr-dot '+k+'"></span>'+
+              '<span class="dlr-stk-n">'+esc(p.name)+'</span>'+
+              '<span class="dlr-stk-r">'+esc(p.role||'')+'</span>'+
+              '<span class="dlr-stk-k '+k+'">'+kindLbl[k]+'</span></div>';}).join('')+
+          '</div></div>';
+      }
+      if(d.nextMove){
+        h+='<div class="dlr-blk"><h4>Drafted next move'+(d.nextMove.drafted?' <span class="dlr-pill ready">Ready to send</span>':'')+'</h4>'+
+          '<div class="dlr-move">'+(d.nextMove.channel?'<div class="dlr-move-c">'+esc(d.nextMove.channel)+'</div>':'')+
+          '<p>'+esc(d.nextMove.body||'')+'</p></div></div>';
+      }
+      if(d.risks&&d.risks.length){
+        h+='<div class="dlr-blk"><h4>Risk flags</h4><div class="dlr-risks">'+
+          d.risks.map(function(r){var lv=({high:'high',med:'med',low:'low'})[r.level]||'med';
+            return '<div class="dlr-risk '+lv+'"><span class="dlr-risk-b">'+lv+'</span><span>'+esc(r.text)+'</span></div>';}).join('')+
+          '</div></div>';
+      }
+    } else {
+      // ===== WON / ONGOING delivery surface =====
+      if(d.delivery&&d.delivery.length){
+        var stLbl={done:'Done',active:'In progress',queued:'Queued'};
+        h+='<div class="dlr-blk"><h4>Onboarding &amp; delivery</h4><div class="dlr-deliv">'+
+          d.delivery.map(function(s){var st=stLbl[s.state]?s.state:'queued';
+            return '<div class="dlr-deliv-row '+st+'"><span class="dlr-deliv-m"></span>'+
+              '<div class="dlr-deliv-b"><div class="dlr-deliv-t">'+esc(s.label)+'<span class="dlr-pill '+st+'">'+stLbl[st]+'</span></div>'+
+              (s.detail?'<div class="dlr-deliv-d">'+esc(s.detail)+'</div>':'')+'</div></div>';}).join('')+
+          '</div></div>';
+      }
+      if(d.health){
+        h+='<div class="dlr-blk"><h4>Engagement health</h4>'+
+          '<div class="dlr-health"><span class="dlr-health-s">'+esc(d.health.score||'')+'</span>'+
+          '<span class="dlr-health-n">'+esc(d.health.note||'')+'</span></div></div>';
+      }
+      if(d.expansion&&d.expansion.length){
+        h+='<div class="dlr-blk"><h4>Expansion signals</h4><ul class="dlr-sig">'+
+          d.expansion.map(function(e){return '<li><span class="dlr-sig-l">'+esc(e.label)+'</span><span class="dlr-sig-d">'+esc(e.detail)+'</span></li>';}).join('')+
+          '</ul></div>';
+      }
+    }
+
+    // waiting-on-human, both shapes
+    if(d.waiting){
+      h+='<div class="dlr-wait"><div class="dlr-wait-h">Waiting on you</div>'+
+        '<div class="dlr-wait-on">'+esc(d.waiting.on||'')+'</div>'+
+        '<p>'+esc(d.waiting.ask||'')+'</p></div>';
+    }
+
+    if(d.sources){h+='<div class="dlr-src">Grounded in: '+d.sources.map(function(s){return esc(s);}).join('; ')+'</div>';}
+    h+='</div>';
+    read.innerHTML=h;
+  }
+  function injectStuckWhy(){
+    if(inboxView!=='stuck')return;
+    var m=INBOX.find(function(x){return x.id===selId;});if(!m||!m.why)return;
+    var body=document.querySelector('#read .read-body');if(!body||body.querySelector('.ax-why'))return;
+    var w=document.createElement('div');w.className='ax-why';
+    w.innerHTML='<div class="ax-why-h">Why it\'s stuck &mdash; needs your call</div><p>'+esc(m.why)+'</p>';
+    body.insertBefore(w,body.firstChild);
+  }
+
+  function enhance(){bindRail();markPending();injectDocLink();injectRepConsole();injectRailGuide();}
+  var _rr=renderRead;
+  window.renderRead=function(){if(inboxView==='pipeline'){renderDealRead();return;}_rr();injectDocLink();injectRepConsole();injectStuckWhy();};
+  if(typeof renderAll==='function'){var _r=renderAll;window.renderAll=function(){_r();enhance();};}
+  enhance();
+  if(typeof renderAll==='function')renderAll();
+  guideInit();
+  try{var _s=new URLSearchParams(location.search).get('surface');var rails=document.querySelectorAll('.rail-i');
+    if(_s==='manager'){showSurface('manager');if(rails[0])rails[0].classList.remove('active');if(rails[1])rails[1].classList.add('active');}
+    else if(_s==='content'){showSurface('content');if(rails[0])rails[0].classList.remove('active');if(rails[2])rails[2].classList.add('active');}
+    else if(_s==='chat'){showSurface('chat');if(rails[0])rails[0].classList.remove('active');if(rails[3])rails[3].classList.add('active');var _a=new URLSearchParams(location.search).get('ask');if(_a)chatSend(_a);}
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

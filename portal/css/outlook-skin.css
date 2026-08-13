@@ -1,0 +1,74 @@
+/* ============================================================
+   Outlook skin — minimal override so this portal reads as
+   Microsoft Outlook when opened from another portal.
+   Loaded LAST. Remaps the portal's :root vars to Fluent + Segoe.
+   No structural changes; pure token + chrome reskin.
+   ============================================================ */
+:root{
+  --primary:#0f6cbd;      /* Outlook blue — drives header, active nav, headings */
+  --secondary:#0f6cbd;    /* links / accents */
+  --success:#107c10;      /* Fluent green */
+  --warning:#8a5700;      /* Fluent amber */
+  --danger:#a4262c;       /* Fluent red */
+  --light:#faf9f8;        /* Fluent bg */
+  --dark:#201f1e;         /* Fluent fg-1 */
+  --gray:#605e5c;         /* Fluent fg-3 */
+  --gray-light:#f3f2f1;   /* Fluent neutral */
+}
+/* Segoe everywhere (the single biggest "this is Microsoft" cue) */
+body, .brand-header, .sidebar, .main-content, button, input, select, table{
+  font-family:"Segoe UI Variable","Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif !important;
+}
+/* Outlook top bar: flat blue, no heavy shadow, square corners */
+.brand-header{
+  background:#0f6cbd !important;
+  box-shadow:none !important;
+  border-bottom:1px solid #0c5aa6;
+}
+.brand-left h1{ font-weight:600 !important; letter-spacing:0 !important; }
+/* Sidebar = Outlook folder pane: light gray, calm, all text dark-on-light */
+.sidebar{
+  background:#f3f2f1 !important;
+  color:#201f1e !important;            /* base text was white on navy — flip to dark */
+  border-right:1px solid #edebe9;
+}
+.nav-item{ border-radius:4px; color:#201f1e !important; }
+.nav-item span:not(.icon){ color:#201f1e !important; }   /* the label */
+.nav-section-title{ color:#605e5c !important; opacity:1 !important; }  /* was opacity .5 → near-invisible */
+.nav-item:hover{ background:#eaeaf0 !important; }
+.nav-item:hover span:not(.icon){ color:#201f1e !important; }
+.nav-item.active{
+  background:#ebf3fc !important;
+  position:relative;
+}
+.nav-item.active span:not(.icon){ color:#0c3b5e !important; font-weight:600 !important; }
+.nav-item.active::before{
+  content:""; position:absolute; left:0; top:6px; bottom:6px; width:3px;
+  border-radius:0 2px 2px 0; background:#0f6cbd;
+}
+/* Fluent line icons (inline SVG replaced the emoji) */
+.nav-item .icon{ opacity:1 !important; display:inline-flex; align-items:center; }
+.nav-item .icon svg{
+  width:18px; height:18px; fill:none;
+  stroke:#605e5c; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;
+}
+.nav-item:hover .icon svg{ stroke:#201f1e; }
+.nav-item.active .icon svg{ stroke:#0f6cbd; }
+.nav-item .badge{
+  background:#0f6cbd !important; color:#fff !important;
+  font-size:0.7rem !important; font-weight:700 !important; line-height:1 !important;
+  min-width:18px; height:18px; padding:0 5px !important;
+  display:inline-flex; align-items:center; justify-content:center;
+  border-radius:9px !important;
+}
+/* Cards / tables: Fluent flatness (subtle shadow, 4px radius, hairline borders) */
+.card, .scorecard-table-container, .chart-container{
+  border-radius:4px !important;
+  box-shadow:0 1.6px 3.6px rgba(0,0,0,.10),0 .3px .9px rgba(0,0,0,.07) !important;
+  border:1px solid #edebe9;
+}
+/* Primary buttons read as Outlook blue */
+button[onclick]{ border-radius:4px; }
+.discovery-btn, .red-flags-btn{
+  background:#0f6cbd !important; color:#fff !important; border-radius:4px !important;
+}

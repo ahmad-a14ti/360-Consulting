@@ -1,0 +1,687 @@
+{
+  "_note": "Blue-Ridge-grounded substance for the 360 Sales AI Hub render smoke. Every deliverable and figure traces to a real file in the Blue Ridge engagement folder (C:/Dev/Client-Projects/360-consulting/org-kb). Client-safe layer (playbook deliverables, brand voice, track-record stats) is portal-ready; hub-only layer (deliverables queue telemetry, the consultant's roll-up) stays internal. Lands in the AI Hub - Outlook shell unchanged.",
+  "title": "360 Sales AI Hub",
+  "brand": "BLUE RIDGE INDUSTRIAL",
+  "files": {
+    "name": "Files",
+    "children": [
+      {"name": "Blue Ridge Industrial", "children": [
+        {"name": "Playbook", "children": [
+          {"name": "BRI-360 Playbook.pptx"}, {"name": "BRI 30 second commercials.docx"},
+          {"name": "BRI-360 Consulting ICP-VP-Process_draft for AI.pptx"}, {"name": "Instructions for 360 Consulting Playbook.docx"}]},
+        {"name": "Meeting Agendas", "children": [
+          {"name": "360-EOS Scorecard_BRI.xlsx"}, {"name": "BRI Behavioral Questions.docx"},
+          {"name": "BRI-360 Sales 1-1 Meeting.docx"}, {"name": "BRI-360 RevOps 1-1 Meeting.docx"}]},
+        {"name": "PI", "children": [
+          {"name": "Owner - Michael_Trapani_BehavioralReport.pdf"}, {"name": "Owner - Nate_Leifeld_BehavioralReport.pdf"},
+          {"name": "Analyst - John_Sokolowski_BehavioralReport.pdf"}, {"name": "Property Management - Dee_Milton_BehavioralReport.pdf"}]},
+        {"name": "Leasing", "children": [
+          {"name": "BRI Lease Analysis.xlsx"}, {"name": "BRI Leasing Timeline.xlsx"}, {"name": "BRI Leasing Timeline - Internal Leasing Process.xlsx"}]},
+        {"name": "Acquisitions Pipeline", "children": [
+          {"name": "Monday.com - Acquisition Pipeline.xlsx"}, {"name": "Dead Deals.xlsx"}]},
+        {"name": "CRM", "children": [
+          {"name": "BRI Sales Process for CRM.pptx"}, {"name": "CRM Roadmap.docx"}, {"name": "BRI Gantt.png"}]},
+        {"name": "Recent Deals Won", "children": [
+          {"name": "Acquisitions - BRI Track Record - Investment Performance.pdf"}, {"name": "Equity - BRI Track Record.docx"}, {"name": "BRI Leasing Summary 03.03.25.xlsx"}]},
+        {"name": "Workshops", "children": [
+          {"name": "BRI-360 Consulting Acquisition Homework.pptx"}, {"name": "BRI-360 Consulting ICP-VP-Process_working.pptx"}, {"name": "BRI-360 Consulting Leasing Story.pptx"}]},
+        {"name": "Agreements", "children": [
+          {"name": "Blue Ridge 360 SOW 1-21-2025.docx"}, {"name": "Blue Ridge 360 SOW.docx"}]}
+      ]},
+      {"name": "Cascade Freight Systems", "children": [
+        {"name": "Discovery", "children": [{"name": "Intake call 2026-05-28.docx"}, {"name": "Phase One Assessment - draft.docx"}]},
+        {"name": "Agreements", "children": [{"name": "Cascade 360 SOW - draft.docx"}]}]},
+      {"name": "Harborline Capital Partners", "children": [
+        {"name": "Discovery", "children": [{"name": "Webinar lead notes.docx"}, {"name": "Discovery call 2 - agenda.docx"}]}]},
+      {"name": "Brightway Dental Group", "children": [
+        {"name": "Discovery", "children": [{"name": "Intake call.docx"}]}]},
+      {"name": "Tindall Manufacturing", "children": [
+        {"name": "Agreements", "children": [{"name": "Tindall SOW - draft.docx"}]}]},
+      {"name": "Campaigns", "children": [
+        {"name": "360 Consulting LinkedIn Campaign Report - Nova.docx"}, {"name": "Email Copy - Nova AI Assistant.docx"}]},
+      {"name": "Training", "children": [{"name": "Sales Xceleration Framework.pptx"}]},
+      {"name": "Assets", "children": [{"name": "360 Sales Engine.pptx"}, {"name": "360 Logo.png"}]},
+      {"name": "Recruiting", "children": [{"name": "Open roles - fractional VPs.docx"}]}
+    ]
+  },
+  "portals": {
+    "sub": "Every 360 client's Sales OS portal, in one place. 360 builds and hosts each one; open a client to preview exactly what they see. One is live today; the rest are in build as their playbooks come together.",
+    "clients": [
+      {"name": "Blue Ridge Industrial", "sector": "Industrial real estate private equity · Dallas", "status": "ready", "statusLabel": "Live", "url": "http://127.0.0.1:8773/index.html", "note": "Sales OS live: scorecard, pipeline, the three-motion playbook, and the Ask-AI assistant grounded in their KB."},
+      {"name": "Cascade Freight Systems", "sector": "Logistics & 3PL", "status": "building", "statusLabel": "Building", "note": "Phase One Assessment in review; pipeline and scorecard wiring next."},
+      {"name": "Harborline Capital Partners", "sector": "Private investment management", "status": "building", "statusLabel": "Building", "note": "Playbook drafting underway: ICP, value proposition, and sales story."},
+      {"name": "Brightway Dental Group", "sector": "Multi-site dental care", "status": "discovery", "statusLabel": "Discovery", "note": "Discovery workshop scheduled; intake transcripts captured to the data lake."},
+      {"name": "Tindall Manufacturing", "sector": "Industrial equipment", "status": "discovery", "statusLabel": "Discovery", "note": "Intake complete; the engagement is being scoped."}
+    ]
+  },
+  "summary": {
+    "_written_with": "the synthesis skill shape. The validation-surface thesis: pre-generate the deliverables, surface them for approval.",
+    "eyebrow": "Demo thesis",
+    "pillars": "Already In The Folder · Pre-Generated, Not Promised · One Engine · The Consultant Approves",
+    "intro": "A 360 sales engagement turns a client's raw material into a finished sales engine: a playbook, a Phase One assessment, comp plans, campaigns. Today that takes weeks of consultant editing against half-built decks. The thesis of this demo is simpler than it sounds: everything needed to produce those deliverables for Blue Ridge Industrial is already sitting in the engagement folder. So the engine pre-generates each one, grounds it in the client's own files, and surfaces it for the consultant to approve, the same way a rep approves a drafted proposal. The picture is already paintable. This shows it painted.",
+    "blocks": [
+      {"label": "Already In The Folder", "text": "the grounding is the client's own corpus, not a model's imagination. The Acquisitions ICP comes from Blue Ridge's own playbook deck. The comp plan reads their KPI targets. The behavioral-interview kit is built from the questions already in their workshop. Every deliverable on this screen traces to a file Blue Ridge already handed 360. Name that first, because it is the only thing a generic chat cannot fake."},
+      {"label": "Pre-Generated, Not Promised", "text": "the engine does not wait to be asked. By the time the consultant opens the hub, the Acquisitions ICP is drafted, the investor sales story is written, the Phase One assessment is built, the Leasing comp plan is laid out. The work is done; the queue is a review queue, not a to-do list. A deliverable that opens as evidence beats a deliverable promised in a statement of work."},
+      {"label": "One Engine", "text": "every deliverable draws on the same engagement corpus, so the ICP, the value prop, the comp plan, and the investor campaign all rest on the same facts and sound like one firm. And you can talk to that engine directly: ask it anything about the Blue Ridge engagement and it answers, cited, then generates the official deliverable a consultant hands the client as a finished PDF. One grounded engine, not six disconnected docs a consultant stitches by hand."},
+      {"label": "The Consultant Approves", "text": "four surfaces, one engine. The deliverables queue surfaces each draft for a yes-or-edit. The engagement roll-up shows where every Blue Ridge workstream stands, traceable to source. The campaign studio drafts outreach grounded in the client's voice and aimed at a named segment. And the engine generates what you send. The consultant never starts from a blank page; they approve, adjust, and ship."},
+      {"label": "Structure", "text": "all four surfaces are live and one engine sits under them: a deliverables queue that opens drafts as evidence, an engagement roll-up you can trust, a campaign studio that drafts grounded, and a Sales Engine you can ask anything and that generates playbook sections, assessments, and comp plans as finished PDFs. Each screen is a live demo you can open. Arrow keys move through them."}
+    ]
+  },
+  "areas": [
+    {"id": "discovery", "label": "Discovery", "leads": [["D1", "Discovery & Assessment Lead"], ["D2", "Client Intelligence Lead"]]},
+    {"id": "playbook", "label": "Playbook", "leads": [
+      ["P1", "Ideal Client Profile Lead"],
+      ["P2", "Value Proposition Lead"],
+      ["P3", "Sales Story Lead"],
+      ["P4", "Sales Process Lead"],
+      ["P5", "Competitive Intelligence Lead"]]},
+    {"id": "enablement", "label": "Enablement", "leads": [
+      ["E1", "Comp Plan Lead"],
+      ["E2", "EOS Scorecard Lead"],
+      ["E3", "Behavioral Interview Lead"]]},
+    {"id": "outreach", "label": "Outreach", "leads": [["N1", "Campaign Lead (Nova)"], ["N2", "Investor Outreach Lead"]]}
+  ],
+  "inbox": [
+    {
+      "id": 1, "area": "playbook", "code": "P1", "from": "Ideal Client Profile Lead",
+      "subj": "Acquisitions ICP drafted — ready to review (Blue Ridge)",
+      "prev": "Built the Ideal Acquisition Profile from BRI's own deal criteria: $30-50MM, multi-tenant, below-market rent roll, off-market professional landlord. Approve to lock it into the playbook.",
+      "type": "appr", "grp": "Today", "time": "7:35 AM", "read": 0,
+      "file": "artifacts/out/playbook-bri-acquisitions-icp.pdf",
+      "body": [
+        "Blue Ridge's playbook deck had the Acquisitions ICP scattered across a slide of half-formed bullets. I pulled it into a clean Ideal Acquisition Profile across the three lenses BRI uses: building demographic, owner psychographic, and geographic, plus an explicit not-ideal column so the team can disqualify fast.",
+        "Approving locks this as Section Two of the Acquisitions playbook and feeds it to the Sales Process Lead for the phase gates."
+      ],
+      "diff": [
+        "  ACQUISITIONS — Ideal Acquisition Profile",
+        "+ Building: commercial/industrial, $30-50MM, multi-tenant, dock doors, functional + well-located, below-market rent roll, park setting",
+        "+ Owner: off-market professional landlord who manages to value not cash flow, enforces lease terms, has a compelling reason to sell",
+        "+ Geographic: in or near current invested markets (DFW, Knoxville, Carolinas, Vegas, Houston, Atlanta)",
+        "- Not ideal: heavy office buildouts, incubator tenants <2,000sf, sub-$20MM, over-$150MM for now, NYC sellers, weak brokers"
+      ],
+      "tl": [
+        ["Pulled company facts + deal criteria from the <b>BRI-360 Playbook deck</b>", "this morning"],
+        ["Cross-checked against BRI's <b>current 76-building portfolio</b> profile", "14m ago"],
+        ["Drafted the ICP in the 360 playbook format (demographic/psychographic/geographic)", "9m ago"]
+      ]
+    },
+    {
+      "id": 2, "area": "playbook", "code": "P3", "from": "Sales Story Lead",
+      "subj": "Investor sales story drafted — power statement + differentiators",
+      "prev": "Wrote the investor sales story from BRI's 30-second commercials and value prop: vertically integrated, institutional reporting, monthly dividends, above-market returns. Approve or edit the differentiators.",
+      "type": "appr", "grp": "Today", "time": "8:20 AM", "read": 0,
+      "body": [
+        "Built the investor-facing sales story in 360's power-statement / transition / differentiators format, drawn straight from Blue Ridge's 30-second commercials and the investor value-prop slide. It leads with the vertically-integrated boutique positioning and the four differentiators BRI already uses on calls.",
+        "Approve to lock it as the investor playbook's Sales Story, or edit any differentiator before it goes in."
+      ],
+      "diff": [
+        "  INVESTORS — Sales Story",
+        "+ Power: Blue Ridge Industrial is a Dallas-based real estate private equity firm acquiring, developing and managing functional, well-located industrial real estate.",
+        "+ Transition — investors work with us when they want above-market returns, an experienced industrial RE experience, and to diversify a portfolio with a proven track record.",
+        "+ Differentiators: vertically integrated (properties + equity + leasing nationwide); institutional-level monthly reporting; monthly dividends; above-market return track record."
+      ],
+      "tl": [
+        ["Read BRI's <b>30-second commercials</b> + investor value-prop slide", "1h ago"],
+        ["Matched the differentiators to the <b>monthly-reporting + dividend</b> proof points", "40m ago"],
+        ["Drafted in BRI's own voice (vertically integrated, transparent, principal-led)", "31m ago"]
+      ]
+    },
+    {
+      "id": 3, "area": "discovery", "code": "D1", "from": "Discovery & Assessment Lead",
+      "subj": "Phase One Assessment ready — Blue Ridge sales engine",
+      "prev": "Assessed BRI's sales org across the five 360 lenses (People, Strategy, Process, Tools, Comp). Two structural gaps flagged, four quick wins. Approve to release to Blue Ridge ahead of the workshop.",
+      "type": "appr", "grp": "Today", "time": "9:05 AM", "read": 0,
+      "file": "artifacts/out/phase-one-assessment-bri.pdf",
+      "body": [
+        "Produced the Phase One Assessment of Blue Ridge's sales engine against the five 360 scope areas. The headline: three separate sales motions (Acquisitions, Leasing, Investors) run off one undocumented playbook, and the KPI targets exist but aren't instrumented in a scorecard the team actually runs.",
+        "Approve to release the assessment + validation questions to Blue Ridge ahead of the workshop. Numbers in brackets are flagged for client verification."
+      ],
+      "diff": [
+        "  PHASE ONE ASSESSMENT — Blue Ridge Industrial",
+        "+ People: three motions, one team; owners (Trapani, Leifeld) still carry investor outreach personally — key-person risk.",
+        "+ Strategy: clear vertical goals ($100MM acquisitions, 95% occupancy, 25 new investors/yr) but no shared target list discipline.",
+        "+ Process: phase gates with win % exist per motion but live in a deck, not a CRM. [Monday.com used for acquisitions pipeline only].",
+        "+ Comp / Tools: comp-to-KPI alignment unconfirmed; EOS scorecard exists but isn't run weekly."
+      ],
+      "tl": [
+        ["Read the <b>Blue Ridge 360 SOW</b> + intake notes for scope", "Today"],
+        ["Pulled KPI targets from the <b>company-goals slide</b> + the <b>EOS scorecard</b>", "1h ago"],
+        ["Scored the five lenses; drafted quick wins + validation questions", "38m ago"]
+      ]
+    },
+    {
+      "id": 4, "area": "enablement", "code": "E1", "from": "Comp Plan Lead",
+      "subj": "Comp plan drafted — Leasing Rep (base + occupancy bonus)",
+      "prev": "Built a Leasing Rep comp plan off BRI's actual KPIs: 95% portfolio occupancy, call 5 tenants/week, 45 min/day cold outreach. 70/30 base/variable. Approve or adjust the accelerator.",
+      "type": "appr", "grp": "Today", "time": "9:40 AM", "read": 1,
+      "file": "artifacts/out/comp-plan-bri-leasing.pdf",
+      "body": [
+        "Drafted a Leasing Rep compensation plan tied to the leasing KPIs already in Blue Ridge's playbook: 95% average occupancy across the portfolio, five tenant calls a week, and 45 minutes a day of cold outreach to brokers and tenants. Structured 70/30 base-to-variable with an occupancy accelerator above the 95% target.",
+        "Approve to add it to the enablement pack, or adjust the accelerator band before it goes to the principals."
+      ],
+      "diff": [
+        "  LEASING REP — 2026 Compensation Plan",
+        "+ Target total comp split 70% base / 30% variable",
+        "+ Variable tied to: portfolio occupancy vs 95% target, leases signed, renewal capture",
+        "+ Accelerator: occupancy held above 95% across a full quarter unlocks a 1.25x multiplier on the occupancy component",
+        "- No commission on deals below the BRI tenant ICP (credit-conscious, 3yr+, low-maintenance)"
+      ],
+      "tl": [
+        ["Read the leasing KPIs from the <b>company-goals slide</b>", "Today"],
+        ["Pulled market comp ranges for industrial leasing reps (DFW)", "55m ago"],
+        ["Drafted the plan in the 360 comp-plan format (purpose / components / mechanics)", "22m ago"]
+      ]
+    },
+    {
+      "id": 5, "area": "enablement", "code": "E2", "from": "EOS Scorecard Lead",
+      "subj": "Weekly BRI scorecard updated — 6 KPIs, 2 off-target",
+      "prev": "Refreshed the BRI EOS scorecard against this week's activity. Call connects and qualified offers are on target; investor adds and one occupancy KPI are behind. FYI — no action needed.",
+      "type": "run", "grp": "Yesterday", "time": "Mon 7:00 AM", "read": 1,
+      "body": [
+        "Updated Blue Ridge's EOS scorecard for the L10. Six KPIs tracked off the playbook targets: 3 call connects/day and 1 qualified offer/week are green; the 25-new-qualified-investors/year pace and one market's occupancy (RCIP to 100%) are amber.",
+        "This is an FYI for the weekly. Open it to see the per-KPI trend and which workstream owns each amber."
+      ],
+      "tl": [
+        ["Pulled this week's activity into the <b>360 EOS Scorecard — BRI</b>", "Mon"],
+        ["Scored each KPI vs the <b>playbook targets</b>; flagged 2 amber", "Mon"]
+      ]
+    },
+    {
+      "id": 6, "area": "outreach", "code": "N1", "from": "Campaign Lead (Nova)",
+      "subj": "Investor LinkedIn campaign drafted — Warm Network play",
+      "prev": "Drafted a three-touch investor outreach campaign in BRI's voice, aimed at HNWI/family-office investors who've done industrial RE before. Approve to load into the sequence, or open to read the messages.",
+      "type": "appr", "grp": "Yesterday", "time": "Mon 2:15 PM", "read": 1,
+      "body": [
+        "Nova drafted an investor LinkedIn campaign on the Warm Network pattern, aimed at the BRI investor ICP: business owners and family offices, $20M+, who understand real estate and want consistent cash flow. The messages lead with the better-investment-experience angle, not the ask.",
+        "Approve to load the three-touch sequence, or open to edit the messages before they queue."
+      ],
+      "diff": [
+        "  INVESTOR OUTREACH — Warm Network (3 touches)",
+        "+ Touch 1: value-first, references their industrial-RE experience; offers the monthly-reporting sample",
+        "+ Touch 2: the BRI track record (76 buildings, 6 markets, 3M sq ft) as proof, not pitch",
+        "+ Touch 3: soft invite to a deal-flow conversation; scarcity framed honestly (per-deal allocation)"
+      ],
+      "tl": [
+        ["Read the <b>investor ICP</b> + 30-second commercials for voice", "Mon"],
+        ["Reused the <b>Nova Warm Network</b> pattern from the 360 campaign library", "Mon"],
+        ["Drafted 3 touches aimed at the HNWI / family-office segment", "Mon"]
+      ]
+    },
+    {
+      "id": 7, "area": "playbook", "code": "P5", "from": "Competitive Intelligence Lead",
+      "subj": "Battlecard drafted — Blue Ridge vs ATCAP Partners",
+      "prev": "Built a one-page battlecard for BRI's most-cited competitor, ATCAP: where we win, where we compete, where we might lose. Grounded in the playbook's competition slides. FYI.",
+      "type": "run", "grp": "Yesterday", "time": "Mon 11:30 AM", "read": 1,
+      "body": [
+        "Drafted the ATCAP Partners battlecard from Blue Ridge's own competition analysis. Where BRI wins: more diligent process, price-we-offer-is-price-we-close, capital in hand, willing to pay a premium and post a non-refundable deposit. Where BRI might lose: ATCAP's institutional JV with Brookfield, longer track record, lower cost of capital.",
+        "FYI for the acquisitions team. Open to see the full win/compete/lose grid."
+      ],
+      "tl": [
+        ["Pulled the <b>competition slides</b> (ATCAP, BKM, M2G) from the playbook deck", "Mon"],
+        ["Structured the ATCAP card: where-we-win / compete / might-lose", "Mon"]
+      ]
+    },
+    {
+      "id": 8, "area": "enablement", "code": "E3", "from": "Behavioral Interview Lead",
+      "subj": "Broker interview kit drafted — 10 behavioral questions",
+      "prev": "Assembled a behavioral-interview kit for screening leasing brokers, built from the questions already in BRI's workshop deck plus the broker ICP. FYI — ready when they next hire.",
+      "type": "run", "grp": "Last week", "time": "Fri 4:10 PM", "read": 1,
+      "body": [
+        "Pulled together a behavioral-interview kit for Blue Ridge to screen leasing brokers against their broker ICP (responsive, market-savvy, low-ego/high-confidence, deal-motivated). Ten behavioral questions, each mapped to a trait BRI said matters, with what-good-looks-like notes.",
+        "FYI — parked in the enablement pack for the next broker hire."
+      ],
+      "tl": [
+        ["Read the <b>behavioral-questions slide</b> + broker ICP from the deck", "Fri"],
+        ["Mapped 10 questions to BRI's named broker traits", "Fri"]
+      ]
+    },
+    {
+      "id": 9, "area": "playbook", "code": "P2", "from": "Value Proposition Lead",
+      "subj": "Acquisitions value prop — needs your call on the deal-size ceiling",
+      "prev": "The source material disagrees with itself on the deal-size band. I won't guess the ceiling — tell me and I'll finish it.",
+      "type": "appr", "grp": "Today", "time": "8:05 AM", "read": 0,
+      "bucket": "stuck",
+      "why": "Two slides disagree: the ICP calls the sweet spot $30-50MM, but the deal-screen slide excludes anything over $150MM 'for now'. The value prop hinges on this band. Is the real ceiling $50MM, or $150MM?",
+      "body": [
+        "I drafted the acquisitions value proposition, but it rests on the deal-size band, and Blue Ridge's own deck contradicts itself on the ceiling.",
+        "Give me the number and I'll lock the section."
+      ],
+      "tl": [
+        ["Pulled the band from the <b>ICP</b> + <b>deal-screen</b> slides", "20m ago"],
+        ["Flagged the conflict instead of guessing", "18m ago"]
+      ]
+    },
+    {
+      "id": 10, "area": "enablement", "code": "E1", "from": "Comp Plan Lead",
+      "subj": "Investor comp plan — two conflicting commission structures",
+      "prev": "The May 19 and May 26 meeting notes describe different commission structures. Which one is current?",
+      "type": "appr", "grp": "Today", "time": "9:20 AM", "read": 0,
+      "bucket": "stuck",
+      "why": "The May 19 notes describe a flat 2% raise fee; the May 26 notes describe a tiered structure (2% up to $1M, 1.5% above). Both can't be live. Which do we build the comp plan on?",
+      "body": [
+        "The investor comp plan is ready except for the commission structure, where two meetings with the principals contradict each other.",
+        "Point me at the current one and it ships."
+      ],
+      "tl": [
+        ["Read the <b>May 19</b> and <b>May 26</b> meeting notes", "35m ago"],
+        ["Surfaced the contradiction for your call", "30m ago"]
+      ]
+    },
+    {
+      "id": 11, "area": "playbook", "code": "P1", "from": "Ideal Client Profile Lead",
+      "subj": "Tenant ICP — the credit bar is undefined",
+      "prev": "The leasing ICP says tenants must be 'credit-conscious' but never sets a number. The team can't qualify against a feeling.",
+      "type": "appr", "grp": "Yesterday", "time": "Mon 4:10 PM", "read": 1,
+      "bucket": "stuck",
+      "why": "The leasing playbook calls for 'credit-conscious' tenants but never defines the bar. The team needs a threshold to qualify against. What is it — a credit score, years in business, or a financials test?",
+      "body": [
+        "The tenant ICP is drafted, but 'credit-conscious' has no number behind it, so the leasing team can't actually qualify with it.",
+        "Set the threshold and I'll finish the section."
+      ],
+      "tl": [
+        ["Read the <b>leasing tenant ICP</b> slide", "Mon"],
+        ["Flagged the missing credit threshold", "Mon"]
+      ]
+    }
+  ],
+  "pipeline": {
+    "_note": "360's own business-development pipeline — prospective clients each consultant is working. Chris and the team are peers; everyone sees everyone's deals. Deal sizes are intentionally omitted. The structured agent fields are what the background agents surfaced per deal.",
+    "deals": [
+      {"account": "Cascade Freight Systems", "client": "Logistics & 3PL", "stage": "Proposal", "owner": "Chris G.", "status": "on track",
+       "why": "Warm intro off a Blue Ridge reference; they want a fractional VP to build a repeatable sales motion before they scale.",
+       "doing": "Proposal is out; following up after their board meeting Thursday.",
+       "headline": "Proposal is in the buyer's hands and the agents read it as close — the board meeting Thursday is the gate, and the champion is carrying it.",
+       "signals": [
+         {"label": "Hiring a VP of Sales", "detail": "Reposted a VP Sales req twice in 60 days, then pulled it — the classic build-vs-hire moment the fractional model displaces."},
+         {"label": "Board pressure on growth", "detail": "Intake notes name a Thursday board meeting where the sales plan is on the agenda; timing the proposal to land before it was deliberate."},
+         {"label": "Reference momentum", "detail": "Opened the Blue Ridge case study link three times this week, twice from the COO's device — they're socializing it internally."}
+       ],
+       "pack": {"title": "Buyer pack — Cascade Freight Systems", "line": "Compiled overnight from the discovery transcript, the public footprint, and the 360 logistics playbook lens.",
+         "items": [
+           "Sales org today: 4 AEs, no sales leader, owner still closing the top accounts personally — single-point-of-failure on revenue.",
+           "Motion gap: inbound-dependent, no outbound discipline, no defined stages — exactly the repeatable-motion build 360 sells.",
+           "Growth trigger: just signed a regional shipper that doubles lanes; they need process before headcount, not after."
+         ],
+         "sources": ["Discovery call 6-02 transcript", "Cascade public job posts", "360 logistics playbook lens"]},
+       "stakeholders": [
+         {"name": "Dana Reyes", "role": "COO — sponsor", "kind": "champion"},
+         {"name": "Mark Olsen", "role": "Founder / CEO — economic buyer", "kind": "economic"},
+         {"name": "Priya Anand", "role": "CFO — guards the spend", "kind": "blocker"},
+         {"name": "The 4 AEs", "role": "Future users of the motion", "kind": "neutral"}
+       ],
+       "nextMove": {"drafted": true, "channel": "Email to Dana, pre-board",
+         "body": "One-pager that arms Dana for the board: the three-line case (single-point-of-failure on the founder, doubled lanes, no motion), the 90-day build milestones, and the one ask — a yes to start, not a yes to everything. Holds price; leads with the board's own growth language."},
+       "risks": [
+         {"level": "med", "text": "CFO hasn't been in a room yet — the proposal could die on spend if Dana can't carry the ROI story alone."},
+         {"level": "low", "text": "Board could defer to next quarter; the one-pager is built to force a start-now decision."}
+       ],
+       "waiting": {"on": "Chris", "ask": "Approve the pre-board one-pager to Dana, or send it yourself — it needs to land before Thursday."},
+       "sources": ["Discovery call 6-02", "Blue Ridge referral note"]},
+
+      {"account": "Brightway Dental Group", "client": "Multi-site dental", "stage": "Qualification", "owner": "Chris G.", "status": "on track",
+       "why": "12-location group with no sales infrastructure; the founder already recognizes the gap.",
+       "doing": "Booking the discovery workshop and sizing the engagement.",
+       "headline": "Founder-recognized gap and a clean fit — the agents qualified it as real, and the only open question is scope, not interest.",
+       "signals": [
+         {"label": "Founder named the gap first", "detail": "On the intake call the founder said 'we grow by referral and luck' unprompted — the buyer is pre-sold on the problem."},
+         {"label": "Multi-site sprawl", "detail": "12 locations, each office manager running its own patient-acquisition by feel — no shared motion, no scorecard, the exact 360 build."},
+         {"label": "Funded for growth", "detail": "LinkedIn shows a recent private-equity recap; growth mandate plus no sales infrastructure is a fast-qualifying combination."}
+       ],
+       "pack": {"title": "Buyer pack — Brightway Dental Group", "line": "Assembled from the intake transcript and the public footprint; the agents are sizing the engagement, not yet proposing.",
+         "items": [
+           "No sales leader across 12 sites; patient acquisition is local marketing plus walk-in, nothing repeatable.",
+           "PE-backed roll-up thesis — they buy practices and need a growth engine to justify the multiple.",
+           "Fast-qualifier: the founder owns the decision and already agrees there's a gap; the work is scoping, not convincing."
+         ],
+         "sources": ["Intake call transcript", "Brightway public footprint", "PE recap signal"]},
+       "stakeholders": [
+         {"name": "Dr. Lena Osei", "role": "Founder / CEO — decision maker", "kind": "champion"},
+         {"name": "PE operating partner", "role": "Backs the growth mandate", "kind": "economic"},
+         {"name": "Office managers (12)", "role": "Run acquisition locally today", "kind": "neutral"}
+       ],
+       "nextMove": {"drafted": true, "channel": "Discovery workshop invite + agenda",
+         "body": "Workshop invite with a pre-read: a one-page map of where Brightway's patient-acquisition leaks across the 12 sites, framed as the questions the workshop will answer. Booking it is the qualifier — a yes to the workshop is a yes to the engagement shape."},
+       "risks": [
+         {"level": "med", "text": "Scope could balloon to all 12 sites at once; the agents recommend a 3-site pilot to prove the motion before the roll-out."},
+         {"level": "low", "text": "PE partner not yet met — economic buyer is one layer back from the founder."}
+       ],
+       "waiting": {"on": "Chris", "ask": "Pick the workshop date and send the drafted invite + pre-read, then decide pilot-3 vs all-12 for the sizing."},
+       "sources": ["Intake call", "LinkedIn signal"]},
+
+      {"account": "Greywater Industrial", "client": "Industrial services", "stage": "Won", "owner": "Chris G.", "status": "won",
+       "why": "Closed last week; kickoff scheduled. A clean fit for the playbook build.",
+       "doing": "Handed to delivery; onboarding the engagement.",
+       "headline": "Closed and in onboarding — the engagement folder is already seeding from the discovery record, and the agents have flagged an expansion lane before kickoff.",
+       "delivery": [
+         {"label": "SOW signed & countersigned", "state": "done", "detail": "Executed last week; terms and start date locked."},
+         {"label": "Engagement folder provisioned", "state": "done", "detail": "Discovery transcript and intake notes captured to the data lake; the playbook agents have grounding to start from."},
+         {"label": "Kickoff workshop", "state": "active", "detail": "Scheduled; the agents have pre-drafted the agenda and the five-lens assessment skeleton off the discovery record."},
+         {"label": "Phase One Assessment", "state": "queued", "detail": "Will draft the moment the kickoff confirms the org map — same shape that ran for Blue Ridge."}
+       ],
+       "health": {"score": "Strong", "note": "Clean close, champion engaged, no open commercial threads. First delivery milestone is the kickoff, on schedule."},
+       "expansion": [
+         {"label": "Second division", "detail": "Discovery surfaced a separate field-services arm with its own sales gap — a natural second engagement once the first motion proves out."},
+         {"label": "Reference candidate", "detail": "Champion already offered to be a reference; the agents have tagged them for the case-study pipeline."}
+       ],
+       "waiting": {"on": "Chris", "ask": "Confirm the kickoff agenda the agents pre-drafted so the Phase One Assessment can start."},
+       "sources": ["Signed SOW"]},
+
+      {"account": "Harborline Capital Partners", "client": "Private investment", "stage": "Discovery", "owner": "Dean R.", "status": "on track",
+       "why": "Inbound from a webinar; the investor-relations team wants outbound discipline.",
+       "doing": "Second discovery call scheduled; mapping stakeholders.",
+       "headline": "Inbound interest is real but early — the agents are still mapping who actually owns the decision.",
+       "signals": [
+         {"label": "Webinar inbound", "detail": "Came from the 360 webinar and booked a call same-day — warm, self-initiated interest."},
+         {"label": "IR wants outbound", "detail": "Notes show the investor-relations team frustrated with referral-only growth; they're asking for discipline they don't have."}
+       ],
+       "pack": {"title": "Buyer pack — Harborline Capital Partners", "line": "Early grounding from the webinar lead notes and first call; thin until discovery call two.",
+         "items": [
+           "IR-led interest, but the economic buyer (managing partner) hasn't surfaced yet.",
+           "Outbound is net-new for them — bigger change-management lift than a process tune-up."
+         ],
+         "sources": ["Webinar lead notes", "Discovery call 1 notes"]},
+       "stakeholders": [
+         {"name": "IR lead", "role": "Inbound contact — sponsor", "kind": "champion"},
+         {"name": "Managing partner", "role": "Economic buyer — not yet met", "kind": "economic"}
+       ],
+       "nextMove": {"drafted": true, "channel": "Discovery call 2 agenda",
+         "body": "Agenda built to pull the managing partner into the room and pressure-test whether the appetite for outbound is real or aspirational."},
+       "risks": [
+         {"level": "med", "text": "Decision owner unmapped — the deal can't qualify until the managing partner is in a call."}
+       ],
+       "waiting": {"on": "Dean R.", "ask": "Run discovery call 2 with the managing partner present, per the drafted agenda."},
+       "sources": ["Webinar lead", "intake notes"]},
+
+      {"account": "Summit Med Devices", "client": "Medical devices", "stage": "Proposal", "owner": "Dean R.", "status": "on track",
+       "why": "Referral from Tindall; wants the same playbook build their peer got.",
+       "doing": "Proposal sent; reference call set with a current client.",
+       "headline": "Peer-referral deal with a reference call set — the agents read it as warm and de-risked.",
+       "signals": [
+         {"label": "Peer referral", "detail": "Came in off Tindall wanting the same build; referral deals close faster and discount less."},
+         {"label": "Reference requested", "detail": "Asked for a reference call — a late-stage buying signal, not a stalling one."}
+       ],
+       "pack": {"title": "Buyer pack — Summit Med Devices", "line": "Grounded in the referral context and the discovery call; mirrors the Tindall engagement shape.",
+         "items": [
+           "Wants a near-copy of the peer's playbook build — low scoping ambiguity.",
+           "Regulated-sales nuance (med-device reps) is the one place the playbook needs a tailored lens."
+         ],
+         "sources": ["Tindall referral", "Discovery call notes"]},
+       "stakeholders": [
+         {"name": "VP Commercial", "role": "Sponsor + likely buyer", "kind": "champion"},
+         {"name": "Tindall contact", "role": "Referrer / reference", "kind": "neutral"}
+       ],
+       "nextMove": {"drafted": true, "channel": "Post-reference-call follow-up",
+         "body": "Follow-up queued to fire right after the reference call, restating the Tindall-equivalent scope and asking for the start date."},
+       "risks": [
+         {"level": "low", "text": "Med-device regulatory lens needs tailoring — flagged so the proposal doesn't read as a generic copy."}
+       ],
+       "waiting": {"on": "Dean R.", "ask": "Hold the reference call, then approve the queued follow-up."},
+       "sources": ["Referral", "discovery call"]},
+
+      {"account": "Tindall Manufacturing", "client": "Industrial equipment", "stage": "Negotiation", "owner": "Maya P.", "status": "stalling",
+       "why": "Strong fit, but procurement is slow-walking the contract.",
+       "doing": "Holding terms; asked the champion to apply internal pressure.",
+       "headline": "Sold on the work, stuck in procurement — the agents flag this as a process stall, not a lost deal.",
+       "signals": [
+         {"label": "Champion still pushing", "detail": "The sponsor replied within the hour to the last note — internal will is intact; the friction is procurement, not interest."},
+         {"label": "Terms, not price", "detail": "Redlines are all on liability and notice clauses, not the fee — a sign they intend to sign."}
+       ],
+       "pack": {"title": "Buyer pack — Tindall Manufacturing", "line": "Grounded in the SOW draft and the stakeholder map; the blocker is structural, not commercial.",
+         "items": [
+           "Strong fit on the work; the only open items are contract terms in legal/procurement.",
+           "Champion has internal capital but limited procurement pull — needs air cover from the economic buyer."
+         ],
+         "sources": ["SOW draft", "Stakeholder map"]},
+       "stakeholders": [
+         {"name": "Ops VP", "role": "Champion — wants this", "kind": "champion"},
+         {"name": "Procurement lead", "role": "Slow-walking the paper", "kind": "blocker"},
+         {"name": "Division GM", "role": "Economic buyer — can unstick it", "kind": "economic"}
+       ],
+       "nextMove": {"drafted": true, "channel": "Note to the champion + GM",
+         "body": "Drafted a two-line nudge giving the champion language to take to the GM: reframe the delay as a cost of waiting, ask the GM to set a procurement deadline. Holds terms; no concession offered."},
+       "risks": [
+         {"level": "high", "text": "Stall risk compounds — every week in procurement raises the odds it slips a quarter. Needs the GM to set a date."},
+         {"level": "med", "text": "If terms get re-opened on liability, legal could re-anchor the whole negotiation."}
+       ],
+       "waiting": {"on": "Maya P.", "ask": "Decide whether to escalate to the division GM now, or give the champion one more week — the drafted nudge is ready either way."},
+       "sources": ["SOW draft", "stakeholder map"]},
+
+      {"account": "Northwind Logistics", "client": "3PL", "stage": "Prospect", "owner": "Jordan K.", "status": "on track",
+       "why": "Cold outreach landed; they just posted a VP Sales role we can displace with the fractional model.",
+       "doing": "Nurture sequence running; first call requested.",
+       "headline": "Cold outreach caught a live hiring signal — the agents are nurturing toward a first call.",
+       "signals": [
+         {"label": "Open VP Sales req", "detail": "Just posted a VP Sales role — the exact hire the fractional model displaces, and a timing window to interrupt the search."},
+         {"label": "Engaged the sequence", "detail": "Opened all three nurture touches and clicked the case study; warm enough to ask for the call."}
+       ],
+       "pack": {"title": "Buyer pack — Northwind Logistics", "line": "Light early grounding from the job-post signal and the nurture engagement.",
+         "items": [
+           "Active VP Sales search = a budget already allocated to the problem 360 solves.",
+           "No relationship yet — the play is to land the first call before they interview candidates."
+         ],
+         "sources": ["Job-post signal", "Nurture engagement data"]},
+       "stakeholders": [
+         {"name": "Unknown decision owner", "role": "To be mapped on first call", "kind": "neutral"}
+       ],
+       "nextMove": {"drafted": true, "channel": "First-call request",
+         "body": "Drafted a direct ask referencing the open req: 'before you interview, see the fractional alternative.' Built to convert the warm engagement into a booked call."},
+       "risks": [
+         {"level": "med", "text": "They could hire before we get the call — the open req is a clock, not just a signal."}
+       ],
+       "waiting": {"on": "Jordan K.", "ask": "Approve the first-call request that references the open VP Sales req, while the window is open."},
+       "sources": ["Job-post signal"]}
+    ]
+  },
+  "manager": {
+    "figures": {"drafted": "12", "inReview": "6", "approved": "4", "released": "2"},
+    "deals": [
+      {"account": "Acquisitions — Ideal Client Profile", "stage": "Acquisitions playbook", "days": "today", "owner": "ICP Lead", "status": "review",
+       "why": "Section Two of the Acquisitions playbook: the Ideal Acquisition Profile across building / owner / geographic, with a not-ideal column.",
+       "doing": "Pulled the deal criteria from BRI's playbook deck and drafted the ICP in the 360 format; waiting on the consultant's approval.",
+       "sources": ["BRI-360 Playbook deck (slide 9)", "current 76-building portfolio profile"]},
+      {"account": "Investors — Sales Story", "stage": "Investors playbook", "days": "today", "owner": "Sales Story Lead", "status": "review",
+       "why": "The investor-facing power statement, transition, and four differentiators (vertically integrated, institutional reporting, monthly dividends, above-market returns).",
+       "doing": "Drafted from BRI's 30-second commercials and the investor value-prop slide, in BRI's own voice; in the queue for review.",
+       "sources": ["30-second commercials", "investor value-prop slide (slide 36)"]},
+      {"account": "Phase One Assessment", "stage": "Discovery", "days": "today", "owner": "Discovery & Assessment Lead", "status": "review",
+       "why": "The five-lens assessment of BRI's sales engine (People / Strategy / Process / Tools / Comp) with two structural gaps and four quick wins.",
+       "doing": "Scored the lenses against the SOW, the goals slide, the EOS scorecard and the PI reports; drafted validation questions for the workshop.",
+       "sources": ["Blue Ridge 360 SOW", "company-goals slide", "360 EOS Scorecard — BRI", "PI behavioral reports"]},
+      {"account": "Leasing Rep — Compensation Plan", "stage": "Enablement", "days": "today", "owner": "Comp Plan Lead", "status": "review",
+       "why": "70/30 base-to-variable plan tied to BRI's leasing KPIs (95% occupancy, five tenant calls a week), with an occupancy accelerator.",
+       "doing": "Read the leasing KPIs and DFW market comp ranges; drafted in the 360 comp-plan format. Awaiting review before it goes to the principals.",
+       "sources": ["company-goals slide (leasing KPIs)", "DFW market comp ranges"]},
+      {"account": "Investor LinkedIn campaign (Nova)", "stage": "Outreach", "days": "1d", "owner": "Campaign Lead (Nova)", "status": "review",
+       "why": "A three-touch Warm Network sequence aimed at HNWI / family-office investors, leading with the better-investment-experience angle.",
+       "doing": "Reused the Nova Warm Network pattern and the investor ICP; drafted three touches in BRI's voice. In the queue for approval.",
+       "sources": ["investor ICP", "30-second commercials", "Nova Warm Network pattern"]},
+      {"account": "Acquisitions — Value Proposition", "stage": "Acquisitions playbook", "days": "1d", "owner": "Value Proposition Lead", "status": "blocked",
+       "why": "Pains / problems-we-solve / opportunities / results for the acquisitions motion, drawn from the value-prop slide.",
+       "doing": "Drafted, but the deal-size band ($30-50MM vs the over-$150MM exclusion) needs the principals to confirm before it locks.",
+       "sources": ["acquisitions value-prop slide (slide 10)", "deal-screen criteria"]},
+      {"account": "Blue Ridge vs ATCAP — Battlecard", "stage": "Playbook", "days": "1d", "owner": "Competitive Intelligence Lead", "status": "approved",
+       "why": "One-page competitive battlecard: where BRI wins, where it competes, where it might lose against ATCAP Partners.",
+       "doing": "Built from BRI's own competition slides; approved by the consultant and added to the acquisitions enablement pack.",
+       "sources": ["competition slides (ATCAP, slide 5)"]},
+      {"account": "Broker behavioral-interview kit", "stage": "Enablement", "days": "3d", "owner": "Behavioral Interview Lead", "status": "approved",
+       "why": "Ten behavioral questions for screening leasing brokers, each mapped to a trait in BRI's broker ICP.",
+       "doing": "Pulled from the behavioral-questions slide and the broker ICP; approved and parked for the next broker hire.",
+       "sources": ["behavioral-questions slide (slide 44)", "broker ICP (slide 19)"]},
+      {"account": "Leasing — Ideal Client Profile (brokers)", "stage": "Leasing playbook", "days": "3d", "owner": "ICP Lead", "status": "approved",
+       "why": "The broker-facing ICP for the leasing motion: responsive, market-savvy, low-ego/high-confidence, deal-motivated.",
+       "doing": "Drafted from the leasing broker ICP slide; approved and locked into the leasing playbook.",
+       "sources": ["leasing broker ICP (slide 19)"]},
+      {"account": "Acquisitions — Sales Story", "stage": "Acquisitions playbook", "days": "4d", "owner": "Sales Story Lead", "status": "approved",
+       "why": "The seller-facing acquisitions sales story: engaged-with-principals, diligence-up-front, expect-to-close-at-offer.",
+       "doing": "Drafted from the acquisitions sales-story slide; approved and locked.",
+       "sources": ["acquisitions sales-story slide (slide 11)"]},
+      {"account": "EOS Scorecard — weekly refresh", "stage": "Enablement", "days": "Mon", "owner": "EOS Scorecard Lead", "status": "released",
+       "why": "The BRI weekly scorecard: six KPIs against the playbook targets, two amber this week.",
+       "doing": "Auto-refreshed from this week's activity and released to the L10 weekly; no approval gate.",
+       "sources": ["360 EOS Scorecard — BRI", "playbook KPI targets"]},
+      {"account": "Investors — Ideal Client Profile", "stage": "Investors playbook", "days": "Tue", "owner": "ICP Lead", "status": "released",
+       "why": "The investor ICP: business owners and family offices, $20M+, repeat real-estate investors who value cash flow and transparency.",
+       "doing": "Drafted from the investor ICP slide, approved, and released into the playbook the principals already use on calls.",
+       "sources": ["investor ICP slide (slide 34)"]}
+    ]
+  },
+  "marketer": {
+    "brainLine": "The engine knows 360's positioning, its framework, and its track record across the client roster. It produces only what a campaign asks for, aimed at a named prospect segment.",
+    "set": [
+      {"type": "longform", "title": "Why a stalled sales team isn't a hiring problem — it's a process problem",
+       "aim": {"who": "CEOs and owners of $5-50MM companies whose sales growth has flatlined", "trigger": "Top-of-funnel campaign needs a credibility anchor that reframes the buyer's problem"},
+       "brandLabel": "360 Consulting",
+       "grounding": ["the 360 fractional-VP-of-Sales model", "the Sales Xceleration framework (the five sales-org scope areas)", "the Greywater and Blue Ridge engagement outcomes"],
+       "presets": ["Why a stalled sales team isn't a hiring problem", "The five things every sales org is missing when growth stalls", "What a fractional VP of Sales actually does in the first 90 days"],
+       "dek": "When revenue plateaus, most owners reach for another rep or a new CRM. The teams that break the plateau fix the system first: the playbook, the process, the comp, and the leadership running it. Here is what that looks like, and why a fractional VP of Sales gets you there faster than a full-time hire.",
+       "lead": "The owners who break a sales plateau aren't the ones who hire hardest. They're the ones who stop treating sales as a personality and start treating it as a system: a documented process, a real playbook, comp tied to the right behaviors, and a sales leader steering it every week.",
+       "stat": {"big": "25+", "label": "years of sales leadership behind every 360 engagement"},
+       "sections": [
+         {"h": "A plateau is a system telling you it's maxed out", "p": "When the same team that grew you to $8MM can't get you to $12MM, the people usually aren't the problem. The system is. There's no documented sales process, the playbook lives in the founder's head, comp rewards activity instead of outcomes, and nobody owns the number but the owner. 360 assesses all five of these at once against the Sales Xceleration framework, so you see the whole system, not one symptom."},
+         {"h": "A fractional VP of Sales is leadership without the full-time bet", "p": "Hiring a full-time VP of Sales is a six-figure, twelve-month gamble before you know if it worked. A 360 fractional VP brings 25+ years of sales leadership into your business immediately: building the playbook, installing the process, fixing the comp plan, and running the team week to week. You get senior sales leadership now, sized to where you actually are. We do the work for you, not a deck of recommendations you have to execute alone."},
+         {"h": "What changes in the first 90 days", "p": "Inside the first quarter, the sales motion gets documented, the pipeline gets a real stage-and-gate discipline, comp gets aligned to the behaviors that drive revenue, and the weekly scorecard goes live so the team manages to the number instead of hoping for it. The outcome isn't a strategy memo. It's a sales engine the business keeps running after we hand it back."}
+       ],
+       "pullquote": "An owner doesn't want another rep to manage. They want a sales engine that runs without them.",
+       "cta": {"headline": "See where your sales engine stands", "body": "We'll walk your team through the five-area assessment 360 runs at the start of every engagement, and show you exactly where the growth is leaking, before you commit to anything."}},
+      {"type": "infographic", "title": "The 360 Consulting track record",
+       "aim": {"who": "Owners and CEOs evaluating 360 for the first time", "trigger": "Proof anchor for the outbound campaign and the first sales conversation"},
+       "brand": "360 CONSULTING",
+       "grounding": ["the 360 engagement roster", "the Sales Xceleration framework", "delivered playbook and assessment outcomes"],
+       "presets": ["The 360 Consulting track record", "What 'we do the work for you' looks like in numbers", "The fractional VP model, by the numbers"],
+       "eyebrow": "Sales process consulting",
+       "headline": "The 360 Consulting track record",
+       "subtitle": "A fractional VP of Sales who builds the engine, then runs it with your team.",
+       "stats": [
+         {"n": "25+", "label": "Years of sales leadership", "context": "Behind every fractional VP engagement", "highlight": true},
+         {"n": "5", "label": "Sales-org areas assessed", "context": "People, Strategy, Process, Tools, Comp"},
+         {"n": "90", "label": "Days to a working sales engine", "context": "Playbook, process, comp, and scorecard live"},
+         {"n": "1", "label": "Proven framework", "context": "Sales Xceleration, run the same way every time"}
+       ],
+       "sources": "360 Consulting engagement method — Sales Xceleration framework"},
+      {"type": "linkedin", "title": "Why we don't lead with hiring more reps", "author": "360 Consulting", "handle": "Fractional VP of Sales · Sales process consulting",
+       "aim": {"who": "Owners and CEOs whose sales growth has stalled", "trigger": "Top-of-funnel outbound campaign, touch 1"},
+       "brand": "360 CONSULTING",
+       "grounding": ["the 360 fractional-VP model", "the 'we do the work for you' positioning", "the five-area assessment voice"],
+       "presets": ["Why we don't lead with hiring more reps", "What a fractional VP of Sales actually fixes first", "The plateau is the system, not the people"],
+       "text": "An owner told me last week his sales were stuck and he was about to hire two more reps.\n\nI asked him one question: when a new rep starts Monday, what do you hand them?\n\nLong pause. There was no playbook. No documented process. No comp plan that rewarded the right behavior. Just a number and good luck.\n\nTwo more reps into that system doesn't fix the plateau. It just spreads the same broken process across more people.\n\nThis is why we lead with the system, not the headcount. We build the playbook, install the process, fix the comp, and run the team week to week as your fractional VP of Sales. 25+ years of sales leadership, doing the work for you, sized to where your business actually is.\n\nHire the rep after the engine is built. Not before.",
+       "tags": ["#sales", "#salesleadership", "#fractionalexecutive"], "reactions": "214", "comments": "37"},
+      {"type": "newsletter", "title": "The 360 Sales Leadership Brief", "issue": "June 2026",
+       "aim": {"who": "Owners and sales leaders on the 360 list", "trigger": "Monthly cadence; one client outcome + one framework idea"},
+       "brand": "360 CONSULTING",
+       "grounding": ["this month's engagement outcomes", "the five-area assessment", "the fractional-VP method"],
+       "presets": ["This month: an outcome, a framework idea, a tip", "What we shipped for clients this month", "The 360 Sales Leadership Brief, June"],
+       "dek": "One client engine went live, one plateau broke, and a reminder on the one number most owners aren't watching. The short version of 360's month.",
+       "stat": {"n": "90", "label": "days from kickoff to a working sales engine in a typical 360 engagement"},
+       "items": [
+         {"h": "A sales engine went live", "p": "A new client engagement crossed from assessment to live sales engine this month: documented playbook, stage-and-gate pipeline, a comp plan tied to the right behaviors, and a weekly scorecard the team now runs themselves. The fractional-VP model is what makes that 90-day turn possible: leadership in the business, doing the work, not handing over a deck."},
+         {"h": "A plateau broke", "p": "Another client that had been flat for three quarters started moving again, not from new reps but from fixing the process underneath them. The same team, a better system. That's almost always where stalled growth actually lives."},
+         {"h": "The number most owners miss", "p": "Most owners watch revenue and close rate. The leading number that predicts both is qualified-pipeline coverage, and almost nobody tracks it weekly. If you only add one line to your scorecard this month, make it that. It tells you what next quarter looks like before next quarter arrives."}
+       ], "cta": "See the assessment we run first"}
+    ]
+  },
+  "chat": {
+    "agent": "360 Sales Engine",
+    "tagline": "One engine over every 360 client engagement and the BD pipeline — every meeting and file captured to the 360 data lake. Ask it what needs you across all your clients, cited — and it generates any artifact the 360 agents produce: a playbook section, a Phase One assessment, a comp plan.",
+    "starters": ["What needs me across all my clients today?", "What did the agents surface overnight?", "Cascade comp plan — the May meetings disagree, what do I tell them?", "Where does my BD pipeline stand?", "Why is the Tindall deal stalling?"],
+    "exchanges": [
+      {"match": ["what needs me", "all my clients", "across", "needs me", "today", "what needs"], "headline": "Five things need your call today across four clients — three are agent-drafted and waiting, two are stuck on a decision only you can make.",
+       "sections": [
+         {"l": "Waiting on your yes", "t": "Three deliverables the agents drafted overnight are ready to ship: the Blue Ridge Acquisitions ICP (P1), the investor sales story (P3), and the Phase One Assessment (D1, due to Blue Ridge ahead of the workshop). Approving the ICP and sales story also unblocks the Sales Process Lead."},
+         {"l": "Stuck on a decision", "t": "Two are blocked on facts only the client can confirm: the Blue Ridge acquisitions value prop (the deck contradicts itself on the deal-size ceiling — $50MM or $150MM?) and the investor comp plan (the May 19 and May 26 principal meetings describe different commission structures). The agents flagged both instead of guessing."},
+         {"l": "My recommendation", "t": "Clear the three approvals first — they're two minutes each and one unblocks a downstream agent. Then settle the two decisions: the comp-plan contradiction needs a one-line answer from the principals, and the deal-size ceiling is a quick call to the client. Nothing here is waiting on more drafting."}
+       ],
+       "sources": ["deliverables queue (3 pending approval)", "stuck bucket (2 blocked)", "captured Blue Ridge meetings"], "confidence": "84%",
+       "followups": ["What did the agents surface overnight?", "Cascade comp plan — the May meetings disagree, what do I tell them?", "Generate the Acquisitions ICP"]},
+      {"match": ["overnight", "agents surface", "surfaced", "while i", "last night", "what did the agents"], "headline": "Overnight the agents drafted four deliverables and flagged two contradictions — the highest-value one holds a 60k sf renewal that protects occupancy.",
+       "sections": [
+         {"l": "Drafted while you were out", "t": "The agents produced four finished deliverables grounded in the clients' own files: the Blue Ridge Acquisitions ICP, the investor sales story, the Phase One Assessment, and a Leasing Rep comp plan tied to the 95% occupancy KPI. Each opens as evidence, cited to the source file, not as a promise."},
+         {"l": "What they caught that matters", "t": "The Competitive Intelligence Lead built a fresh ATCAP battlecard before the next acquisitions bid, and the EOS scorecard refresh flagged two KPIs going amber (investor adds and one market's occupancy). The Value Prop and Comp Plan Leads both refused to guess on contradictory source material and surfaced the conflict instead."},
+         {"l": "My recommendation", "t": "Read the Phase One Assessment first — it's the one going to a client this week, and the bracketed numbers need your eyes before it releases. Everything else is queued and safe to clear in order."}
+       ],
+       "sources": ["deliverables queue (4 drafted overnight)", "ATCAP battlecard", "360 EOS Scorecard — BRI"], "confidence": "81%",
+       "followups": ["Build the Phase One Assessment", "What needs me across all my clients today?", "Where does my BD pipeline stand?"]},
+      {"match": ["cascade comp", "may meetings", "comp plan", "commission", "disagree", "what do i tell", "conflicting", "two structures"], "headline": "Two principal meetings describe different commission structures — I won't build the comp plan on a guess, so here's exactly what to ask.",
+       "sections": [
+         {"l": "The contradiction", "t": "The May 19 meeting notes describe a flat 2% raise fee; the May 26 notes describe a tiered structure (2% up to $1M, 1.5% above). Both are captured to the data lake, both can't be live. The investor comp plan is drafted and ready except for this one number."},
+         {"l": "Why it's surfaced, not guessed", "t": "The Comp Plan Lead read both meetings, saw they conflict, and stopped rather than pick one — because a comp plan built on the wrong structure is worse than a late one. This is the engine deferring to you on the one fact it can't resolve from the record."},
+         {"l": "What to tell them", "t": "Send the principals one line: 'Confirming the current investor raise fee — flat 2% (May 19) or tiered 2% / 1.5% above $1M (May 26)?' The moment you point me at the live one, the comp plan ships. Everything else in it is already done."}
+       ],
+       "sources": ["May 19 meeting notes", "May 26 meeting notes", "investor comp plan (drafted, blocked)"], "confidence": "88%",
+       "followups": ["Draft the Leasing comp plan", "What needs me across all my clients today?"]},
+      {"match": ["bd pipeline", "my pipeline", "pipeline stand", "business development", "book of business", "where does my", "deals"], "headline": "Seven deals across four consultants: one just closed, two proposals are live and on track, and Tindall is the one slipping.",
+       "sections": [
+         {"l": "Moving well", "t": "Greywater Industrial closed last week and is handed to delivery. Cascade Freight (Chris) and Summit Med Devices (Dean) both have proposals out and are on track — Cascade follows up after Thursday's board meeting, Summit has a reference call set with a current client. Harborline and Brightway are early but progressing."},
+         {"l": "Needs attention", "t": "Tindall Manufacturing (Maya, Negotiation) is stalling — strong fit, but procurement is slow-walking the contract. It's the only deal flagged off-track, and it's the furthest along, so it's where a nudge pays the most."},
+         {"l": "My recommendation", "t": "Back Maya on Tindall this week — the champion's been asked to apply internal pressure, but a peer call from you or a sharpened close plan moves it faster than waiting on procurement. Cascade and Summit just need their scheduled follow-ups to land."}
+       ],
+       "sources": ["BD pipeline (7 deals)", "Cascade discovery call 6-02", "Tindall SOW draft + stakeholder map"], "confidence": "80%",
+       "followups": ["Why is the Tindall deal stalling?", "What needs me across all my clients today?"]},
+      {"match": ["tindall", "stalling", "stalled", "negotiation", "procurement", "why is the tindall"], "headline": "Tindall isn't stalled on fit or price — it's stuck in procurement, and the champion is the lever.",
+       "sections": [
+         {"l": "The record", "t": "Tindall Manufacturing (Maya, Negotiation) is a strong fit and terms are agreed — but procurement is slow-walking the contract. It's the most advanced deal in the pipeline and the only one flagged off-track, so the cost of it slipping is the highest."},
+         {"l": "Where it's actually stuck", "t": "This is a process stall, not a deal-quality stall. The stakeholder map shows the champion wants it; the friction is internal contracting cycle time. Holding terms is right — discounting to unstick a procurement queue trains the buyer to slow-walk again."},
+         {"l": "My recommendation", "t": "Keep terms held and put weight behind the champion: give them a one-page internal business case they can forward, and set a soft date ('we'd want to kick off by month-end') to create a reason for procurement to move. A peer call from you to their sponsor is the faster lever if the champion stays blocked."}
+       ],
+       "sources": ["BD pipeline — Tindall (Negotiation)", "Tindall SOW draft", "Tindall stakeholder map"], "confidence": "79%",
+       "followups": ["Where does my BD pipeline stand?", "What needs me across all my clients today?"]},
+      {"match": ["state", "playbook", "where are we", "engagement", "blue ridge playbook"], "headline": "The Blue Ridge playbook is ~70% drafted: all three motions have ICP and sales story; process gates and comp are the gap.",
+       "sections": [
+         {"l": "What's done", "t": "Acquisitions, Leasing, and Investors each have a drafted Ideal Client Profile, value proposition, and sales story, pulled from BRI's own deck and every captured Blue Ridge meeting. Six deliverables are in the consultant's queue waiting on approval, including the Phase One Assessment."},
+         {"l": "What's the gap", "t": "The sales-process phase gates exist in the deck per motion but aren't wired into a CRM or a scorecard the team runs weekly. Comp-to-KPI alignment is drafted for Leasing only. The EOS scorecard is built but two KPIs are amber."},
+         {"l": "My recommendation", "t": "Approve the Acquisitions ICP and the investor sales story first (they unblock the Sales Process Lead), then run the Phase One Assessment with Chris in the workshop to validate the bracketed numbers before the comp plans go to the principals."}
+       ],
+       "sources": ["BRI-360 Playbook deck", "deliverables queue (6 pending)", "360 EOS Scorecard — BRI"], "confidence": "82%",
+       "followups": ["Generate the Acquisitions ICP", "Build the Phase One Assessment", "What needs me across all my clients today?"]},
+      {"match": ["gip", "renewal", "leasing renewal", "rate before discovery"], "headline": "The GIP renewal is stalled on a rate-before-discovery loop, not on price.",
+       "sections": [
+         {"l": "The record", "t": "Proposal out 19 days. The broker keeps asking for rates before discovery is complete, which the leasing playbook's Phase 3 explicitly says to slow-roll. It's a 60k sf renewal that holds occupancy at GIP."},
+         {"l": "Pattern from the playbook", "t": "BRI's own leasing process puts expectation-setting before rate for a reason: sharing rates pre-qualification trains the broker to shop you. The deals that hold rate are the ones where value was shown first."},
+         {"l": "My recommendation", "t": "Send the slow-roll reply the Leasing Agent drafted: show the space value and the proven process, set the discovery expectation, then quote. Hold to the GIP occupancy target before conceding rate."}
+       ],
+       "sources": ["BRI Leasing phase gates (Phase 3-4)", "GIP occupancy KPI", "tenant ICP"], "confidence": "78%",
+       "followups": ["Draft the Leasing comp plan", "What needs me across all my clients today?"]}
+    ],
+    "generates": [
+      {"match": ["acquisitions icp", "icp", "ideal client", "acquisition profile"], "artifact": "playbook", "kind": "Playbook section · PDF", "title": "Acquisitions Ideal Client Profile — Blue Ridge", "file": "artifacts/out/playbook-bri-acquisitions-icp.pdf",
+       "sources": ["BRI-360 Playbook deck", "current portfolio profile", "360 playbook format"], "line": "The Ideal Acquisition Profile across building / owner / geographic, with an explicit not-ideal column."},
+      {"match": ["phase one", "assessment", "phase 1"], "artifact": "assessment", "kind": "Assessment · PDF", "title": "Phase One Assessment — Blue Ridge Sales Engine", "file": "artifacts/out/phase-one-assessment-bri.pdf",
+       "sources": ["Blue Ridge 360 SOW", "company-goals slide", "EOS scorecard", "PI behavioral reports"], "line": "Five lenses (People / Strategy / Process / Tools / Comp), two structural gaps, four quick wins, validation questions."},
+      {"match": ["comp plan", "compensation", "leasing comp"], "artifact": "comp", "kind": "Comp plan · PDF", "title": "Leasing Rep Compensation Plan — Blue Ridge", "file": "artifacts/out/comp-plan-bri-leasing.pdf",
+       "sources": ["leasing KPIs (95% occupancy)", "DFW market comp ranges", "360 comp-plan format"], "line": "70/30 base-to-variable, occupancy accelerator, tied to BRI's own leasing KPIs."}
+    ]
+  },
+  "guide": {
+    "sub": "Walk it in order. Each step drives the live screen, then say the line. The screen is the truth.",
+    "groups": [
+      {"name": "The deliverables queue", "steps": [
+        {"t": "Pre-generated, waiting on approval", "x": "Six deliverables the engine drafted overnight, each grounded in a real Blue Ridge file. The consultant opens to a review queue, not a blank page.", "go": "rep"},
+        {"t": "A deliverable opens as evidence", "x": "Open the Acquisitions ICP and hit Ask. The engine shows what it's grounded in, cited from BRI's own deck.", "go": "rep", "arg": 1},
+        {"t": "Redraft in the client's voice", "x": "Pick the investor sales story, hit Redraft. It rewrites grounded in BRI's 30-second commercials.", "go": "rep", "arg": 2}
+      ]},
+      {"name": "The delivery roll-up", "steps": [
+        {"t": "Every deliverable, by status", "x": "All twelve playbook deliverables across the three motions, by status: drafted, in review, approved, released. Each traceable to the source it's grounded in. Click one to expand.", "go": "manager"}
+      ]},
+      {"name": "The campaign studio", "steps": [
+        {"t": "Outreach, grounded and aimed", "x": "Each piece leads with who it's aimed at and what it's grounded in. The artifact is the receipt; the grounding is the product.", "go": "content"},
+        {"t": "Drafted live from the engine", "x": "Hit Draft on the investor LinkedIn post. It reads the brain and writes it in BRI's voice, real sources.", "go": "content"}
+      ]},
+      {"name": "The Sales Engine — one brain", "steps": [
+        {"t": "Ask the engine", "x": "Ask the state of the Blue Ridge playbook. It answers across all three motions, cited.", "go": "chat", "arg": "What's the state of the Blue Ridge playbook?"},
+        {"t": "Generate a playbook section", "x": "Ask it to generate the Acquisitions ICP. It produces the official PDF a consultant hands the client.", "go": "chat", "arg": "Generate the Acquisitions ICP"},
+        {"t": "Generate the assessment", "x": "Build the Phase One Assessment: five lenses, gaps, quick wins. Official PDF.", "go": "chat", "arg": "Build the Phase One Assessment"}
+      ]}
+    ]
+  },
+  "walkthrough": [
+    {"n": 1, "sel": 1, "title": "The deliverables queue", "shows": "This screen shows the 360 Sales AI Hub as the consultant opens it: six deliverables the engine pre-generated overnight for Blue Ridge, each grounded in a real file from the engagement folder and waiting on a yes-or-edit. The first is the Acquisitions Ideal Client Profile, pulled from Blue Ridge's own playbook deck."},
+    {"n": 2, "sel": 2, "title": "A deliverable, grounded in the client's own deck", "shows": "This screen shows the investor sales story the engine drafted from Blue Ridge's 30-second commercials and value-prop slide: power statement, transition, and the four differentiators BRI already uses on calls. Nothing invented; every line traces to a file."},
+    {"n": 3, "sel": 3, "title": "The Phase One Assessment, pre-built", "shows": "This screen shows the Phase One Assessment of Blue Ridge's sales engine across the five 360 lenses, drafted before the consultant opened the hub. Two structural gaps flagged, four quick wins, validation questions for the workshop."},
+    {"n": 4, "sel": 4, "title": "A comp plan off the client's own KPIs", "shows": "This screen shows a Leasing Rep comp plan built from Blue Ridge's actual leasing KPIs (95% occupancy, five tenant calls a week), structured 70/30 with an occupancy accelerator. The consultant adjusts the band and approves."},
+    {"n": 5, "sel": 6, "title": "Nova drafts the outreach", "shows": "This screen shows an investor LinkedIn campaign Nova drafted in Blue Ridge's voice, aimed at the family-office segment from BRI's investor ICP, three touches that lead with the better-investment-experience angle, not the ask."},
+    {"n": 6, "sel": 7, "title": "A competitive battlecard", "shows": "This screen shows the Blue-Ridge-vs-ATCAP battlecard the engine built from BRI's own competition slides: where we win, where we compete, where we might lose. The acquisitions team gets it before the next bid."},
+    {"n": 7, "surface": "manager", "title": "The delivery roll-up", "shows": "This screen shows every deliverable in the Blue Ridge engagement rolled up by status, drafted, in review, approved, released, across all three motions. Each one traces to the file it's grounded in. Click a deliverable to see what it is, what the agent did, and the source."},
+    {"n": 8, "surface": "content", "title": "The campaign studio", "shows": "This screen shows the campaign studio on its own thesis: each piece leads with who it's aimed at and what it's grounded in (real Blue Ridge sources on the face), and you draft any piece live from the engine. The artifact is the cheapest thing here; the grounding and the aim are the product."},
+    {"n": 9, "surface": "chat", "ask": "What's the state of the Blue Ridge playbook?", "title": "The engine", "shows": "This screen shows the 360 Sales Engine, the brain you reach from any surface. Ask it the state of the Blue Ridge playbook and it answers across all three motions, grounded and cited, the same engine every deliverable draws on."},
+    {"n": 10, "surface": "chat", "ask": "Generate the Acquisitions ICP", "title": "It generates what you hand the client", "shows": "This screen shows the engine generating, not just answering. Ask it to generate the Acquisitions ICP and it produces the official playbook section a consultant hands Blue Ridge, grounded in their own deck. The same goes for the Phase One Assessment or a comp plan."}
+  ]
+}

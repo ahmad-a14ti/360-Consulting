@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>360 Sales AI Hub — Ask AI</title>
+<style>
+:root{
+  --blue:#0f6cbd; --blue-press:#0c5aa6; --blue-bg:#ebf3fc;
+  --bg:#faf9f8; --rail:#f3f2f1; --card:#fff; --ink:#1a1a1a; --ink2:#605e5c; --ink3:#8a8886;
+  --line:#e1dfdd; --stroke:#d2d0ce; --green:#107c10; --amber:#8a5700; --radius:10px;
+  --font:"Segoe UI Variable","Segoe UI",-apple-system,system-ui,sans-serif;
+  --sh:0 1.6px 3.6px rgba(0,0,0,.10),0 .3px .9px rgba(0,0,0,.07);
+}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);display:flex;flex-direction:column;overflow:hidden;}
+.appbar{height:48px;flex:0 0 48px;background:var(--blue);color:#fff;display:flex;align-items:center;gap:10px;padding:0 16px;}
+.appbar .logo{width:24px;height:24px;border-radius:6px;background:#fff;color:var(--blue);font-weight:800;font-size:13px;display:grid;place-items:center;}
+.appbar .ttl{font-size:14px;font-weight:600;}
+.appbar .ttl span{opacity:.8;font-weight:400;}
+.appbar .me{margin-left:auto;width:28px;height:28px;border-radius:50%;background:#3a8dd0;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;}
+.shell{flex:1;display:flex;min-height:0;}
+/* rail */
+.rail{flex:0 0 48px;background:var(--rail);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:6px 0;gap:3px;}
+.rail .sp{flex:1;}
+.ri{position:relative;width:40px;height:40px;border:0;background:transparent;color:var(--ink2);border-radius:6px;display:grid;place-items:center;cursor:pointer;}
+.ri:hover{background:#eaeaf0;color:var(--ink);}
+.ri.active{color:var(--blue);}
+.ri.active::before{content:"";position:absolute;left:-6px;top:9px;bottom:9px;width:3px;border-radius:0 2px 2px 0;background:var(--blue);}
+.ri svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.ri .lbl{position:absolute;left:46px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#201f1e;color:#fff;font-size:12px;font-weight:600;padding:5px 9px;border-radius:5px;opacity:0;pointer-events:none;transition:opacity .08s;z-index:30;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+.ri:hover .lbl{opacity:1;}
+.main{flex:1;min-width:0;overflow:hidden;position:relative;}
+.view{display:none;height:100%;overflow:auto;}
+.view.on{display:block;}
+.view#view-canvas.on{display:flex;}
+/* ===== Ask AI Q&A ===== */
+.qa{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;}
+.qa-inner{width:100%;max-width:720px;text-align:center;}
+.spark{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#0f6cbd,#3a8dd0);display:grid;place-items:center;margin:0 auto 16px;box-shadow:0 8px 22px rgba(15,108,189,.28);}
+.spark svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.qa h1{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0 0 6px;}
+.qa .sub{font-size:15px;color:var(--ink2);margin:0 0 26px;}
+.qa .sub b{color:var(--ink);font-weight:600;}
+.ask{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:26px;padding:8px 8px 8px 18px;box-shadow:0 2px 10px rgba(0,0,0,.06);transition:border-color .12s,box-shadow .12s;}
+.ask:focus-within{border-color:var(--blue);box-shadow:0 4px 16px rgba(15,108,189,.16);}
+.ask input{flex:1;border:0;outline:0;font-family:inherit;font-size:15px;color:var(--ink);background:transparent;}
+.ask .send{width:38px;height:38px;border-radius:50%;border:0;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center;flex:0 0 38px;}
+.ask .send:hover{background:var(--blue-press);}
+.ask .send svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:18px;}
+.chip{font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 14px;cursor:pointer;}
+.chip:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-bg);}
+.hint{margin-top:26px;font-size:12px;color:var(--ink3);}
+.thread{max-width:720px;margin:0 auto;text-align:left;}
+.row{display:flex;gap:11px;margin-bottom:18px;}
+.av{width:30px;height:30px;border-radius:50%;flex:0 0 30px;display:grid;place-items:center;font-size:12px;font-weight:700;}
+.av.u{background:#3a8dd0;color:#fff;}.av.a{background:var(--blue-bg);color:var(--blue);}
+.bub{font-size:14.5px;line-height:1.55;padding-top:4px;}.bub.a{color:var(--ink2);}
+.qa.threading{justify-content:flex-start;}.qa.threading .qa-inner{max-width:720px;}
+.qa.threading .spark,.qa.threading h1,.qa.threading .sub,.qa.threading .hint{display:none;}
+.qa.threading .ask-wrap{position:sticky;bottom:0;background:linear-gradient(180deg,rgba(250,249,248,0),var(--bg) 30%);padding-top:18px;}
+/* ===== Clients ===== */
+.clients{padding:30px 34px;}
+.clients h2{font-size:20px;font-weight:700;margin:0 0 4px;}
+.clients .cs{font-size:13.5px;color:var(--ink2);margin:0 0 22px;max-width:80ch;}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:15px;}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 17px;cursor:pointer;transition:border-color .12s,box-shadow .12s;}
+.cc:hover{border-color:#bcd9f5;box-shadow:0 3px 12px rgba(0,0,0,.07);}
+.cc .ct{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.cc .mk{width:34px;height:34px;border-radius:8px;background:var(--blue);color:#fff;font-weight:800;font-size:15px;display:grid;place-items:center;}
+.cc .chip2{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:3px 9px;border-radius:11px;}
+.chip2.ready{background:#e3f5ea;color:#107c10;}.chip2.building{background:#fdf0dd;color:#8a5700;}.chip2.discovery{background:#eef1f5;color:#605e5c;}
+.cc .nm{font-size:15px;font-weight:700;}.cc .sec{font-size:12px;color:var(--ink3);margin-top:1px;}
+.cc .meta{font-size:11.5px;color:var(--ink2);margin-top:9px;}
+/* ===== Canvas mode (after a client is picked) ===== */
+#view-canvas{flex-direction:row;}
+.cv-side{flex:0 0 290px;background:var(--rail);border-right:1px solid var(--line);overflow-y:auto;display:flex;flex-direction:column;}
+.cv-client{padding:14px 16px 12px;border-bottom:1px solid var(--line);}
+.cv-back{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--blue);background:none;border:0;cursor:pointer;padding:0;margin-bottom:9px;}
+.cv-client .cn{display:flex;align-items:center;gap:9px;}
+.cv-client .mk{width:30px;height:30px;border-radius:7px;background:var(--blue);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;}
+.cv-client .nm{font-size:14.5px;font-weight:700;line-height:1.15;}
+.cv-client .sc{font-size:11px;color:var(--ink3);}
+.cv-gh{padding:13px 16px 5px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);}
+.s-i{display:flex;gap:9px;padding:7px 16px;cursor:pointer;align-items:center;border-left:3px solid transparent;}
+.s-i:hover{background:rgba(0,0,0,.045);}
+.s-i.on{background:var(--blue-bg);border-left-color:var(--blue);}
+.s-i .nbox{width:20px;height:20px;border-radius:5px;font-size:11px;font-weight:700;display:grid;place-items:center;background:#c8d7e8;color:var(--blue);flex-shrink:0;}
+.s-i.on .nbox{background:var(--blue);color:#fff;}
+.s-i .t{font-size:12.5px;color:var(--ink2);}.s-i.on .t{color:var(--blue);font-weight:600;}
+.s-i.thin .t{color:var(--ink3);font-style:italic;}
+/* context tree */
+.ctx{padding-bottom:14px;}
+.fold{}
+.fold-h{display:flex;align-items:center;gap:7px;padding:6px 16px;cursor:pointer;font-size:12.5px;color:var(--ink);}
+.fold-h:hover{background:rgba(0,0,0,.045);}
+.fold-h .chev{width:13px;height:13px;transition:transform .12s;color:var(--ink3);flex-shrink:0;}
+.fold.open .chev{transform:rotate(90deg);}
+.fold-h .fic{width:15px;height:15px;color:var(--amber);flex-shrink:0;}
+.fold-h .cnt{margin-left:auto;font-size:10.5px;color:var(--ink3);background:#fff;border:1px solid var(--line);border-radius:9px;padding:0 6px;}
+.files{display:none;}.fold.open .files{display:block;}
+.file{display:flex;align-items:center;gap:8px;padding:5px 16px 5px 36px;cursor:pointer;font-size:12px;color:var(--ink2);}
+.file:hover{background:rgba(0,0,0,.045);color:var(--ink);}
+.file .dic{width:13px;height:13px;color:var(--ink3);flex-shrink:0;}
+.cv-main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;}
+.cv-scroll{flex:1;overflow-y:auto;padding:24px 28px 20px;}
+.cv-eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin:2px 2px 10px;max-width:820px;margin-left:auto;margin-right:auto;}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:var(--sh);padding:34px 44px 42px;max-width:820px;margin:0 auto;min-height:460px;}
+.paper h1{font-size:25px;font-weight:700;letter-spacing:-.01em;margin:0 0 6px;}
+.paper .lead{font-size:14.5px;color:var(--ink2);margin:0 0 18px;}
+.paper h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--blue);font-weight:700;margin:20px 0 7px;border-bottom:1px solid var(--line);padding-bottom:4px;}
+.paper p{font-size:14px;line-height:1.55;margin:0 0 9px;color:#2b2b2b;}
+.paper ul{margin:2px 0 11px 18px;}.paper li{font-size:13.5px;line-height:1.5;margin-bottom:5px;color:#2b2b2b;}
+.paper .callout{background:var(--blue-bg);border-left:3px solid var(--blue);padding:10px 14px;border-radius:0 6px 6px 0;font-size:13.5px;color:#22384d;margin:8px 0 12px;}
+.paper .thin{color:var(--ink3);font-style:italic;font-size:13.5px;border:1px dashed var(--stroke);border-radius:8px;padding:18px;text-align:center;}
+.cv-ask{flex:0 0 auto;border-top:1px solid var(--line);background:var(--bg);padding:12px 28px;}
+.cv-ask .ask{max-width:820px;margin:0 auto;}
+/* placeholder + toast */
+.ph{height:100%;display:grid;place-items:center;color:var(--ink3);font-size:14px;text-align:center;padding:24px;}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(12px);background:#201f1e;color:#fff;font-size:13px;padding:10px 16px;border-radius:7px;opacity:0;transition:opacity .15s,transform .15s;z-index:60;}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="appbar">
+  <div class="logo">360</div>
+  <div class="ttl">Sales AI Hub <span>· 360 Consulting</span></div>
+  <div class="me">CG</div>
+</div>
+
+<div class="shell">
+  <nav class="rail" id="rail">
+    <button class="ri active" data-view="askai"><span class="lbl">Ask AI</span>
+      <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 1 0 18c-1.2 0-2.4-.24-3.5-.7L3 21l1.3-4.2A9 9 0 0 1 12 3z"/><path d="M12 7.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></button>
+    <button class="ri" data-view="clients"><span class="lbl">Clients</span>
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 6a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/></svg></button>
+    <button class="ri" data-view="deliverables"><span class="lbl">Deliverables</span>
+      <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></button>
+    <button class="ri" data-view="portals"><span class="lbl">Client portals</span>
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
+    <span class="sp"></span>
+    <button class="ri" data-view="settings"><span class="lbl">Settings</span>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9 2 2 0 1 1-2.8 2.8 1.7 1.7 0 0 0-2.9 1.2 2 2 0 0 1-4 0 1.7 1.7 0 0 0-2.9-1.2A2 2 0 1 1 4 17a1.7 1.7 0 0 0-1.2-2.9 2 2 0 0 1 0-4A1.7 1.7 0 0 0 4 7a2 2 0 1 1 3-3 1.7 1.7 0 0 0 2.9-1.2 2 2 0 0 1 4 0A1.7 1.7 0 0 0 17 4a2 2 0 1 1 3 3 1.7 1.7 0 0 0 1.2 2.9 2 2 0 0 1 0 4 1.7 1.7 0 0 0-1.8 1z"/></svg></button>
+  </nav>
+
+  <main class="main">
+    <!-- DEFAULT: Ask AI in Q&A mode -->
+    <section class="view on" id="view-askai">
+      <div class="qa" id="qa">
+        <div class="qa-inner">
+          <div class="thread" id="thread"></div>
+          <div class="spark"><svg viewBox="0 0 24 24"><path d="M12 3l1.6 3.9L17.5 8.5 13.6 10 12 14l-1.6-4L6.5 8.5l3.9-1.6z"/><path d="M19 14l.7 1.8L21.5 16.5 19.7 17.2 19 19l-.7-1.8L16.5 16.5l1.8-.7z"/></svg></div>
+          <h1>Ask AI</h1>
+          <p class="sub">Ask anything, or ask for a deliverable. <b>Pick a client</b> from the rail to ground it in their meetings and documents.</p>
+          <div class="ask-wrap"><div class="ask">
+            <input id="ask-in" type="text" placeholder="Ask for a playbook, an assessment, a comp plan — or a question about a client…" autocomplete="off">
+            <button class="send" id="ask-send" title="Ask"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div></div>
+          <div class="chips" id="chips">
+            <button class="chip">Generate an acquisitions playbook</button>
+            <button class="chip">Build a Phase One assessment</button>
+            <button class="chip">Draft a leasing comp plan</button>
+            <button class="chip">What came up in the last client meeting?</button>
+          </div>
+          <div class="hint">First load opens here, in question-and-answer mode. Choose a client to switch into canvas mode.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clients list -->
+    <section class="view" id="view-clients">
+      <div class="clients">
+        <h2>Clients</h2>
+        <p class="cs">Pick a client to open their canvas — their playbook sections on the left, and their context (meetings, interviews, thesis, research) one expand away. Nothing is gathered by hand.</p>
+        <div class="cgrid" id="cgrid"></div>
+      </div>
+    </section>
+
+    <!-- Canvas mode -->
+    <section class="view" id="view-canvas">
+      <aside class="cv-side">
+        <div class="cv-client">
+          <button class="cv-back" id="cv-back"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg> All clients</button>
+          <div class="cn"><div class="mk" id="cv-mk"></div><div><div class="nm" id="cv-nm"></div><div class="sc" id="cv-sc"></div></div></div>
+        </div>
+        <div class="cv-gh">Playbook</div>
+        <div id="cv-secs"></div>
+        <div class="cv-gh">Context</div>
+        <div class="ctx" id="cv-ctx"></div>
+      </aside>
+      <div class="cv-main">
+        <div class="cv-scroll">
+          <div class="cv-eyebrow" id="cv-eyebrow"></div>
+          <div class="paper" id="cv-paper"></div>
+        </div>
+        <div class="cv-ask"><div class="ask">
+          <input id="cv-ask-in" type="text" placeholder="Ask AI about this client — or ask it to draft a section…" autocomplete="off">
+          <button class="send" id="cv-ask-send"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-deliverables"><div class="ph">Deliverables library — not in this story yet.</div></section>
+    <section class="view" id="view-portals"><div class="ph">Client portals index — see story D.</div></section>
+    <section class="view" id="view-settings"><div class="ph">Settings — not in this story.</div></section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ---- mocked client corpus (A3: all context visible, not gathered by hand) ----
+const BRI_SECTIONS=[
+  {n:1,title:"Guiding Principles",thin:true,html:`<h1>Guiding Principles</h1><div class="thin">This section was thin in the source — Blue Ridge's deck has no guiding-principles section. The engine refuses to invent it, and flags it for the workshop.</div>`},
+  {n:2,title:"Ideal Client Profile",html:`<h1>Ideal Client Profile — Acquisitions</h1><p class="lead">The Ideal Acquisition Profile across building, owner, and geography, with an explicit not-ideal column so the team disqualifies fast.</p>
+    <h3>Demographic — the building</h3><ul><li>Commercial / industrial, $30–50MM, multi-tenant, dock doors.</li><li>Below-market rent roll with room to operate to value.</li><li>Park setting; functional and well-located.</li></ul>
+    <h3>Psychographic — the owner</h3><ul><li>Off-market professional landlord who manages to value, not just cash flow.</li><li>A compelling reason to sell, with a real timeline.</li></ul>
+    <h3>Geographic</h3><p>In or near current markets: DFW, Knoxville, the Carolinas, Las Vegas, Houston, Atlanta.</p>
+    <div class="callout">A prospect can meet every demographic criterion and still fail the psychographic test. A seller with no compelling reason to sell rarely closes.</div>`},
+  {n:3,title:"Value Proposition",html:`<h1>Value Proposition — Investors</h1><p class="lead">Why a vertically integrated boutique beats a REIT for the passive investor.</p>
+    <h3>What sets Blue Ridge apart</h3><ul><li>Vertically integrated — owns, leases, and manages every asset in-house.</li><li>Institutional-level monthly reporting and monthly dividends.</li><li>Engaged principals: you deal with Michael and Nate directly.</li><li>Certainty of close — the price offered is the price closed at.</li></ul>`},
+  {n:4,title:"Sales Messaging / Story",html:`<h1>Sales Story — Investors</h1>
+    <h3>Power statement</h3><p>Blue Ridge Industrial is a Dallas-based real estate private equity firm acquiring, developing, and managing functional, well-located industrial real estate.</p>
+    <h3>Differentiators</h3><ul><li>A better investment experience, not just a pro-forma.</li><li>Vertically integrated nationwide — properties, equity, and leasing.</li><li>Above-market returns with a transparent monthly cadence.</li></ul>`},
+  {n:5,title:"Sales Process",html:`<h1>Sales Process — Acquisitions</h1><p class="lead">Five phases with the win-rate the team already runs to.</p>
+    <ul><li><strong>Phase 1 — Initial deal screen</strong> · ~5% win</li><li><strong>Phase 2 — Financial analysis / qualified offer</strong> · ~50% win</li><li><strong>Phase 3 — Negotiation / signature</strong></li><li><strong>Phase 4 — Due diligence</strong></li><li><strong>Phase 5 — Closing</strong></li></ul>`},
+];
+const BRI_CTX={
+  "Meetings":["2026-05-12 Discovery call — Michael & Nate.md","2026-05-19 Acquisitions deep-dive.md","2026-05-26 Leasing workshop.md","2026-06-02 Investor strategy session.md"],
+  "Interviews":["PI — Michael Trapani (Owner).pdf","PI — Nate Leifeld (Owner).pdf","PI — Sandy Wood (Property Mgmt).pdf"],
+  "Thesis":["BRI sales-engine thesis.md","Two-surface model (hub vs portal).md"],
+  "Research":["Industrial RE market — DFW.md","Competitor scan — ATCAP / BKM / M2G.md","Investor lookalikes.md"],
+  "Documents":["BRI-360 Playbook deck.pptx","30-second commercials.docx","360 EOS Scorecard — BRI.xlsx"],
+};
+const LITE_SECTIONS=[{n:1,title:"Phase One Assessment",html:`<h1>Phase One Assessment</h1><div class="thin">In review — the assessment is drafted; the playbook sections build out next.</div>`}];
+const LITE_CTX={"Meetings":["Discovery intake call.md"],"Documents":["Engagement intake.docx"]};
+
+const CLIENTS=[
+  {name:"Blue Ridge Industrial",sector:"Industrial real estate PE · Dallas",status:"ready",label:"Live",meta:"Playbook 70% built · 11 meetings in context",sections:BRI_SECTIONS,ctx:BRI_CTX},
+  {name:"Cascade Freight Systems",sector:"Logistics & 3PL",status:"building",label:"Building",meta:"Phase One Assessment in review",sections:LITE_SECTIONS,ctx:LITE_CTX},
+  {name:"Harborline Capital Partners",sector:"Private investment mgmt",status:"building",label:"Building",meta:"Playbook drafting: ICP, value prop",sections:LITE_SECTIONS,ctx:LITE_CTX},
+  {name:"Brightway Dental Group",sector:"Multi-site dental",status:"discovery",label:"Discovery",meta:"Discovery workshop scheduled",sections:LITE_SECTIONS,ctx:LITE_CTX},
+  {name:"Tindall Manufacturing",sector:"Industrial equipment",status:"discovery",label:"Discovery",meta:"Intake complete; scoping",sections:LITE_SECTIONS,ctx:LITE_CTX},
+];
+
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200);}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));document.getElementById('view-'+v).classList.add('on');}
+function setRail(v){document.querySelectorAll('.ri').forEach(x=>x.classList.toggle('active',x.dataset.view===v));}
+
+// rail
+document.getElementById('rail').querySelectorAll('.ri').forEach(b=>b.onclick=()=>{setRail(b.dataset.view);showView(b.dataset.view);});
+
+// clients grid
+const cg=document.getElementById('cgrid');
+cg.innerHTML=CLIENTS.map((c,i)=>`<div class="cc" data-i="${i}">
+  <div class="ct"><div class="mk">${c.name[0]}</div><span class="chip2 ${c.status}">${c.label}</span></div>
+  <div class="nm">${c.name}</div><div class="sec">${c.sector}</div><div class="meta">${c.meta}</div></div>`).join('');
+cg.querySelectorAll('.cc').forEach(el=>el.onclick=()=>openCanvas(+el.dataset.i));
+
+// ---- canvas mode (A2 + A3) ----
+let curClient=null, curSec=0;
+const esc=s=>(s==null?'':(''+s)).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function fileIcon(name){const ext=(name.split('.').pop()||'').toLowerCase();return ext;}
+function openCanvas(i){
+  curClient=CLIENTS[i];curSec=curClient.sections.findIndex(s=>!s.thin);if(curSec<0)curSec=0;
+  document.getElementById('cv-mk').textContent=curClient.name[0];
+  document.getElementById('cv-nm').textContent=curClient.name;
+  document.getElementById('cv-sc').textContent=curClient.sector;
+  renderSecs();renderCtx();renderSection(curSec);
+  document.getElementById('cv-ask-in').placeholder='Ask AI about '+curClient.name+' — or ask it to draft a section…';
+  setRail('clients');showView('canvas');
+}
+function renderSecs(){
+  document.getElementById('cv-secs').innerHTML=curClient.sections.map((s,i)=>
+    `<div class="s-i ${i===curSec?'on':''} ${s.thin?'thin':''}" data-s="${i}"><span class="nbox">${s.n}</span><span class="t">${esc(s.title)}</span></div>`).join('');
+  document.querySelectorAll('#cv-secs .s-i').forEach(el=>el.onclick=()=>{curSec=+el.dataset.s;renderSecs();renderSection(curSec);});
+}
+function renderSection(i){
+  const s=curClient.sections[i];
+  document.getElementById('cv-eyebrow').textContent=curClient.name+' · Playbook';
+  document.getElementById('cv-paper').innerHTML=s.html;
+  document.querySelector('.cv-scroll').scrollTop=0;
+}
+function renderCtx(){
+  const ctx=curClient.ctx;
+  document.getElementById('cv-ctx').innerHTML=Object.entries(ctx).map(([folder,files])=>`
+    <div class="fold" data-folder="${esc(folder)}">
+      <div class="fold-h"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+        <svg class="fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>${esc(folder)}</span><span class="cnt">${files.length}</span></div>
+      <div class="files">${files.map(f=>`<div class="file" data-f="${esc(f)}"><svg class="dic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span>${esc(f)}</span></div>`).join('')}</div>
+    </div>`).join('');
+  document.querySelectorAll('#cv-ctx .fold-h').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('open'));
+  document.querySelectorAll('#cv-ctx .file').forEach(f=>f.onclick=()=>toast('Open '+f.dataset.f+' (mock — it\'s already in context)'));
+  // open the first folder by default so context is visibly there
+  const first=document.querySelector('#cv-ctx .fold');if(first)first.classList.add('open');
+}
+document.getElementById('cv-back').onclick=()=>{setRail('clients');showView('clients');};
+document.getElementById('cv-ask-send').onclick=()=>{const v=document.getElementById('cv-ask-in').value;if(v.trim()){toast('Asked about '+curClient.name+' — it would answer from the context on the left. (Live answer: a later story.)');document.getElementById('cv-ask-in').value='';}};
+document.getElementById('cv-ask-in').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('cv-ask-send').click();});
+
+// ---- Ask AI Q&A (default) ----
+const qa=document.getElementById('qa'),thread=document.getElementById('thread'),input=document.getElementById('ask-in');
+function ask(q){
+  if(!q.trim())return;
+  qa.classList.add('threading');
+  thread.insertAdjacentHTML('beforeend',`<div class="row"><div class="av u">CG</div><div class="bub">${esc(q)}</div></div>`);
+  const id='a'+thread.children.length;
+  thread.insertAdjacentHTML('beforeend',`<div class="row"><div class="av a">AI</div><div class="bub a" id="${id}">Thinking…</div></div>`);
+  input.value='';
+  setTimeout(()=>{document.getElementById(id).innerHTML='Pick a client from the rail and I\'ll ground this in their meetings and documents, then build it on the canvas. <em>(Live answer wires in a later story.)</em>';},600);
+}
+document.getElementById('ask-send').onclick=()=>ask(input.value);
+input.addEventListener('keydown',e=>{if(e.key==='Enter')ask(input.value);});
+document.querySelectorAll('#chips .chip').forEach(c=>c.onclick=()=>ask(c.textContent));
+</script>
+</body>
+</html>
